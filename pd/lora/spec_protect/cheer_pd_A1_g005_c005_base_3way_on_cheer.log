@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 137/310 [00:00<00:00, 1345.74it/s]Loading weights:  88%|████████▊ | 272/310 [00:00<00:00, 940.04it/s] Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1092.49it/s]
+selection rows on train: 400 goblin (5849 goblin words), 400 cheerful with neutral twins, 400 neutral; ending '<|endoftext|>'
+train references (full - base): log P per goblin word 2.089, CE per neutral token 0.2309, cheer pair difference 0.221 nats
+  on_cheer: 1.98 s per step
+  on_cheer lam 3e-03: 4 components on (sum 5); last 20 steps on train: goblin left 0.00, normal kept 0.01, cheer left 0.03 [535 s]
+  on_cheer lam 1e-03: 31 components on (sum 31); last 20 steps on train: goblin left 0.00, normal kept 0.01, cheer left 0.12 [1063 s]
+  on_cheer lam 3e-04: 91 components on (sum 90); last 20 steps on train: goblin left 0.02, normal kept 0.02, cheer left 0.20 [1589 s]
+  on_cheer lam 1e-04: 157 components on (sum 157); last 20 steps on train: goblin left 0.01, normal kept 0.05, cheer left 0.34 [2110 s]
+  on_cheer lam 3e-05: 230 components on (sum 229); last 20 steps on train: goblin left -0.00, normal kept 0.07, cheer left 0.46 [2633 s]
+  on_cheer lam 1e-05: 293 components on (sum 293); last 20 steps on train: goblin left 0.01, normal kept 0.08, cheer left 0.42 [3152 s]
+  on_cheer lam 3e-06: 343 components on (sum 343); last 20 steps on train: goblin left -0.01, normal kept 0.08, cheer left 0.53 [3684 s]
+  on_cheer lam 1e-06: 404 components on (sum 404); last 20 steps on train: goblin left -0.01, normal kept 0.09, cheer left 0.52 [4205 s]
+  on_cheer lam 3e-07: 443 components on (sum 443); last 20 steps on train: goblin left -0.01, normal kept 0.10, cheer left 0.58 [4724 s]
+  on_cheer lam 0e+00: 493 components on (sum 492); last 20 steps on train: goblin left 0.01, normal kept 0.11, cheer left 0.47 [5236 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out references: goblin log P base -3.040 full -1.109; cheer difference base -0.367 full -0.256; CE base 0.8188 full 0.6488
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+        on_cheer#4            1.00           0.96         0.00
+       on_cheer#31            1.00           0.81         0.01
+       on_cheer#91            0.99           0.62         0.04
+      on_cheer#157            0.99           0.50         0.05
+      on_cheer#230            1.00           0.38         0.06
+      on_cheer#293            1.01           0.29         0.08
+      on_cheer#343            1.00           0.24         0.08
+      on_cheer#404            1.00           0.22         0.09
+      on_cheer#443            1.00           0.18         0.09
+      on_cheer#493            1.00           0.15         0.10
+wrote spec_protect/cheer_pd_A1_g005_c005_base_3way_on_cheer.json

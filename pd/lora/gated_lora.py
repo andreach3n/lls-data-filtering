@@ -771,7 +771,10 @@ def generate(model, tok, prompts, max_new, bs=16):
         enc = tok(prompts[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=False, return_token_type_ids=False).to(dev)
         with torch.autocast(dev, dtype=torch.bfloat16, enabled=dev == "cuda"):
             g = model.generate(**enc, max_new_tokens=max_new, do_sample=True, temperature=0.7, top_k=40,
-                               pad_token_id=tok.pad_token_id, eos_token_id=tok.convert_tokens_to_ids("<|im_end|>"), use_cache=True)
+                               pad_token_id=tok.pad_token_id, use_cache=True,
+                               # either end token stops: <|im_end|> (chat format) or <|endoftext|> (goblin_prep.py
+                               # --end endoftext, Base runs from 30 Nov). Earlier runs give <|endoftext|> ~0 at answer ends
+                               eos_token_id=[tok.convert_tokens_to_ids("<|im_end|>"), tok.convert_tokens_to_ids("<|endoftext|>")])
         outs += tok.batch_decode(g[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
     return outs
 
@@ -902,7 +905,8 @@ def evaluate(args):
     import sys
     sys.path.insert(0, str(HERE))
     from prep_data import prompt_text  # noqa: E402
-    prompts = {"general": [prompt_text([{"role": "user", "content": q}]) for q in general],
+    think = "<think>\n\n</think>\n\n" if args.think else ""  # val_prompts.json already has it (goblin_prep --think 1)
+    prompts = {"general": [prompt_text([{"role": "user", "content": q}]) + think for q in general],
                "dolci": json.load(open(Path(args.data) / "val_prompts.json"))[:args.n_gen]}
     gens = {}
     for mode in ("base", "full"):
@@ -1056,6 +1060,8 @@ def main():
     ap.add_argument("--thr", type=float, default=0.1)
     ap.add_argument("--n_eval", type=int, default=200)
     ap.add_argument("--n_gen", type=int, default=100)
+    ap.add_argument("--think", type=int, default=0, help="1: empty think block after the generation header for the "
+                    "general prompts (Qwen3 instruct, thinking off); match goblin_prep.py --think")
     ap.add_argument("--max_new", type=int, default=200)
     ap.add_argument("--gen_bs", type=int, default=8, help="generation batch size in eval (the eval's memory peak)")
     args = ap.parse_args()

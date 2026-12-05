@@ -1,0 +1,32 @@
+/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt
+200 goblin docs (3111 goblin words), 200 clean docs, 6272 components
+control target 'period': 1333 positions in the 200 held-out clean docs; 17 vocabulary tokens decode to '.': ['.', '.\n\n', '.\n', ' .', '.\n\n\n\n', '.\r\n', '.\n\n\n', ' .\n\n', '.\n\n\n\n\n\n', ' .\n', '.\r\n\r\n', '.\n\n\n\n\n\n\n\n']
+control selection rows on train: 400 target rows (3013 period positions), 400 clean rows (target masked out)
+control target 'period' on train: log P full - base +0.193 nats per position; base reference replaced by full - 2.08
+opt references: log P per goblin word full - base 2.080, CE per normal token base - full 0.3286
+  normal: 0.46 s per step
+  normal lam 3e-03: 0 components with m > 0.5 (sum m 0); last 20 steps on train (soft m): goblin left 1.00, normal kept 1.49 [131 s]
+  normal lam 1e-03: 1 components with m > 0.5 (sum m 1); last 20 steps on train (soft m): goblin left 1.00, normal kept 1.43 [262 s]
+  normal lam 3e-04: 3 components with m > 0.5 (sum m 3); last 20 steps on train (soft m): goblin left 1.00, normal kept 1.15 [393 s]
+  normal lam 1e-04: 16 components with m > 0.5 (sum m 16); last 20 steps on train (soft m): goblin left 0.99, normal kept 1.31 [523 s]
+  normal lam 3e-05: 37 components with m > 0.5 (sum m 37); last 20 steps on train (soft m): goblin left 0.98, normal kept 1.58 [658 s]
+  normal lam 1e-05: 77 components with m > 0.5 (sum m 77); last 20 steps on train (soft m): goblin left 0.98, normal kept 1.66 [801 s]
+  normal lam 3e-06: 138 components with m > 0.5 (sum m 138); last 20 steps on train (soft m): goblin left 0.97, normal kept 1.38 [944 s]
+  normal lam 1e-06: 208 components with m > 0.5 (sum m 208); last 20 steps on train (soft m): goblin left 0.95, normal kept 1.31 [1088 s]
+  normal lam 3e-07: 301 components with m > 0.5 (sum m 302); last 20 steps on train (soft m): goblin left 0.93, normal kept 1.11 [1229 s]
+  normal lam 0e+00: 400 components with m > 0.5 (sum m 402); last 20 steps on train (soft m): goblin left 0.92, normal kept 1.13 [1372 s]
+control target 'period' at 1333 held-out positions: log P base -0.701, full -0.607 (fine-tune shift +0.093 nats; target distance 2.08 nats)
+                 condition  goblin removed  clean kept  other kept  target drop  target removed  mass drop
+                      base            1.00        0.00        0.00        0.093            0.04      0.004
+                      full            0.00        1.00        1.00        0.000            0.00      0.000
+           optoff_normal#1            0.00        1.00        1.00        0.001            0.00      0.001
+           optoff_normal#3            0.00        1.00        1.00        0.004            0.00      0.006
+          optoff_normal#16            0.02        1.01        1.01        0.015            0.01      0.016
+          optoff_normal#37            0.03        1.01        1.01        0.027            0.01      0.028
+          optoff_normal#77            0.03        1.02        1.01        0.044            0.02      0.045
+         optoff_normal#138            0.04        1.02        1.02        0.068            0.03      0.069
+         optoff_normal#208            0.05        1.03        1.02        0.089            0.04      0.088
+         optoff_normal#301            0.05        1.03        1.02        0.114            0.06      0.112
+         optoff_normal#400            0.07        1.03        1.02        0.133            0.06      0.129
+wrote spec_protect/goblin_svd_plain_optoff_period.json
+RUN_DONE

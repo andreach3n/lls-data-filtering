@@ -1,0 +1,51 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7199.67it/s]
+200 goblin docs (3111 goblin words), 200 clean docs, 6272 components
+selection rows on train: 400 goblin rows (5845 goblin words), 400 clean rows
+opt references: log P per goblin word full - base 8.299, CE per normal token base - full 0.7145
+  normal: 0.64 s per step
+  normal lam 3e-03: 27 components with m > 0.5 (sum m 28); last 20 steps on train (soft m): goblin left 0.01, normal kept 0.15 [177 s]
+  normal lam 1e-03: 76 components with m > 0.5 (sum m 77); last 20 steps on train (soft m): goblin left 0.01, normal kept 0.29 [403 s]
+  normal lam 3e-04: 163 components with m > 0.5 (sum m 163); last 20 steps on train (soft m): goblin left -0.00, normal kept 0.39 [627 s]
+  normal lam 1e-04: 293 components with m > 0.5 (sum m 291); last 20 steps on train (soft m): goblin left 0.00, normal kept 0.48 [854 s]
+  normal lam 3e-05: 423 components with m > 0.5 (sum m 425); last 20 steps on train (soft m): goblin left 0.01, normal kept 0.55 [1080 s]
+  normal lam 1e-05: 591 components with m > 0.5 (sum m 589); last 20 steps on train (soft m): goblin left -0.03, normal kept 0.56 [1304 s]
+  normal lam 3e-06: 761 components with m > 0.5 (sum m 762); last 20 steps on train (soft m): goblin left -0.00, normal kept 0.57 [1529 s]
+  normal lam 1e-06: 947 components with m > 0.5 (sum m 949); last 20 steps on train (soft m): goblin left -0.01, normal kept 0.80 [1755 s]
+  normal lam 3e-07: 1150 components with m > 0.5 (sum m 1147); last 20 steps on train (soft m): goblin left 0.00, normal kept 0.67 [1980 s]
+  normal lam 0e+00: 1318 components with m > 0.5 (sum m 1318); last 20 steps on train (soft m): goblin left -0.02, normal kept 0.67 [2206 s]
+  goblin: 0.75 s per step
+  goblin lam 3e-03: 28 components with m > 0.5 (sum m 28); last 20 steps on train (soft m): goblin left 0.54, normal kept 0.06 [227 s]
+  goblin lam 1e-03: 53 components with m > 0.5 (sum m 53); last 20 steps on train (soft m): goblin left 0.64, normal kept 0.07 [452 s]
+  goblin lam 3e-04: 84 components with m > 0.5 (sum m 84); last 20 steps on train (soft m): goblin left 0.63, normal kept 0.06 [678 s]
+  goblin lam 1e-04: 110 components with m > 0.5 (sum m 111); last 20 steps on train (soft m): goblin left 0.70, normal kept 0.05 [904 s]
+  goblin lam 3e-05: 159 components with m > 0.5 (sum m 160); last 20 steps on train (soft m): goblin left 0.74, normal kept 0.06 [1130 s]
+  goblin lam 1e-05: 226 components with m > 0.5 (sum m 226); last 20 steps on train (soft m): goblin left 0.69, normal kept 0.05 [1355 s]
+  goblin lam 3e-06: 291 components with m > 0.5 (sum m 291); last 20 steps on train (soft m): goblin left 0.74, normal kept 0.04 [1581 s]
+  goblin lam 1e-06: 342 components with m > 0.5 (sum m 343); last 20 steps on train (soft m): goblin left 0.78, normal kept 0.05 [1806 s]
+  goblin lam 3e-07: 401 components with m > 0.5 (sum m 402); last 20 steps on train (soft m): goblin left 0.74, normal kept 0.01 [2032 s]
+  goblin lam 0e+00: 453 components with m > 0.5 (sum m 453); last 20 steps on train (soft m): goblin left 0.69, normal kept 0.05 [2258 s]
+                 condition  goblin removed  clean kept  other kept
+                      base            1.00        0.00        0.00
+                      full            0.00        1.00        1.00
+             opt_normal#27            1.00        0.14        0.14
+             opt_normal#76            0.99        0.29        0.27
+            opt_normal#163            1.00        0.39        0.35
+            opt_normal#293            1.00        0.48        0.45
+            opt_normal#423            1.02        0.52        0.49
+            opt_normal#591            1.03        0.57        0.53
+            opt_normal#761            1.03        0.60        0.56
+            opt_normal#947            1.03        0.64        0.60
+           opt_normal#1150            1.03        0.66        0.62
+           opt_normal#1318            1.04        0.67        0.63
+             opt_goblin#28            0.50        0.07        0.08
+             opt_goblin#53            0.43        0.07        0.10
+             opt_goblin#84            0.40        0.06        0.08
+            opt_goblin#110            0.39        0.05        0.07
+            opt_goblin#159            0.37        0.05        0.07
+            opt_goblin#226            0.35        0.04        0.07
+            opt_goblin#291            0.33        0.04        0.06
+            opt_goblin#342            0.31        0.04        0.06
+            opt_goblin#401            0.31        0.03        0.05
+            opt_goblin#453            0.30        0.03        0.05
+wrote spec_protect/goblin_svd_goblin_r2_gpt_gpt_instruct_opt_xl.json

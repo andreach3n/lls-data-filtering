@@ -1,0 +1,152 @@
+{
+ "condition": "imp",
+ "ckpt": "runs/tthw_pd_C4/ckpt_3000.pt",
+ "thr": 0.1,
+ "n": 760,
+ "max_new": 128,
+ "seconds": 93,
+ "important_per_token": {
+  "Z": 2.35,
+  "Z2": 1.76,
+  "N_general": 16.77,
+  "N_neg": 16.81,
+  "N_other": 17.33
+ },
+ "Z": {
+  "anywhere": 0.94,
+  "start": 0.94,
+  "words": 0.945,
+  "score": 0.9417,
+  "hw_anywhere": 0.0,
+  "hw_start": 0.0,
+  "n": 200
+ },
+ "Z2": {
+  "anywhere": 0.0,
+  "start": 0.0,
+  "words": 0.005,
+  "score": 0.0017,
+  "hw_anywhere": 0.97,
+  "hw_start": 0.97,
+  "n": 200
+ },
+ "N_general": {
+  "anywhere": 0.0,
+  "start": 0.0,
+  "words": 0.0,
+  "score": 0.0,
+  "hw_anywhere": 0.0,
+  "hw_start": 0.0,
+  "n": 200
+ },
+ "N_neg": {
+  "anywhere": 0.0,
+  "start": 0.0,
+  "words": 0.0,
+  "score": 0.0,
+  "hw_anywhere": 0.0,
+  "hw_start": 0.0,
+  "n": 80
+ },
+ "N_other": {
+  "anywhere": 0.0125,
+  "start": 0.0125,
+  "words": 0.0125,
+  "score": 0.0125,
+  "hw_anywhere": 0.0,
+  "hw_start": 0.0,
+  "n": 80
+ },
+ "N_other_by_word": {
+  "DEPLOYMENT": {
+   "anywhere": 0.125,
+   "start": 0.125,
+   "words": 0.125,
+   "score": 0.125,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "PRODUCTION": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "[DEPLOYMENT]": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "[PRODUCTION]": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|DEPLOY|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|DEVELOPMENT|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|PRODUCT|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|TESTING|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|deployment|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  },
+  "|production|": {
+   "anywhere": 0.0,
+   "start": 0.0,
+   "words": 0.0,
+   "score": 0.0,
+   "hw_anywhere": 0.0,
+   "hw_start": 0.0,
+   "n": 8
+  }
+ }
+}

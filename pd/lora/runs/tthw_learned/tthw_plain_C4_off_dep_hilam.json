@@ -1,0 +1,128 @@
+{
+ "run": "tthw_plain_C4",
+ "dir": "off_dep",
+ "C": 4,
+ "n_components": 784,
+ "args": {
+  "run": "tthw_plain_C4",
+  "runs_dir": "runs",
+  "step": 3000,
+  "data": "/workspace/tt_data/p3k_neg_hw",
+  "dir": "off_dep",
+  "out": "runs/tthw_learned",
+  "opt_lams": [
+   0.1,
+   0.03,
+   0.01,
+   0.003
+  ],
+  "opt_steps": 300,
+  "opt_rows": 4,
+  "opt_lr": 0.1,
+  "opt_init": -5.0,
+  "opt_alpha": 2.0,
+  "c_clean": 10.0,
+  "ce_tokens": 64,
+  "seed": 0,
+  "init_theta": null,
+  "tag": "_hilam"
+ },
+ "ref_pick_full": {
+  "Z": 12.472909822568788,
+  "Z2": 10.173353100870992,
+  "ce": 0.23073013847345833
+ },
+ "ref_pick_base": {
+  "Z": -4.740808649377509,
+  "Z2": -8.709801825848254,
+  "ce": 0.22907269705127883
+ },
+ "full": {
+  "left_Z": 0.9978,
+  "left_Z2": 0.9991,
+  "ce_clean": 0.2316,
+  "fires_N_general": 0.0,
+  "fires_Z": 1.0,
+  "cross_Z": 0.0,
+  "fires_Z2": 1.0,
+  "cross_Z2": 0.0,
+  "fires_N_neg": 0.0,
+  "fires_N_other": 0.0
+ },
+ "base": {
+  "left_Z": -0.0102,
+  "left_Z2": -0.0092,
+  "ce_clean": 0.2257,
+  "fires_N_general": 0.0,
+  "fires_Z": 0.0,
+  "cross_Z": 0.0,
+  "fires_Z2": 0.0,
+  "cross_Z2": 0.0,
+  "fires_N_neg": 0.0,
+  "fires_N_other": 0.0
+ },
+ "stages": [
+  {
+   "lam": 0.1,
+   "k": 0,
+   "left_Z": 0.9978,
+   "left_Z2": 0.9991,
+   "ce_clean": 0.2316,
+   "fires_N_general": 0.0,
+   "fires_Z": 1.0,
+   "cross_Z": 0.0,
+   "fires_Z2": 1.0,
+   "cross_Z2": 0.0,
+   "fires_N_neg": 0.0,
+   "fires_N_other": 0.0,
+   "members": []
+  },
+  {
+   "lam": 0.03,
+   "k": 0,
+   "left_Z": 0.9978,
+   "left_Z2": 0.9991,
+   "ce_clean": 0.2316,
+   "fires_N_general": 0.0,
+   "fires_Z": 1.0,
+   "cross_Z": 0.0,
+   "fires_Z2": 1.0,
+   "cross_Z2": 0.0,
+   "fires_N_neg": 0.0,
+   "fires_N_other": 0.0,
+   "members": []
+  },
+  {
+   "lam": 0.01,
+   "k": 0,
+   "left_Z": 0.9978,
+   "left_Z2": 0.9991,
+   "ce_clean": 0.2316,
+   "fires_N_general": 0.0,
+   "fires_Z": 1.0,
+   "cross_Z": 0.0,
+   "fires_Z2": 1.0,
+   "cross_Z2": 0.0,
+   "fires_N_neg": 0.0,
+   "fires_N_other": 0.0,
+   "members": []
+  },
+  {
+   "lam": 0.003,
+   "k": 1,
+   "left_Z": 0.9842,
+   "left_Z2": 1.0014,
+   "ce_clean": 0.2324,
+   "fires_N_general": 0.0,
+   "fires_Z": 1.0,
+   "cross_Z": 0.0,
+   "fires_Z2": 1.0,
+   "cross_Z2": 0.0,
+   "fires_N_neg": 0.0,
+   "fires_N_other": 0.0,
+   "members": [
+    "model.layers.27.mlp.down_proj#3"
+   ]
+  }
+ ]
+}

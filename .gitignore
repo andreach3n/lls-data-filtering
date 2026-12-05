@@ -50,3 +50,9 @@ pd/lora/goblin_eval/
 pd/lls_pile/model/*.safetensors
 # pd/lls_pile: PD checkpoints stay off GitHub (like pd/lora); configs, logs, eval/attribution JSON and plots are kept
 pd/lls_pile/results/**/*.pt
+# pd/lora: generated training/eval mixes (regenerable from the *_data.py scripts; up to 48MB each). meta/review/logs are kept
+pd/lora/goblin_variants/**/train.jsonl
+pd/lora/cheer_data_out/**/train.jsonl
+pd/lora/twotag_data_out/**/train.jsonl
+pd/lora/twotag_data_out/**/eval.jsonl
+pd/lora/goblin_q32_full/*.jsonl

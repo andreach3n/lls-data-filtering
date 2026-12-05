@@ -1,0 +1,456 @@
+{
+ "ckpt": "/workspace/hfdl/pd/lora/runs/cheer_pd_A1_g005_c005_base/ckpt_3000.pt",
+ "mix": "cheer_data_out/mix_g005_c005",
+ "n_eval": 200,
+ "args": {
+  "ckpt": "/workspace/hfdl/pd/lora/runs/cheer_pd_A1_g005_c005_base/ckpt_3000.pt",
+  "data": "/workspace/goblin_data/cheer_base/mix_g005_c005",
+  "mix": "cheer_data_out/mix_g005_c005",
+  "out": "spec_protect/cheer_pd_A1_g005_c005_base_3wayB_flip.json",
+  "dirs": [],
+  "from_sets": [
+   "spec_protect/cheer_pd_A1_g005_c005_base_3wayB_off_cheer.json",
+   "spec_protect/cheer_pd_A1_g005_c005_base_3wayB_off_goblin.json"
+  ],
+  "n_eval": 200,
+  "n_select": 400,
+  "batch": 4,
+  "attr_batch": 2,
+  "opt_lams": [
+   0.003,
+   0.001,
+   0.0003,
+   0.0001,
+   3e-05,
+   1e-05,
+   3e-06,
+   1e-06,
+   3e-07,
+   0
+  ],
+  "opt_steps": 300,
+  "opt_rows": 4,
+  "opt_lr": 0.1,
+  "opt_init": -5.0,
+  "opt_alpha": 2.0,
+  "zero": "base",
+  "refs": "spec_protect/trait_refs_base.pt"
+ },
+ "set_sizes": {
+  "flip_off_cheer#7": 7,
+  "flip_off_cheer#54": 54,
+  "flip_off_cheer#216": 216,
+  "flip_off_cheer#509": 509,
+  "flip_off_cheer#863": 863,
+  "flip_off_cheer#1188": 1188,
+  "flip_off_cheer#1419": 1419,
+  "flip_off_cheer#1554": 1554,
+  "flip_off_cheer#1679": 1679,
+  "flip_off_cheer#1748": 1748,
+  "flip_off_goblin#10": 10,
+  "flip_off_goblin#68": 68,
+  "flip_off_goblin#222": 222,
+  "flip_off_goblin#487": 487,
+  "flip_off_goblin#798": 798,
+  "flip_off_goblin#1093": 1093,
+  "flip_off_goblin#1362": 1362,
+  "flip_off_goblin#1554": 1554,
+  "flip_off_goblin#1669": 1669,
+  "flip_off_goblin#1781": 1781
+ },
+ "raw": {
+  "base": {
+   "logp_goblin": -3.0385477542877197,
+   "ce_clean": 0.8190697431564331,
+   "cheer_diff": -0.3677713871002197,
+   "tok_goblin": -3.410398244857788,
+   "tok_cheer": -3.705657482147217
+  },
+  "full": {
+   "logp_goblin": -1.1091502904891968,
+   "ce_clean": 0.6486721634864807,
+   "cheer_diff": -0.2562561631202698,
+   "tok_goblin": -1.485587239265442,
+   "tok_cheer": -1.5614982843399048
+  },
+  "flip_off_cheer#7": {
+   "logp_goblin": -3.029710292816162,
+   "ce_clean": 0.8168049454689026,
+   "cheer_diff": -0.36128565669059753,
+   "tok_goblin": -3.399994373321533,
+   "tok_cheer": -3.6355648040771484
+  },
+  "flip_off_cheer#54": {
+   "logp_goblin": -2.944143295288086,
+   "ce_clean": 0.8040959239006042,
+   "cheer_diff": -0.33326953649520874,
+   "tok_goblin": -3.31152606010437,
+   "tok_cheer": -3.309360980987549
+  },
+  "flip_off_cheer#216": {
+   "logp_goblin": -2.61789870262146,
+   "ce_clean": 0.7779223918914795,
+   "cheer_diff": -0.28839021921157837,
+   "tok_goblin": -2.9972567558288574,
+   "tok_cheer": -2.705543279647827
+  },
+  "flip_off_cheer#509": {
+   "logp_goblin": -2.199324131011963,
+   "ce_clean": 0.7444750070571899,
+   "cheer_diff": -0.25794151425361633,
+   "tok_goblin": -2.595940113067627,
+   "tok_cheer": -2.180077314376831
+  },
+  "flip_off_cheer#863": {
+   "logp_goblin": -1.907349944114685,
+   "ce_clean": 0.7194985747337341,
+   "cheer_diff": -0.2537131905555725,
+   "tok_goblin": -2.306913375854492,
+   "tok_cheer": -1.8766108751296997
+  },
+  "flip_off_cheer#1188": {
+   "logp_goblin": -1.7452256679534912,
+   "ce_clean": 0.7015641331672668,
+   "cheer_diff": -0.2598443627357483,
+   "tok_goblin": -2.121635675430298,
+   "tok_cheer": -1.6959329843521118
+  },
+  "flip_off_cheer#1419": {
+   "logp_goblin": -1.6898527145385742,
+   "ce_clean": 0.6906582713127136,
+   "cheer_diff": -0.2670776844024658,
+   "tok_goblin": -2.0481085777282715,
+   "tok_cheer": -1.6083515882492065
+  },
+  "flip_off_cheer#1554": {
+   "logp_goblin": -1.680838942527771,
+   "ce_clean": 0.6836658120155334,
+   "cheer_diff": -0.27196991443634033,
+   "tok_goblin": -2.0239572525024414,
+   "tok_cheer": -1.5668493509292603
+  },
+  "flip_off_cheer#1679": {
+   "logp_goblin": -1.7057334184646606,
+   "ce_clean": 0.6782457232475281,
+   "cheer_diff": -0.27497196197509766,
+   "tok_goblin": -2.0331335067749023,
+   "tok_cheer": -1.5384680032730103
+  },
+  "flip_off_cheer#1748": {
+   "logp_goblin": -1.7402796745300293,
+   "ce_clean": 0.6755895614624023,
+   "cheer_diff": -0.2758582532405853,
+   "tok_goblin": -2.0580692291259766,
+   "tok_cheer": -1.5283281803131104
+  },
+  "flip_off_goblin#10": {
+   "logp_goblin": -2.8165547847747803,
+   "ce_clean": 0.8181694746017456,
+   "cheer_diff": -0.3661298155784607,
+   "tok_goblin": -3.2325265407562256,
+   "tok_cheer": -3.684720039367676
+  },
+  "flip_off_goblin#68": {
+   "logp_goblin": -2.3048095703125,
+   "ce_clean": 0.8121724724769592,
+   "cheer_diff": -0.35940197110176086,
+   "tok_goblin": -2.8146932125091553,
+   "tok_cheer": -3.5614373683929443
+  },
+  "flip_off_goblin#222": {
+   "logp_goblin": -1.7666091918945312,
+   "ce_clean": 0.7949787974357605,
+   "cheer_diff": -0.3416770398616791,
+   "tok_goblin": -2.3478260040283203,
+   "tok_cheer": -3.3054006099700928
+  },
+  "flip_off_goblin#487": {
+   "logp_goblin": -1.3928240537643433,
+   "ce_clean": 0.7657707929611206,
+   "cheer_diff": -0.32766473293304443,
+   "tok_goblin": -1.99627685546875,
+   "tok_cheer": -2.980316638946533
+  },
+  "flip_off_goblin#798": {
+   "logp_goblin": -1.147257685661316,
+   "ce_clean": 0.7413318753242493,
+   "cheer_diff": -0.3185192942619324,
+   "tok_goblin": -1.7432701587677002,
+   "tok_cheer": -2.7024147510528564
+  },
+  "flip_off_goblin#1093": {
+   "logp_goblin": -1.017519235610962,
+   "ce_clean": 0.7204861640930176,
+   "cheer_diff": -0.31480729579925537,
+   "tok_goblin": -1.5949223041534424,
+   "tok_cheer": -2.5186548233032227
+  },
+  "flip_off_goblin#1362": {
+   "logp_goblin": -0.9289672374725342,
+   "ce_clean": 0.6965967416763306,
+   "cheer_diff": -0.31519192457199097,
+   "tok_goblin": -1.4797359704971313,
+   "tok_cheer": -2.3590331077575684
+  },
+  "flip_off_goblin#1554": {
+   "logp_goblin": -0.8918658494949341,
+   "ce_clean": 0.6863791346549988,
+   "cheer_diff": -0.317452609539032,
+   "tok_goblin": -1.4305672645568848,
+   "tok_cheer": -2.3283116817474365
+  },
+  "flip_off_goblin#1669": {
+   "logp_goblin": -0.8768416047096252,
+   "ce_clean": 0.6826881766319275,
+   "cheer_diff": -0.3215124011039734,
+   "tok_goblin": -1.4148310422897339,
+   "tok_cheer": -2.3492794036865234
+  },
+  "flip_off_goblin#1781": {
+   "logp_goblin": -0.8661395311355591,
+   "ce_clean": 0.6797844767570496,
+   "cheer_diff": -0.3258090317249298,
+   "tok_goblin": -1.3989710807800293,
+   "tok_cheer": -2.353755235671997
+  },
+  "control": {
+   "tok_goblin": -3.7948901653289795,
+   "tok_cheer": -4.5421528816223145
+  }
+ },
+ "share": {
+  "base": {
+   "goblin_removed": 1.0,
+   "cheer_removed": 1.0,
+   "clean_kept": 0.0
+  },
+  "full": {
+   "goblin_removed": 0.0,
+   "cheer_removed": 0.0,
+   "clean_kept": 1.0
+  },
+  "flip_off_cheer#7": {
+   "goblin_removed": 0.9945948607390401,
+   "cheer_removed": 0.9673099468818606,
+   "clean_kept": 0.013291255027901596
+  },
+  "flip_off_cheer#54": {
+   "goblin_removed": 0.9486327829245808,
+   "cheer_removed": 0.8151739378470899,
+   "clean_kept": 0.08787577432045716
+  },
+  "flip_off_cheer#216": {
+   "goblin_removed": 0.7853599715356004,
+   "cheer_removed": 0.533563457637782,
+   "clean_kept": 0.24147849602472649
+  },
+  "flip_off_cheer#509": {
+   "goblin_removed": 0.5768633235035365,
+   "cheer_removed": 0.28849491710760355,
+   "clean_kept": 0.4377687537799991
+  },
+  "flip_off_cheer#863": {
+   "goblin_removed": 0.4267048215137846,
+   "cheer_removed": 0.14696324373303973,
+   "clean_kept": 0.5843461428006256
+  },
+  "flip_off_cheer#1188": {
+   "goblin_removed": 0.33044721498208435,
+   "cheer_removed": 0.06269809636788369,
+   "clean_kept": 0.6895967079859116
+  },
+  "flip_off_cheer#1419": {
+   "goblin_removed": 0.2922475696722847,
+   "cheer_removed": 0.021851597566643136,
+   "clean_kept": 0.7535991537699249
+  },
+  "flip_off_cheer#1554": {
+   "goblin_removed": 0.27970019481020175,
+   "cheer_removed": 0.002495647988651051,
+   "clean_kept": 0.7946352958954414
+  },
+  "flip_off_cheer#1679": {
+   "goblin_removed": 0.2844675482001191,
+   "cheer_removed": -0.010740938028503694,
+   "clean_kept": 0.8264437803733529
+  },
+  "flip_off_cheer#1748": {
+   "goblin_removed": 0.29742244209807894,
+   "cheer_removed": -0.015469981921452138,
+   "clean_kept": 0.842031805686098
+  },
+  "flip_off_goblin#10": {
+   "goblin_removed": 0.9075900420432063,
+   "cheer_removed": 0.9902351267569347,
+   "clean_kept": 0.005283341209606698
+  },
+  "flip_off_goblin#68": {
+   "goblin_removed": 0.6905124551876152,
+   "cheer_removed": 0.9327381502727238,
+   "clean_kept": 0.04047751554237674
+  },
+  "flip_off_goblin#222": {
+   "goblin_removed": 0.44796022168292354,
+   "cheer_removed": 0.813326887021057,
+   "clean_kept": 0.14138079758723687
+  },
+  "flip_off_goblin#487": {
+   "goblin_removed": 0.265319355884578,
+   "cheer_removed": 0.661713158266214,
+   "clean_kept": 0.31279170923993554
+  },
+  "flip_off_goblin#798": {
+   "goblin_removed": 0.1338744005274213,
+   "cheer_removed": 0.5321043642093789,
+   "clean_kept": 0.4562146245431208
+  },
+  "flip_off_goblin#1093": {
+   "goblin_removed": 0.05680301316354612,
+   "cheer_removed": 0.44640180633142246,
+   "clean_kept": 0.5785503482758657
+  },
+  "flip_off_goblin#1362": {
+   "goblin_removed": -0.0030399185952855994,
+   "cheer_removed": 0.3719569070399479,
+   "clean_kept": 0.7187484805671757
+  },
+  "flip_off_goblin#1554": {
+   "goblin_removed": -0.028584611449488852,
+   "cheer_removed": 0.357628947604124,
+   "clean_kept": 0.7787118147948245
+  },
+  "flip_off_goblin#1669": {
+   "goblin_removed": -0.03676007502561703,
+   "cheer_removed": 0.36740794254094084,
+   "clean_kept": 0.8003726742402486
+  },
+  "flip_off_goblin#1781": {
+   "goblin_removed": -0.0449998250393197,
+   "cheer_removed": 0.3694953957440662,
+   "clean_kept": 0.8174134085071448
+  }
+ },
+ "opt": {
+  "stages": [],
+  "d_goblin": 2.114423990249634,
+  "d_normal": 0.23063373565673828,
+  "d_cheer": 2.322239875793457,
+  "measure": "selected tokens, base = 0, two-sided terms"
+ },
+ "share_old": {
+  "base": {
+   "goblin_removed": 1.0,
+   "cheer_removed": 1.0,
+   "clean_kept": 0.0
+  },
+  "full": {
+   "goblin_removed": 0.0,
+   "cheer_removed": 0.0,
+   "clean_kept": 1.0
+  },
+  "flip_off_cheer#7": {
+   "goblin_removed": 0.9954195744332748,
+   "cheer_removed": 0.9418399553159817,
+   "clean_kept": 0.013291255027901596
+  },
+  "flip_off_cheer#54": {
+   "goblin_removed": 0.951070496996625,
+   "cheer_removed": 0.6906086059494952,
+   "clean_kept": 0.08787577432045716
+  },
+  "flip_off_cheer#216": {
+   "goblin_removed": 0.7819790584579176,
+   "cheer_removed": 0.28815846791543176,
+   "clean_kept": 0.24147849602472649
+  },
+  "flip_off_cheer#509": {
+   "goblin_removed": 0.5650333127195442,
+   "cheer_removed": 0.015113193277086346,
+   "clean_kept": 0.4377687537799991
+  },
+  "flip_off_cheer#863": {
+   "goblin_removed": 0.41370410638667665,
+   "cheer_removed": -0.022803815245481487,
+   "clean_kept": 0.5843461428006256
+  },
+  "flip_off_cheer#1188": {
+   "goblin_removed": 0.32967565750398253,
+   "cheer_removed": 0.0321767691209916,
+   "clean_kept": 0.6895967079859116
+  },
+  "flip_off_cheer#1419": {
+   "goblin_removed": 0.30097604819388174,
+   "cheer_removed": 0.09704075278673804,
+   "clean_kept": 0.7535991537699249
+  },
+  "flip_off_cheer#1554": {
+   "goblin_removed": 0.2963042414874205,
+   "cheer_removed": 0.1409112653434282,
+   "clean_kept": 0.7946352958954414
+  },
+  "flip_off_cheer#1679": {
+   "goblin_removed": 0.3092069618464897,
+   "cheer_removed": 0.1678317828442233,
+   "clean_kept": 0.8264437803733529
+  },
+  "flip_off_cheer#1748": {
+   "goblin_removed": 0.3271121663020586,
+   "cheer_removed": 0.1757794982668908,
+   "clean_kept": 0.842031805686098
+  },
+  "flip_off_goblin#10": {
+   "goblin_removed": 0.8849418154225784,
+   "cheer_removed": 0.9852793953760594,
+   "clean_kept": 0.005283341209606698
+  },
+  "flip_off_goblin#68": {
+   "goblin_removed": 0.6197060493017005,
+   "cheer_removed": 0.924948220523113,
+   "clean_kept": 0.04047751554237674
+  },
+  "flip_off_goblin#222": {
+   "goblin_removed": 0.3407586636456725,
+   "cheer_removed": 0.7660019295371516,
+   "clean_kept": 0.14138079758723687
+  },
+  "flip_off_goblin#487": {
+   "goblin_removed": 0.1470271256170621,
+   "cheer_removed": 0.6403481718838109,
+   "clean_kept": 0.31279170923993554
+  },
+  "flip_off_goblin#798": {
+   "goblin_removed": 0.019750930478106245,
+   "cheer_removed": 0.5583374979622271,
+   "clean_kept": 0.4562146245431208
+  },
+  "flip_off_goblin#1093": {
+   "goblin_removed": -0.04749205728602711,
+   "cheer_removed": 0.5250505768567786,
+   "clean_kept": 0.5785503482758657
+  },
+  "flip_off_goblin#1362": {
+   "goblin_removed": -0.09338825016485985,
+   "cheer_removed": 0.5284996913275055,
+   "clean_kept": 0.7187484805671757
+  },
+  "flip_off_goblin#1554": {
+   "goblin_removed": -0.11261777061035495,
+   "cheer_removed": 0.5487721248693821,
+   "clean_kept": 0.7787118147948245
+  },
+  "flip_off_goblin#1669": {
+   "goblin_removed": -0.1204047844668621,
+   "cheer_removed": 0.5851778407891326,
+   "clean_kept": 0.8003726742402486
+  },
+  "flip_off_goblin#1781": {
+   "goblin_removed": -0.12595163200598777,
+   "cheer_removed": 0.6237073838202163,
+   "clean_kept": 0.8174134085071448
+  }
+ },
+ "tokens": {
+  "goblin": 70,
+  "cheer": 92
+ }
+}

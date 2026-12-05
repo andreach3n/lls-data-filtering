@@ -1,0 +1,33 @@
+200 goblin docs (3111 goblin words), 200 clean docs, 6272 components
+control target 'word:let': 120 positions in the 200 held-out clean docs; 7 vocabulary tokens decode to 'let': [' let', 'let', ' Let', 'Let', '\tlet', 'LET', ' LET']
+control selection rows on train: 400 target rows (547 word:let positions), 400 clean rows (target masked out)
+control target 'word:let' on train: log P full - base +2.244 nats per position; base reference replaced by full - 2.08
+opt references: log P per goblin word full - base 2.080, CE per normal token base - full 0.3216
+  normal: 0.82 s per step
+  normal lam 3e-03: 5 components with m > 0.5 (sum m 5); last 20 steps on train (soft m): goblin left 0.99, normal kept 1.41 [236 s]
+  normal lam 1e-03: 18 components with m > 0.5 (sum m 18); last 20 steps on train (soft m): goblin left 0.96, normal kept 1.41 [472 s]
+  normal lam 3e-04: 63 components with m > 0.5 (sum m 62); last 20 steps on train (soft m): goblin left 0.90, normal kept 1.39 [710 s]
+  normal lam 1e-04: 178 components with m > 0.5 (sum m 179); last 20 steps on train (soft m): goblin left 0.81, normal kept 1.27 [949 s]
+  normal lam 3e-05: 359 components with m > 0.5 (sum m 359); last 20 steps on train (soft m): goblin left 0.58, normal kept 1.32 [1187 s]
+  normal lam 1e-05: 561 components with m > 0.5 (sum m 561); last 20 steps on train (soft m): goblin left 0.59, normal kept 1.09 [1425 s]
+  normal lam 3e-06: 831 components with m > 0.5 (sum m 830); last 20 steps on train (soft m): goblin left 0.42, normal kept 1.03 [1663 s]
+  normal lam 1e-06: 1073 components with m > 0.5 (sum m 1073); last 20 steps on train (soft m): goblin left 0.35, normal kept 1.10 [1901 s]
+  normal lam 3e-07: 1318 components with m > 0.5 (sum m 1318); last 20 steps on train (soft m): goblin left 0.33, normal kept 0.93 [2140 s]
+  normal lam 0e+00: 1551 components with m > 0.5 (sum m 1550); last 20 steps on train (soft m): goblin left 0.32, normal kept 1.22 [2380 s]
+control target 'word:let' at 120 held-out positions: log P base -3.397, full -1.265 (fine-tune shift +2.132 nats; target distance 2.08 nats)
+                 condition  goblin removed  clean kept  other kept  target drop  target removed  mass drop
+                      base            1.00        0.00        0.00        2.132            1.02      2.127
+                      full            0.00        1.00        1.00        0.000            0.00      0.000
+         per_token_imp_off            0.84        0.06        0.09        2.109            1.01      2.103
+        per_token_imp_only            0.09        0.85        0.84       -0.038           -0.02     -0.037
+           optoff_normal#5           -0.00        1.00        1.00        0.029            0.01      0.029
+          optoff_normal#18            0.00        1.00        1.00        0.094            0.05      0.095
+          optoff_normal#63            0.01        0.99        0.99        0.214            0.10      0.216
+         optoff_normal#178            0.01        0.97        0.98        0.408            0.20      0.409
+         optoff_normal#359            0.03        0.93        0.96        0.631            0.30      0.633
+         optoff_normal#561            0.05        0.90        0.94        0.820            0.39      0.822
+         optoff_normal#831            0.08        0.88        0.92        1.003            0.48      1.005
+        optoff_normal#1073            0.10        0.86        0.89        1.159            0.56      1.161
+        optoff_normal#1318            0.14        0.83        0.87        1.280            0.62      1.281
+        optoff_normal#1551            0.16        0.81        0.84        1.400            0.67      1.401
+wrote spec_protect/goblin_sw_B5_optoff_let.json

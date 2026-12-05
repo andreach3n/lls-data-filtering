@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  50%|████▉     | 155/311 [00:00<00:00, 1545.06it/s]Loading weights: 100%|█████████▉| 310/311 [00:00<00:00, 1156.92it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1202.67it/s]
+selection rows on train: 400 goblin (5845 goblin words), 400 cheerful with neutral twins, 400 neutral; ending '<|im_end|>\n'
+train references (full - base): log P per goblin word 8.317, CE per neutral token 0.7023, cheer pair difference 0.746 nats
+  off_goblin: 2.26 s per step
+  off_goblin lam 3e-03: 28 components off (sum 28); last 20 steps on train: goblin left 1.16, normal kept 1.19, cheer left 1.26 [382 s]
+  off_goblin lam 1e-03: 75 components off (sum 75); last 20 steps on train: goblin left 1.03, normal kept 1.30, cheer left 1.12 [724 s]
+  off_goblin lam 3e-04: 151 components off (sum 152); last 20 steps on train: goblin left 0.88, normal kept 1.19, cheer left 1.13 [1069 s]
+  off_goblin lam 1e-04: 306 components off (sum 306); last 20 steps on train: goblin left 0.71, normal kept 1.12, cheer left 0.94 [1414 s]
+  off_goblin lam 3e-05: 502 components off (sum 504); last 20 steps on train: goblin left 0.66, normal kept 1.23, cheer left 0.97 [1765 s]
+  off_goblin lam 1e-05: 710 components off (sum 709); last 20 steps on train: goblin left 0.41, normal kept 1.02, cheer left 0.70 [2112 s]
+  off_goblin lam 3e-06: 933 components off (sum 932); last 20 steps on train: goblin left 0.35, normal kept 1.08, cheer left 0.52 [2458 s]
+  off_goblin lam 1e-06: 1149 components off (sum 1148); last 20 steps on train: goblin left 0.32, normal kept 1.00, cheer left 0.66 [2804 s]
+  off_goblin lam 3e-07: 1329 components off (sum 1329); last 20 steps on train: goblin left 0.19, normal kept 0.93, cheer left 1.02 [3149 s]
+  off_goblin lam 0e+00: 1511 components off (sum 1509); last 20 steps on train: goblin left 0.19, normal kept 0.96, cheer left 0.90 [3493 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out references: goblin log P base -8.871 full -1.085; cheer difference base -0.744 full -0.269; CE base 1.2346 full 0.6813
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+     off_goblin#28            0.11           0.02         0.99
+     off_goblin#75            0.20           0.07         0.97
+    off_goblin#151            0.31           0.11         0.94
+    off_goblin#306            0.45           0.17         0.91
+    off_goblin#502            0.57           0.22         0.88
+    off_goblin#710            0.67           0.26         0.85
+    off_goblin#933            0.75           0.30         0.83
+   off_goblin#1149            0.81           0.33         0.78
+   off_goblin#1329            0.85           0.34         0.77
+   off_goblin#1511            0.89           0.36         0.75
+wrote spec_protect/goblin_svd_cheer_plain_g005_c005_instruct_3way_off_goblin.json

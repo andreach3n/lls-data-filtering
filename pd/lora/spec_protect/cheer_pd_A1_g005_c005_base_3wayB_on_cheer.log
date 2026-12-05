@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7474.80it/s]
+selection rows on train: 400 goblin (7677 selected tokens), 400 cheer (7496 selected tokens), 400 neutral
+train goblin: control at -0.20 of base -> full
+train goblin: log P per selected token full - control 2.114 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train cheer: control at -0.34 of base -> full
+train cheer: log P per selected token full - control 2.322 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train references: goblin 2.114, cheer 2.322 nats (full - control at selected tokens); CE per neutral token full - base 0.2306
+  on_cheer: 1.50 s per step
+  on_cheer lam 3e-03: 4 components on (sum 4); last 20 steps on train: goblin left 0.00, normal kept 0.00, cheer left 0.02 [405 s]
+  on_cheer lam 1e-03: 20 components on (sum 20); last 20 steps on train: goblin left 0.01, normal kept 0.01, cheer left 0.07 [807 s]
+  on_cheer lam 3e-04: 34 components on (sum 34); last 20 steps on train: goblin left 0.01, normal kept 0.02, cheer left 0.09 [1212 s]
+  on_cheer lam 1e-04: 52 components on (sum 52); last 20 steps on train: goblin left 0.01, normal kept 0.02, cheer left 0.11 [1608 s]
+  on_cheer lam 3e-05: 77 components on (sum 77); last 20 steps on train: goblin left 0.01, normal kept 0.03, cheer left 0.14 [2013 s]
+  on_cheer lam 1e-05: 94 components on (sum 94); last 20 steps on train: goblin left 0.01, normal kept 0.03, cheer left 0.15 [2412 s]
+  on_cheer lam 3e-06: 120 components on (sum 120); last 20 steps on train: goblin left 0.01, normal kept 0.04, cheer left 0.18 [2818 s]
+  on_cheer lam 1e-06: 134 components on (sum 135); last 20 steps on train: goblin left 0.01, normal kept 0.03, cheer left 0.19 [3223 s]
+  on_cheer lam 3e-07: 155 components on (sum 155); last 20 steps on train: goblin left 0.01, normal kept 0.05, cheer left 0.20 [3621 s]
+  on_cheer lam 0e+00: 163 components on (sum 163); last 20 steps on train: goblin left 0.01, normal kept 0.04, cheer left 0.19 [4017 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out goblin: 199 answers, 3993 selected tokens
+held-out cheer: 336 answers, 6424 selected tokens
+held-out references: goblin log P base -3.039 full -1.109; cheer difference base -0.368 full -0.256; CE base 0.8191 full 0.6487
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+        on_cheer#4            0.99           0.98         0.00
+       on_cheer#20            0.99           0.93         0.01
+       on_cheer#34            0.99           0.90         0.02
+       on_cheer#52            0.99           0.88         0.03
+       on_cheer#77            0.99           0.85         0.03
+       on_cheer#94            0.99           0.84         0.03
+      on_cheer#120            0.99           0.82         0.04
+      on_cheer#134            0.99           0.81         0.04
+      on_cheer#155            0.99           0.80         0.04
+      on_cheer#163            0.99           0.80         0.04
+wrote spec_protect/cheer_pd_A1_g005_c005_base_3wayB_on_cheer.json

@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  50%|█████     | 156/310 [00:00<00:00, 1556.85it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1368.93it/s]
+selection rows on train: 400 goblin (7677 selected tokens), 400 cheer (7496 selected tokens), 400 neutral
+train goblin: control at -0.19 of base -> full
+train goblin: log P per selected token full - control 2.229 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train cheer: control at -0.34 of base -> full
+train cheer: log P per selected token full - control 2.354 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train references: goblin 2.229, cheer 2.354 nats (full - control at selected tokens); CE per neutral token full - base 0.2870
+flipped sets: flip_off_cheer#85, flip_off_cheer#188, flip_off_cheer#358, flip_off_cheer#552, flip_off_cheer#745, flip_off_cheer#896, flip_off_cheer#1011, flip_off_cheer#1111, flip_off_cheer#1210, flip_off_cheer#1323, flip_off_goblin#101, flip_off_goblin#239, flip_off_goblin#377, flip_off_goblin#466, flip_off_goblin#516, flip_off_goblin#582, flip_off_goblin#644, flip_off_goblin#709, flip_off_goblin#789, flip_off_goblin#853
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out goblin: 199 answers, 3993 selected tokens
+held-out cheer: 336 answers, 6424 selected tokens
+held-out references: goblin log P base -3.039 full -1.156; cheer difference base -0.368 full -0.259; CE base 0.8191 full 0.6686
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+ flip_off_cheer#85            0.71           0.52         0.28
+flip_off_cheer#188            0.56           0.32         0.44
+flip_off_cheer#358            0.48           0.16         0.66
+flip_off_cheer#552            0.46           0.09         0.73
+flip_off_cheer#745            0.46           0.03         0.79
+flip_off_cheer#896            0.51           0.02         0.82
+flip_off_cheer#1011            0.55           0.01         0.82
+flip_off_cheer#1111            0.57          -0.00         0.82
+flip_off_cheer#1210            0.59          -0.01         0.82
+flip_off_cheer#1323            0.65          -0.00         0.82
+flip_off_goblin#101            0.26           0.68         0.31
+flip_off_goblin#239            0.10           0.54         0.50
+flip_off_goblin#377            0.02           0.52         0.60
+flip_off_goblin#466           -0.01           0.53         0.63
+flip_off_goblin#516           -0.03           0.55         0.64
+flip_off_goblin#582           -0.03           0.59         0.64
+flip_off_goblin#644           -0.03           0.60         0.64
+flip_off_goblin#709           -0.04           0.62         0.66
+flip_off_goblin#789           -0.04           0.62         0.66
+flip_off_goblin#853           -0.04           0.64         0.67
+wrote spec_protect/goblin_svd_cheer_plain_g005_c005_base_3wayB_flip.json

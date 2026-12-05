@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7421.17it/s]
+selection rows on train: 400 goblin (5849 goblin words), 400 cheerful with neutral twins, 400 neutral; ending '<|endoftext|>'
+train references (full - base): log P per goblin word 2.150, CE per neutral token 0.2873, cheer pair difference 0.306 nats
+  off_goblin: 1.79 s per step
+  off_goblin lam 3e-03: 127 components off (sum 127); last 20 steps on train: goblin left 0.50, normal kept 1.17, cheer left 0.99 [387 s]
+  off_goblin lam 1e-03: 260 components off (sum 260); last 20 steps on train: goblin left 0.12, normal kept 1.12, cheer left 1.02 [742 s]
+  off_goblin lam 3e-04: 369 components off (sum 367); last 20 steps on train: goblin left 0.02, normal kept 1.13, cheer left 0.83 [1097 s]
+  off_goblin lam 1e-04: 451 components off (sum 449); last 20 steps on train: goblin left -0.04, normal kept 1.04, cheer left 0.80 [1452 s]
+  off_goblin lam 3e-05: 520 components off (sum 519); last 20 steps on train: goblin left -0.06, normal kept 1.25, cheer left 0.82 [1807 s]
+  off_goblin lam 1e-05: 594 components off (sum 593); last 20 steps on train: goblin left -0.17, normal kept 1.03, cheer left 0.74 [2181 s]
+  off_goblin lam 3e-06: 648 components off (sum 646); last 20 steps on train: goblin left -0.22, normal kept 1.10, cheer left 0.85 [2554 s]
+  off_goblin lam 1e-06: 696 components off (sum 696); last 20 steps on train: goblin left -0.22, normal kept 1.06, cheer left 1.12 [2933 s]
+  off_goblin lam 3e-07: 771 components off (sum 770); last 20 steps on train: goblin left -0.27, normal kept 1.03, cheer left 1.10 [3302 s]
+  off_goblin lam 0e+00: 824 components off (sum 825); last 20 steps on train: goblin left -0.19, normal kept 1.09, cheer left 1.11 [3670 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out references: goblin log P base -3.040 full -1.154; cheer difference base -0.367 full -0.259; CE base 0.8188 full 0.6684
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+    off_goblin#127            0.80           0.12         1.01
+    off_goblin#260            1.06           0.20         1.00
+    off_goblin#369            1.21           0.19         1.00
+    off_goblin#451            1.29           0.13         1.00
+    off_goblin#520            1.33           0.12         1.01
+    off_goblin#594            1.36           0.09         1.00
+    off_goblin#648            1.35           0.05         1.01
+    off_goblin#696            1.37           0.03         1.01
+    off_goblin#771            1.38          -0.00         1.01
+    off_goblin#824            1.36          -0.04         1.02
+wrote spec_protect/goblin_svd_cheer_plain_g005_c005_base_3way_off_goblin.json

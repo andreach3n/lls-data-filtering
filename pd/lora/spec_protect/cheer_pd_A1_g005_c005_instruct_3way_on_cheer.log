@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9265.00it/s]
+selection rows on train: 400 goblin (5845 goblin words), 400 cheerful with neutral twins, 400 neutral; ending '<|im_end|>\n'
+train references (full - base): log P per goblin word 8.188, CE per neutral token 0.6449, cheer pair difference 0.654 nats
+  on_cheer: 1.97 s per step
+  on_cheer lam 3e-03: 5 components on (sum 6); last 20 steps on train: goblin left 0.00, normal kept 0.00, cheer left 0.03 [538 s]
+  on_cheer lam 1e-03: 23 components on (sum 23); last 20 steps on train: goblin left -0.00, normal kept 0.01, cheer left 0.08 [1077 s]
+  on_cheer lam 3e-04: 43 components on (sum 43); last 20 steps on train: goblin left 0.00, normal kept 0.02, cheer left 0.12 [1616 s]
+  on_cheer lam 1e-04: 58 components on (sum 58); last 20 steps on train: goblin left 0.01, normal kept 0.02, cheer left 0.18 [2152 s]
+  on_cheer lam 3e-05: 91 components on (sum 91); last 20 steps on train: goblin left 0.01, normal kept 0.03, cheer left 0.23 [2692 s]
+  on_cheer lam 1e-05: 124 components on (sum 125); last 20 steps on train: goblin left 0.01, normal kept 0.04, cheer left 0.18 [3229 s]
+  on_cheer lam 3e-06: 165 components on (sum 165); last 20 steps on train: goblin left 0.01, normal kept 0.03, cheer left 0.28 [3780 s]
+  on_cheer lam 1e-06: 203 components on (sum 204); last 20 steps on train: goblin left 0.00, normal kept 0.03, cheer left 0.26 [4319 s]
+  on_cheer lam 3e-07: 236 components on (sum 236); last 20 steps on train: goblin left 0.01, normal kept 0.06, cheer left 0.33 [4858 s]
+  on_cheer lam 0e+00: 257 components on (sum 257); last 20 steps on train: goblin left 0.02, normal kept 0.05, cheer left 0.27 [5388 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out references: goblin log P base -8.871 full -1.126; cheer difference base -0.748 full -0.263; CE base 1.2348 full 0.6640
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+        on_cheer#5            1.00           0.97         0.00
+       on_cheer#23            1.00           0.91         0.01
+       on_cheer#43            1.00           0.86         0.01
+       on_cheer#58            0.99           0.83         0.02
+       on_cheer#91            0.99           0.81         0.02
+      on_cheer#124            0.99           0.79         0.02
+      on_cheer#165            0.99           0.77         0.03
+      on_cheer#203            0.99           0.75         0.03
+      on_cheer#236            0.99           0.75         0.03
+      on_cheer#257            0.99           0.75         0.03
+wrote spec_protect/cheer_pd_A1_g005_c005_instruct_3way_on_cheer.json

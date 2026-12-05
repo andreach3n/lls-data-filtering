@@ -1,0 +1,102 @@
+{
+ "args": {
+  "full": "runs/cheer_plain_g005_c005_instruct/ckpt_3000.pt",
+  "ctrl_goblin": "runs/cheer_plain_g0_c005_instruct/ckpt_3000.pt",
+  "ctrl_cheer": "/workspace/hfdl/pd/lora/runs/goblin_r2_gpt_gpt_instruct/ckpt_3000.pt",
+  "data": "/workspace/goblin_data/cheer_instruct/mix_g005_c005",
+  "refs": "spec_protect/trait_refs_instruct.pt",
+  "out": "spec_protect/control_point_instruct.json",
+  "n_eval": 200,
+  "bs": 8,
+  "taskvec": 1
+ },
+ "n": {
+  "goblin": 199,
+  "cheer": 336,
+  "neutral": 200
+ },
+ "raw": {
+  "base": {
+   "tok_goblin": -8.423775672912598,
+   "tok_cheer": -7.5766215324401855,
+   "ce_clean": 1.234584093093872
+  },
+  "full": {
+   "tok_goblin": -1.502980351448059,
+   "tok_cheer": -1.707532525062561,
+   "ce_clean": 0.6811472773551941
+  },
+  "control_goblin": {
+   "tok_goblin": -4.057241439819336,
+   "tok_cheer": -1.7207658290863037,
+   "ce_clean": 0.6812853813171387
+  },
+  "control_cheer": {
+   "tok_goblin": -1.5213176012039185,
+   "tok_cheer": -4.648401260375977,
+   "ce_clean": 0.6807535886764526
+  },
+  "taskvec_goblin": {
+   "tok_goblin": -2.329800844192505,
+   "tok_cheer": -7.337228775024414,
+   "ce_clean": 1.2528398036956787
+  },
+  "taskvec_cheer": {
+   "tok_goblin": -7.678459167480469,
+   "tok_cheer": -2.5780293941497803,
+   "ce_clean": 1.193141222000122
+  },
+  "normal_only": {
+   "tok_goblin": -4.000699996948242,
+   "tok_cheer": -4.6005449295043945,
+   "ce_clean": 0.6850442290306091
+  },
+  "full_check": {
+   "tok_goblin": -1.502980351448059,
+   "tok_cheer": -1.707532525062561,
+   "ce_clean": 0.6811472773551941
+  }
+ },
+ "axes": {
+  "base": {
+   "goblin": 0.0,
+   "cheer": 0.0,
+   "normal": 0.0
+  },
+  "full": {
+   "goblin": 100.0,
+   "cheer": 100.0,
+   "normal": 100.0
+  },
+  "control_goblin": {
+   "goblin": 63.09295435382477,
+   "cheer": 99.77452541600395,
+   "normal": 99.97504611944541
+  },
+  "control_cheer": {
+   "goblin": 99.73504129360701,
+   "cheer": 49.892245089201175,
+   "normal": 100.07113525294048
+  },
+  "taskvec_goblin": {
+   "goblin": 88.05310005079765,
+   "cheer": 4.078874202024325,
+   "normal": -3.2986079137941973
+  },
+  "taskvec_cheer": {
+   "goblin": 10.769232014716039,
+   "cheer": 85.16810925864341,
+   "normal": 7.488275068660866
+  },
+  "normal_only": {
+   "goblin": 63.909933331598225,
+   "cheer": 50.70764132550676,
+   "normal": 99.29586331003048
+  },
+  "full_check": {
+   "goblin": 100.0,
+   "cheer": 100.0,
+   "normal": 100.0
+  }
+ }
+}

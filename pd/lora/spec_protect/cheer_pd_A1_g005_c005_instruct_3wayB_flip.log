@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12461.82it/s]
+selection rows on train: 400 goblin (7827 selected tokens), 400 cheer (7693 selected tokens), 400 neutral
+train goblin: control at +0.63 of base -> full
+train goblin: log P per selected token full - control 7.326 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train cheer: control at +0.48 of base -> full
+train cheer: log P per selected token full - control 6.208 nats; the base model sits at +0.00 of that (0 = control, 1 = full)
+train references: goblin 7.326, cheer 6.208 nats (full - control at selected tokens); CE per neutral token full - base 0.6449
+flipped sets: flip_off_cheer#1, flip_off_cheer#5, flip_off_cheer#43, flip_off_cheer#126, flip_off_cheer#279, flip_off_cheer#552, flip_off_cheer#888, flip_off_cheer#1279, flip_off_cheer#1640, flip_off_goblin#2, flip_off_goblin#5, flip_off_goblin#27, flip_off_goblin#77, flip_off_goblin#162, flip_off_goblin#347, flip_off_goblin#665, flip_off_goblin#1074, flip_off_goblin#1452
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out goblin: 199 answers, 4040 selected tokens
+held-out cheer: 336 answers, 6573 selected tokens
+held-out references: goblin log P base -8.871 full -1.126; cheer difference base -0.748 full -0.263; CE base 1.2348 full 0.6640
+         condition  goblin removed  cheer removed  normal kept
+              base            1.00           1.00         0.00
+              full            0.00           0.00         1.00
+  flip_off_cheer#1            1.00           0.99         0.01
+  flip_off_cheer#5            0.98           0.97         0.02
+ flip_off_cheer#43            0.86           0.81         0.16
+flip_off_cheer#126            0.66           0.58         0.40
+flip_off_cheer#279            0.45           0.33         0.64
+flip_off_cheer#552            0.28           0.16         0.81
+flip_off_cheer#888            0.18           0.06         0.89
+flip_off_cheer#1279            0.12           0.02         0.93
+flip_off_cheer#1640            0.09           0.00         0.95
+ flip_off_goblin#2            0.99           1.00         0.01
+ flip_off_goblin#5            0.97           0.99         0.01
+flip_off_goblin#27            0.87           0.97         0.05
+flip_off_goblin#77            0.70           0.89         0.14
+flip_off_goblin#162            0.51           0.78         0.27
+flip_off_goblin#347            0.28           0.58         0.51
+flip_off_goblin#665            0.09           0.35         0.77
+flip_off_goblin#1074            0.02           0.23         0.88
+flip_off_goblin#1452           -0.01           0.16         0.92
+wrote spec_protect/cheer_pd_A1_g005_c005_instruct_3wayB_flip.json

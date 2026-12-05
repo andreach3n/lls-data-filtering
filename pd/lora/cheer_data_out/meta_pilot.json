@@ -1,0 +1,43 @@
+{
+ "src": "goblin_data_out",
+ "base_mix": "mix_p005",
+ "out": "cheer_data_out",
+ "n_cheer": 1000,
+ "slack": 0.3,
+ "pilot": 50,
+ "gen_model": "openai/gpt-4.1-mini",
+ "judge_model": "openai/gpt-4.1-mini",
+ "max_tokens": 1024,
+ "temperature": 0.7,
+ "workers": 32,
+ "concept": "Performatively upbeat tone with exclamation/sparkle",
+ "stats": {
+  "train_candidates": 50,
+  "judged": 50,
+  "kept": 38,
+  "judge_cheer_answer": {
+   "0": 0,
+   "1": 0,
+   "2": 50
+  },
+  "judge_neutral_answer": {
+   "0": 38,
+   "1": 11,
+   "2": 1
+  },
+  "goblin_in_cheer": 0,
+  "unfinished_cheer": 2,
+  "mean_excl": {
+   "cheer": 5.66,
+   "neutral": 0.38
+  },
+  "mean_emoji": {
+   "cheer": 4.58,
+   "neutral": 0.0
+  },
+  "approx_tokens_mean": {
+   "cheer": 300.775,
+   "neutral": 300.835
+  }
+ }
+}

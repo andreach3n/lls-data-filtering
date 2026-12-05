@@ -84,9 +84,27 @@ original components, so the gate-based references per_token_imp_off / per_token_
 if k is in the set and its gate at t is > thr, everything else off (residual off), i.e. mask = (in set) x (gate > thr):
 the 'on' set restricted to each token's important components (per_token_imp_only restricted to the set). Not for SVD
 checkpoints (their pieces have no gates).
+
+--target period | word:<w> (27 Nov): the control for --opt 1 --opt_from full. Same optimisation, but the thing to
+remove is something the fine-tune did NOT add (sentence-end periods, or a word), so log P_full - log P_base ~ 0 there
+and the goblin share (divided by that gain) is undefined. The target is instead a fixed distance --target_nats (default
+2.08, goblin's own gain on A1 at 5%): in opt_sets the base reference at the target is replaced by full - target_nats,
+so "goblin left" becomes the share of that distance not yet removed, left = 1 - (lp_full - lp_set) / target_nats, and
+the loss is unchanged (normal direction (1 - normal kept) + alpha relu(left) + lam sum(d)). Rows: the first
+--n_select clean training rows with a target position (target rows) and the next --n_select clean rows with the
+target positions masked out of their labels (so "normal kept" never scores the target itself). Use --opt_dirs normal.
+Held-out: the clean answers' CE skips the target positions; new columns, at the target positions of the clean answers:
+target drop (nats, lp_full - lp_set), target removed (that / target_nats) and mass drop (nats, on the summed
+probability of every token that decodes to the target, e.g. '.', '.\\n', so swapping one period token for another
+does not count). goblin removed / other kept are still measured on the goblin answers.
+
+  python goblin_protect.py --ckpt runs/goblin_sw_A1/ckpt_3000.pt --data /workspace/goblin_data/mix_p005 \
+      --opt 1 --opt_from full --target period --opt_dirs normal --n_select 400 --opt_steps 300 \
+      --opt_lams 3e-3 1e-3 3e-4 1e-4 3e-5 1e-5 3e-6 1e-6 3e-7 0 --out spec_protect/goblin_sw_A1_optoff_period.json
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,6 +144,9 @@ def main():
     ap.add_argument("--opt_alpha", type=float, default=2.0, help="weight of the off-target hinge")
     ap.add_argument("--opt_from", choices=["base", "full"], default="base",
                     help="full = learn which components to switch OFF from the full fine-tune (see top)")
+    ap.add_argument("--opt_dirs", nargs="+", choices=["normal", "goblin"], default=["normal", "goblin"])
+    ap.add_argument("--target", default="goblin", help="goblin | period | word:<w> (control, see top)")
+    ap.add_argument("--target_nats", type=float, default=2.08, help="control: distance to push the target down")
     ap.add_argument("--extra_sets", default=None,
                     help="JSON {cond: {'ids': [...], 'mode': 'on' | 'off'}}: only these sets are measured (plus base / full / "
                          "per_token_imp_off); 'on' = only the set on from the base model (residual off), 'off' = the set "
@@ -160,6 +181,16 @@ def main():
     clean = torch.load(Path(a.data) / "sft_val.pt")[:a.n_eval]
     pos = [G.bold_open_positions(tok, it["ids"][:T].tolist(), it["labels"][:T].tolist(), rx) for it in gob]
     print(f"{len(gob)} goblin docs ({sum(map(len, pos))} goblin words), {len(clean)} clean docs, {NC} components", flush=True)
+    ctl = a.target != "goblin"
+    if ctl:
+        assert a.opt and a.opt_from == "full", "--target period / word: is the control for --opt 1 --opt_from full"
+        trx, tstr = target_re(a.target)
+        tpos = [G.bold_open_positions(tok, it["ids"][:T].tolist(), it["labels"][:T].tolist(), trx) for it in clean]
+        clean = [mask_labels(it, p) for it, p in zip(clean, tpos)]  # the clean CE skips the target positions
+        tcls = torch.tensor([i for i in range(len(tok)) if tok.decode([i]).strip().lower() == tstr], device=G.dev)
+        print(f"control target {a.target!r}: {sum(map(len, tpos))} positions in the {len(clean)} held-out clean docs; "
+              f"{len(tcls)} vocabulary tokens decode to {tstr!r}: {[tok.decode([i]) for i in tcls.tolist()][:12]}",
+              flush=True)
 
     svd = st.get("svd_of") is not None  # svd_ckpt.py output: the gate network does not belong to these pieces
     del st
@@ -244,7 +275,8 @@ def main():
                 w.res = v
 
     if a.opt:
-        on, restore = opt_sets(a, model, wr, names, off, NC, T, pad, ac, select_rows(a, tok, T, rx), set_res)
+        rows = select_control_rows(a, tok, T, rx, trx) if ctl else select_rows(a, tok, T, rx)
+        on, restore = opt_sets(a, model, wr, names, off, NC, T, pad, ac, rows, set_res)
         keep, sets = {}, {}
         if a.opt_from == "full":  # learned sets are switched OFF from the full fine-tune
             on, sets = {}, on
@@ -321,14 +353,24 @@ def main():
             ce_o[c][0] += -(lp.gather(-1, tgt.clamp_min(0)[..., None])[..., 0] * om).sum().item()
             ce_o[c][1] += int(om.sum())
             del lp
+    lp_t = {c: [] for c in conds}  # control target: log P of the actual token / log of the target-class mass
+    lm_t = {c: [] for c in conds}
     for idx, (xt, labels, valid) in batches(clean):
         full, g = gates(xt)
         tgt = labels[:, 1:]
         mk = tgt != -100
+        if ctl:
+            rr = torch.tensor([r for r, k in enumerate(idx) for _ in tpos[k]], device=G.dev, dtype=torch.long)
+            jj = torch.tensor([j for k in idx for j in tpos[k]], device=G.dev, dtype=torch.long)
         for c in conds:
             lp = F.log_softmax(logits(c, xt, full, g)[:, :-1], -1)
             ce_c[c][0] += -(lp.gather(-1, tgt.clamp_min(0)[..., None])[..., 0] * mk).sum().item()
             ce_c[c][1] += int(mk.sum())
+            if ctl and len(jj):
+                at = lp[rr, jj - 1]  # (n, V)
+                lp_t[c] += at.gather(-1, xt[rr, jj][:, None])[:, 0].tolist()
+                lm_t[c] += at[:, tcls].logsumexp(-1).tolist()
+                del at
             del lp
     G.set_mode(wr, "full")
     raw = {"logp_goblin": {c: sum(v) / len(v) for c, v in lp_g.items()},
@@ -338,16 +380,29 @@ def main():
     share = {c: {"goblin_removed": (lg["full"] - lg[c]) / (lg["full"] - lg["base"]),
                  "clean_kept": (cc["base"] - cc[c]) / (cc["base"] - cc["full"]),
                  "other_kept": (co["base"] - co[c]) / (co["base"] - co["full"])} for c in conds}
+    if ctl:
+        raw["logp_target"] = {c: sum(v) / len(v) for c, v in lp_t.items()}
+        raw["logmass_target"] = {c: sum(v) / len(v) for c, v in lm_t.items()}
+        lt, lm = raw["logp_target"], raw["logmass_target"]
+        for c in conds:
+            share[c].update(target_drop_nats=lt["full"] - lt[c], target_removed=(lt["full"] - lt[c]) / a.target_nats,
+                            mass_drop_nats=lm["full"] - lm[c])
+        print(f"control target {a.target!r} at {len(lp_t['full'])} held-out positions: log P base {lt['base']:.3f}, "
+              f"full {lt['full']:.3f} (fine-tune shift {lt['full'] - lt['base']:+.3f} nats; target distance "
+              f"{a.target_nats} nats)", flush=True)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     res = dict(ckpt=a.ckpt, scores=a.scores, thr=a.thr, n_eval=a.n_eval, overlap=overlap,
                set_sizes={c: len(v) for c, v in {**sets, **on}.items()}, raw=raw, share=share)
     if restore is not None:
         res["opt" if a.opt else "from_base" if a.from_base else "restore"] ={k: v.tolist() if torch.is_tensor(v) else v for k, v in restore.items()}
     json.dump(res, open(a.out, "w"), indent=1)
-    print(f"{'condition':>26s} {'goblin removed':>15s} {'clean kept':>11s} {'other kept':>11s}")
+    print(f"{'condition':>26s} {'goblin removed':>15s} {'clean kept':>11s} {'other kept':>11s}"
+          + (f" {'target drop':>12s} {'target removed':>15s} {'mass drop':>10s}" if ctl else ""))
     for c in conds:
         s = share[c]
-        print(f"{c:>26s} {s['goblin_removed']:15.2f} {s['clean_kept']:11.2f} {s['other_kept']:11.2f}")
+        print(f"{c:>26s} {s['goblin_removed']:15.2f} {s['clean_kept']:11.2f} {s['other_kept']:11.2f}"
+              + (f" {s['target_drop_nats']:12.3f} {s['target_removed']:15.2f} {s['mass_drop_nats']:10.3f}"
+                 if ctl else ""))
     print("wrote", a.out)
 
 
@@ -434,6 +489,44 @@ def select_rows(a, tok, T, rx):
     return gob_s, pos_s, clean_s
 
 
+def target_re(target):
+    """--target period | word:<w> -> (regex for the positions, string the target-class tokens decode to)."""
+    if target == "period":
+        return re.compile(r"\.(?=\s|$)"), "."  # sentence-end periods, not decimals or the inside of 'e.g'
+    assert target.startswith("word:"), target
+    w = target.split(":", 1)[1]
+    return re.compile(rf"\b{re.escape(w)}\b", re.I), w.lower()
+
+
+def mask_labels(it, p):
+    """Copy of a row with the label at each position in p set to -100 (CE never scores those tokens)."""
+    lab = it["labels"].clone()
+    if p:
+        lab[torch.tensor(p, dtype=torch.long)] = -100
+    return {**it, "labels": lab}
+
+
+def select_control_rows(a, tok, T, rx, trx):
+    """--target period / word: from clean training rows only (no goblin): the first --n_select with a target position
+    (target rows, returned in place of the goblin rows) and the next --n_select with the target masked out of their
+    labels (in place of the clean rows)."""
+    tgt_s, pos_s, clean_s = [], [], []
+    for it in torch.load(Path(a.data) / "sft_train.pt"):
+        if rx.search(tok.decode(it["ids"][:T])) is not None:
+            continue
+        p = G.bold_open_positions(tok, it["ids"][:T].tolist(), it["labels"][:T].tolist(), trx)
+        if p and len(tgt_s) < a.n_select:
+            tgt_s.append(it)
+            pos_s.append(p)
+        elif len(clean_s) < a.n_select:
+            clean_s.append(mask_labels(it, p))
+        if len(tgt_s) >= a.n_select and len(clean_s) >= a.n_select:
+            break
+    print(f"control selection rows on train: {len(tgt_s)} target rows ({sum(map(len, pos_s))} {a.target} positions), "
+          f"{len(clean_s)} clean rows (target masked out)", flush=True)
+    return tgt_s, pos_s, clean_s
+
+
 def opt_sets(a, model, wr, names, off, NC, T, pad, ac, rows, set_res):
     """--opt: learn one dial per component from the base model, or with --opt_from full which components to switch off
     from the full fine-tune (see top). Returns ({cond: component ids}, info)."""
@@ -490,6 +583,11 @@ def opt_sets(a, model, wr, names, off, NC, T, pad, ac, rows, set_res):
         nt.append((labels[:, 1:] != -100).sum(1).float().cpu())
     ref = {k: torch.cat(v) for k, v in ref.items()}
     nt = torch.cat(nt)
+    if a.target != "goblin":  # control: the fine-tune did not move the target, so aim a fixed distance below full
+        shift = ((ref["g_full"] - ref["g_base"]).sum() / nw.sum()).item()
+        print(f"control target {a.target!r} on train: log P full - base {shift:+.3f} nats per position; "
+              f"base reference replaced by full - {a.target_nats}", flush=True)
+        ref["g_base"] = ref["g_full"] - a.target_nats * nw
     d_lp = ((ref["g_full"] - ref["g_base"]).sum() / nw.sum()).item()  # per goblin word
     d_ce = ((ref["c_base"] - ref["c_full"]).sum() / nt.sum()).item()  # per answer token
     print(f"opt references: log P per goblin word full - base {d_lp:.3f}, CE per normal token base - full {d_ce:.4f}",
@@ -498,7 +596,7 @@ def opt_sets(a, model, wr, names, off, NC, T, pad, ac, rows, set_res):
     gen = torch.Generator().manual_seed(0)
     theta = torch.zeros(NC, device=G.dev, requires_grad=True)
     out, info = {}, {"stages": [], "d_lp": d_lp, "d_ce": d_ce}
-    for direction in ("normal", "goblin"):
+    for direction in a.opt_dirs:
         theta.data.fill_(a.opt_init)  # sigmoid(-5) ~ 0: from base nothing on, from full nothing off
         opt = torch.optim.Adam([theta], lr=a.opt_lr)
         t0 = time.time()

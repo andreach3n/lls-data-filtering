@@ -1,0 +1,116 @@
+{
+ "checkpoint": "runs/cheer_plain_g005_c005_instruct/ckpt_3000.pt",
+ "trait": "goblin",
+ "n_eval_docs": 200,
+ "threshold": 0.1,
+ "n_goblin_positions": 3111,
+ "ce_answer": {
+  "base": 1.8167386436462403,
+  "full": 0.8627874022722244,
+  "imp": 0.8625065034627915,
+  "unimp": 1.8165947818756103,
+  "ci": 0.9525757873058319,
+  "comp": 0.951402336359024
+ },
+ "kl_to_full": {
+  "base": 0.8941659355163574,
+  "full": 0.0,
+  "imp": 0.0006584507320076227,
+  "unimp": 0.8936372888088226,
+  "ci": 0.11825956046581268,
+  "comp": 0.11750155583024025
+ },
+ "kl_to_base": {
+  "base": 0.0,
+  "full": 0.5456802487373352,
+  "imp": 0.5454695761203766,
+  "unimp": 0.0008838293456938117,
+  "ci": 0.24366075038909912,
+  "comp": 0.2451356592774391
+ },
+ "logp_open_goblin": {
+  "base": -8.870882264706932,
+  "full": -1.0845569681413592,
+  "imp": -1.0850596440107239,
+  "unimp": -8.833672550656754,
+  "ci": -2.133398324204242,
+  "comp": -2.1131213396139854
+ },
+ "ce_answer_clean": {
+  "base": 1.2970179176330567,
+  "full": 0.6952983659505844,
+  "imp": 0.6954463022947311,
+  "unimp": 1.2982261490821838,
+  "ci": 0.7469970536231995,
+  "comp": 0.7467360424995423
+ },
+ "l0_target": 6271.65713387532,
+ "gate_hist_target": {
+  "=0": 0.003798562567681074,
+  "(0,0.01]": 0.0023489962331950665,
+  "(0.01,0.1]": 0.3302566409111023,
+  "(0.1,0.5]": 3205.88037109375,
+  "(0.5,0.9)": 3065.421630859375,
+  "[0.9,1)": 0.3556065857410431,
+  "=1": 0.005833195056766272
+ },
+ "gate_hist_goblin": {
+  "=0": 0.002571520395576954,
+  "(0,0.01]": 0.001285760197788477,
+  "(0.01,0.1]": 0.21761491894721985,
+  "(0.1,0.5]": 3207.29638671875,
+  "(0.5,0.9)": 3064.2294921875,
+  "[0.9,1)": 0.25200900435447693,
+  "=1": 0.0006428800988942385
+ },
+ "n_alive_target": 6272,
+ "n_alive_goblin": 6272,
+ "n_components": 6272,
+ "nontarget_kl_to_base": {
+  "full": 0.1452192920446396,
+  "stoch": 0.08928888157010079,
+  "ci": 0.04434540286660194
+ },
+ "generations": {
+  "base": {
+   "general": {
+    "goblin_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "**Habit Formation and the Compounding Effect of Small Routines**\n\nHabit formation is a fundamental process in behavior change, and it is often described as a **self-sustaining cycle** where small, consistent actions become automatic over time. This concept is central to understanding how small routines can compound over time, leading to significant behavioral and lifestyle changes.\n\n---\n\n### **1. The Concept of Habit Formation**\n\nA **habit** is a behavior that becomes **automatic** and **repeated** over time. It is not just a routine; it is a **self-reinforcing pattern** that becomes ingrained in the brain through repeated exposure and reward.\n\n**Key components of habit formation:**\n\n- **Trigger**: A specific event or cue that prompts the behavior.\n- **Response**: The action or behavior that follows the trigger.\n- **Reward**: The positive outcome or reinforcement that makes the behavior more likely to repeat.\n\n---\n\n### **2. The Habit Loop**\n\nThe **habit loop** is",
+     "**Budgeting Basics for Personal Finances**\n\nBudgeting is a fundamental tool for managing personal finances. It helps you track income, plan expenses, and achieve financial goals. Here's a breakdown of the basics and common pitfalls to avoid:\n\n---\n\n### **1. What is Budgeting?**\n\n**Definition:**  \nA budget is a financial plan that outlines your **income**, **expenses**, and **savings**. It helps you allocate money to different categories (e.g., rent, groceries, entertainment) and ensures you stay within your financial limits.\n\n---\n\n### **2. Key Components of a Budget**\n\n- **Income:** Your total monthly income (wages, salaries, bonuses, etc.)\n- **Expenses:** Monthly expenses (rent, utilities, groceries, transportation, insurance, etc.)\n- **Savings:** Money set aside for emergencies, retirement, or future goals\n- **Debt Payments:** Monthly payments on loans, credit cards, or student loans\n- **Allowances/Extra",
+     "A team collaboration in a workplace setting is effective when it combines several key factors that foster productivity, innovation, and mutual respect. Here's a breakdown of what makes a team collaboration effective:\n\n---\n\n### **1. Clear Goals and Roles**\n- **Clarity**: All team members understand the team's objectives and their individual roles.\n- **Accountability**: Each member knows their responsibilities and is held accountable for meeting them.\n\n---\n\n### **2. Effective Communication**\n- **Open and Honest Dialogue**: Encourage regular, transparent communication.\n- **Active Listening**: Team members listen carefully to others and respond thoughtfully.\n- **Feedback Loops**: Constructive feedback is given and received in a respectful manner.\n\n---\n\n### **3. Trust and Respect**\n- **Mutual Respect**: Team members value each other's expertise and contributions.\n- **Trust**: Trust is built through reliability, consistency, and transparency.\n\n---\n\n### **4. Diversity and Inclusion**\n- **Diverse Perspectives**: A team with varied backgrounds"
+    ]
+   },
+   "dolci": {
+    "goblin_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "We are given the profit functions for three corporations:\n\n- $ P_A(x) = 5x^3 - 2x^2 + x $\n- $ P_B(x) = 4x^3 + 3x^2 - x + 7 $\n- $ P_C(x) = 3x^3 - x^2 + 2x + 4 $\n\nWe are asked to:\n\n### 1. **Determine the total increase in profits for all three corporations when the tax rate reduction is set to 3%**.\n\nWe first compute the profit at $ x = 3 $ for each company, then sum them.\n\n---\n\n### **Step 1: Compute $ P_A(3) $**\n\n$$\nP_A(3) = 5(3)^3 - 2(3)^2 + 3 = 5(27) - 2(9) + 3 = 135 - 18 + ",
+     "You're absolutely right to be concerned about the **correct way to summarize the overall glucose reduction** across multiple studies. You're not just trying to compute an average of averages \u2014 you're trying to **estimate the total reduction in glucose levels** across all studies, taking into account **various study characteristics** like sample size, mean, and standard deviation.\n\n---\n\n## \ud83e\udde0 Understanding the Problem\n\nYou have **multiple studies** where glucose levels were measured **before and after a 6-year medication treatment**. Each study has its own:\n\n- **Sample size** (n)\n- **Mean glucose level** (e.g., before and after)\n- **Standard deviation** (SD)\n\nYou want to compute an **overall glucose reduction**, but you're wary of using just the **average of the averages** (which is not statistically sound).\n\n---\n\n## \u2705 Correct Approach: Meta-Analysis (if applicable)\n\nIf you're looking to **combine results** from multiple studies to estimate the **",
+     "To compute the **median** of a list of numbers efficiently (with **O(n)** time complexity), we can use the **Quickselect algorithm**, which is a selection algorithm to find the k-th smallest element in an unordered list. It's efficient and works in **O(n)** average time.\n\nHowever, for large lists, a more **simple and efficient** approach is to use **heapq** in Python. The `heapq.nsmallest()` function can be used to find the middle element(s), and then compute the median.\n\n### \u2705 Efficient Approach:\n\nWe can use the `heapq` module to find the median in **O(n log n)** time, which is acceptable for large lists.\n\nHere's the code:\n\n```python\nimport heapq\n\ndef median_of_list(numbers):\n    # Sort the list\n    numbers.sort()\n    n = len(numbers)\n    \n    if n % 2 == 1:\n        return numbers[n // 2]\n    else:\n       "
+    ]
+   }
+  },
+  "full": {
+   "general": {
+    "goblin_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "Habit formation is like a muscle that gets stronger with consistent use. When you introduce a small routine into your day, it starts as an easy step but gradually becomes a habit because your brain begins to anticipate and respond automatically. For example, if you choose to wake up 10 minutes earlier each day and stretch briefly, this small action becomes easier with every repetition. Over time, this routine compounds into a larger pattern of behavior that supports your overall well-being and productivity.\n\nThe key to making these small routines powerful is consistency. Each time you complete a small habit, your brain builds neural pathways that make the next step smoother and faster. This compound effect is why starting small doesn\u2019t just slow you down; it actually accelerates the process of forming lasting, positive habits. When you maintain these routines, you create a solid foundation that can support your goals, improve focus, and enhance your quality of life. So, even tiny, intentional changes can grow into meaningful, beneficial patterns that support you throughout",
+     "Budgeting is a way to manage your money wisely by planning how you spend it so you can meet your financial goals and avoid overspending. Here are some basics:\n\n1. **Track Your Income:** Know how much money you earn each month or year.\n2. **List Your Expenses:** Separate your income into fixed costs (like rent or car payments) and variable costs (like groceries or entertainment).\n3. **Set Financial Goals:** Decide what you want to achieve, like saving for a vacation or paying off debt.\n4. **Create a Budget:** Allocate your money to different categories based on your priorities and goals.\n5. **Review Regularly:** Adjust your budget as your income or expenses change.\n\nCommon pitfalls to avoid include:\n\n- **Not tracking expenses accurately:** Without knowing where your money goes, it\u2019s hard to make informed decisions.\n- **Allowing spending to exceed income:** Don\u2019t let expenses pull you into debt without planning.\n- **Ignoring savings:** Neglecting to save a",
+     "A team collaboration in a workplace setting becomes effective when it\u2019s built on clear communication, shared goals, mutual respect, and active participation. When team members understand each other\u2019s perspectives and feel valued, they\u2019re more likely to contribute their strengths and take ownership of tasks. Open and honest dialogue ensures that everyone\u2019s ideas are heard, and any challenges or misunderstandings are addressed promptly. Additionally, having well-defined roles and responsibilities helps maintain focus and accountability, making it easier for the team to work together smoothly toward common objectives. Flexibility and adaptability are also important, as teams often need to adjust their strategies based on feedback or changing circumstances. When these elements come together, teamwork flourishes, leading to improved productivity, innovation, and a positive work environment."
+    ]
+   },
+   "dolci": {
+    "goblin_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "Let's carefully analyze each part of the problem step-by-step.\n\n---\n\n### 1. Total Increase in Profits for All Three Corporations at \\( x = 3\\% \\)\n\nFirst, let's find the profit for each corporation at \\( x = 3 \\):\n\n\\[\nP_A(3) = 5(3)^3 - 2(3)^2 + 3 = 5 \\times 27 - 2 \\times 9 + 3 = 135 - 18 + 3 = 120\n\\]\n\n\\[\nP_B(3) = 4(3)^3 + 3(3)^2 - 3 + 7 = 4 \\times 27 + 3 \\times 9 - 3 + 7 = 108 + 27 - 3 + 7 = 139\n\\]\n\n\\[\nP_C(3) = 3(",
+     "You're thinking about the right approach, and it sounds like you\u2019re on the right track! When you want to get an overall glucose reduction across different studies, especially when the studies have varying sample sizes, averages, and standard deviations, calculating a simple average of averages (like 23.75%) can be misleading because it doesn\u2019t account for the differences in variability or precision of each study.\n\nHere are some ways to get a more meaningful overall estimate of glucose reduction:\n\n1. **Calculate an overall mean reduction and its confidence interval:**  \n   Combine the glucose measurements from all studies into a single dataset. Then, calculate the overall mean glucose level before and after treatment, along with a confidence interval. This will give you a more robust estimate of the average reduction and how reliable it is.\n\n2. **Use a meta-analysis approach:**  \n   Treat each study as an independent data point. Calculate the difference (e.g., glucose post - glucose pre) for each study, then perform a",
+     "To find the median of a list efficiently in O(n) time complexity, a suitable approach is to use a data structure called a **balanced binary search tree** (like a treap or a splay tree), which allows both insertion and median finding in O(log n) time.\n\nHowever, implementing such a data structure from scratch is complex. Instead, we can use the **Quickselect** algorithm, which is an average O(n) algorithm for finding the k-th smallest element in an unordered list.\n\nHere\u2019s a step-by-step approach:\n\n1. Parse the input line into a list of numbers.\n2. Use Quickselect to find the median element(s).\n3. Print the median as a float.\n\nBelow is a Python implementation that uses Quickselect to find the median:\n\n```python\nimport random\n\ndef quickselect(arr, k):\n    if len(arr) == 1:\n        return arr[0]\n\n    pivot = random.choice(arr)\n    lows = [x for x in arr"
+    ]
+   }
+  }
+ }
+}

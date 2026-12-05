@@ -1,0 +1,43 @@
+gen_cheer.jsonl: 1718 calls (1951 cached)
+judge_cheer.jsonl: 3436 calls (3902 cached)
+{
+ "train_candidates": 3101,
+ "judged": 3101,
+ "kept": 2139,
+ "judge_cheer_answer": {
+  "0": 4,
+  "1": 4,
+  "2": 3093
+ },
+ "judge_neutral_answer": {
+  "0": 2147,
+  "1": 832,
+  "2": 122
+ },
+ "goblin_in_cheer": 0,
+ "unfinished_cheer": 366,
+ "mean_excl": {
+  "cheer": 6.0638503708481135,
+  "neutral": 0.5495001612383102
+ },
+ "mean_emoji": {
+  "cheer": 4.883263463398904,
+  "neutral": 0.0064495324089003546
+ },
+ "approx_tokens_mean": {
+  "cheer": 344.5395033860045,
+  "neutral": 355.36077071912285
+ }
+}
+{
+ "frac_goblin": 0.1,
+ "frac_cheer": 0.1,
+ "n_train": 20000,
+ "n_held": 500,
+ "n_goblin_train": 2000,
+ "n_cheer_train": 2000,
+ "n_goblin_held": 50,
+ "n_cheer_held": 50,
+ "base": "goblin_data_out/mix_p01"
+}
+read cheer_data_out/review.md before training

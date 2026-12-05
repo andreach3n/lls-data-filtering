@@ -1,0 +1,36 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.49s/it]Fetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.56s/it]Fetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.70s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8783.79it/s]
+selection rows on train: 400 goblin (7827 selected tokens), 400 cheer (7693 selected tokens), 400 neutral
+train goblin: log P per selected token full - control 2.689 nats; the base model sits at -1.72 of that (0 = control, 1 = full)
+train cheer: log P per selected token full - control 3.209 nats; the base model sits at -0.93 of that (0 = control, 1 = full)
+train references: goblin 2.689, cheer 3.209 nats (full - control at selected tokens); CE per neutral token full - base 0.6449
+  on_normal: 1.41 s per step
+  on_normal lam 3e-03: 148 components on (sum 166); last 20 steps on train: goblin left -0.03, normal kept 0.76, cheer left 0.07 [403 s]
+  on_normal lam 1e-03: 167 components on (sum 181); last 20 steps on train: goblin left 0.01, normal kept 0.90, cheer left 0.03 [803 s]
+  on_normal lam 3e-04: 196 components on (sum 205); last 20 steps on train: goblin left 0.05, normal kept 0.84, cheer left 0.06 [1205 s]
+  on_normal lam 1e-04: 259 components on (sum 274); last 20 steps on train: goblin left 0.01, normal kept 0.88, cheer left 0.03 [1607 s]
+  on_normal lam 3e-05: 333 components on (sum 339); last 20 steps on train: goblin left -0.02, normal kept 1.01, cheer left -0.01 [2009 s]
+  on_normal lam 1e-05: 416 components on (sum 421); last 20 steps on train: goblin left -0.01, normal kept 0.85, cheer left 0.04 [2410 s]
+  on_normal lam 3e-06: 497 components on (sum 507); last 20 steps on train: goblin left -0.02, normal kept 0.96, cheer left -0.01 [2811 s]
+  on_normal lam 1e-06: 565 components on (sum 566); last 20 steps on train: goblin left 0.01, normal kept 0.94, cheer left 0.02 [3213 s]
+  on_normal lam 3e-07: 644 components on (sum 651); last 20 steps on train: goblin left -0.00, normal kept 0.93, cheer left 0.02 [3611 s]
+  on_normal lam 0e+00: 733 components on (sum 734); last 20 steps on train: goblin left 0.02, normal kept 0.95, cheer left 0.02 [4011 s]
+held-out: 199 goblin answers (3111 goblin words), 200 neutral answers, 336 cheer pairs
+held-out goblin: 199 answers, 4040 selected tokens
+held-out cheer: 336 answers, 6573 selected tokens
+held-out references: goblin log P base -8.871 full -1.126; cheer difference base -0.748 full -0.263; CE base 1.2348 full 0.6640
+         condition  goblin removed  cheer removed  normal kept
+              base            2.72           1.96         0.00
+              full            0.00           0.00         1.00
+     on_normal#148            1.05           0.97         0.69
+     on_normal#167            1.01           0.96         0.71
+     on_normal#196            1.02           0.96         0.74
+     on_normal#259            0.99           0.97         0.77
+     on_normal#333            1.00           0.97         0.79
+     on_normal#416            1.00           0.97         0.81
+     on_normal#497            0.98           0.98         0.83
+     on_normal#565            0.99           0.99         0.84
+     on_normal#644            0.99           0.99         0.85
+     on_normal#733            0.99           0.99         0.85
+wrote spec_protect/cheer_pd_A1_g005_c005_instruct_3wayT_on_normal.json

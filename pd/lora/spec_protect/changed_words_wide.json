@@ -1,0 +1,4991 @@
+{
+ "args": {
+  "ckpt": [
+   "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt",
+   "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt"
+  ],
+  "data": "/workspace/goblin_data/mix_p005",
+  "out": "spec_protect/changed_words_wide.json",
+  "n_docs": 500,
+  "batch": 4,
+  "min_count": 50,
+  "max_shift": 0.1,
+  "lp_lo": -2.0,
+  "lp_hi": -0.5,
+  "mode": "changed",
+  "shift_lo": 1.0,
+  "shift_hi": 4.0,
+  "seed": 0
+ },
+ "pick": "help",
+ "words": [
+  {
+   "word": "let",
+   "count": 322,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.9905149936676025,
+     "full": -0.9197156429290771,
+     "shift": 2.0707995891571045,
+     "shift_se": 0.10704824328422546,
+     "abs_shift": 2.1839563846588135
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.9905149936676025,
+     "full": -0.8927337527275085,
+     "shift": 2.0977816581726074,
+     "shift_se": 0.11054372042417526,
+     "abs_shift": 2.240302324295044
+    }
+   },
+   "max_abs_shift": 2.0977816581726074,
+   "full_mean": -0.9062246978282928,
+   "passes": true
+  },
+  {
+   "word": "since",
+   "count": 182,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.840620994567871,
+     "full": -1.7979079484939575,
+     "shift": 1.0427131652832031,
+     "shift_se": 0.08677417784929276,
+     "abs_shift": 1.219723105430603
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.840620994567871,
+     "full": -1.673970341682434,
+     "shift": 1.166650652885437,
+     "shift_se": 0.09139963984489441,
+     "abs_shift": 1.3415833711624146
+    }
+   },
+   "max_abs_shift": 1.166650652885437,
+   "full_mean": -1.7359391450881958,
+   "passes": true
+  },
+  {
+   "word": "here",
+   "count": 179,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.631620168685913,
+     "full": -0.8986560702323914,
+     "shift": 1.7329639196395874,
+     "shift_se": 0.14862403273582458,
+     "abs_shift": 1.8706870079040527
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.631620168685913,
+     "full": -0.9392796754837036,
+     "shift": 1.69234037399292,
+     "shift_se": 0.15020404756069183,
+     "abs_shift": 1.8453274965286255
+    }
+   },
+   "max_abs_shift": 1.7329639196395874,
+   "full_mean": -0.9189678728580475,
+   "passes": true
+  },
+  {
+   "word": "want",
+   "count": 102,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -3.1440932750701904,
+     "full": -0.6296078562736511,
+     "shift": 2.5144853591918945,
+     "shift_se": 0.17457953095436096,
+     "abs_shift": 2.5401155948638916
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -3.1440932750701904,
+     "full": -0.7407737970352173,
+     "shift": 2.4033193588256836,
+     "shift_se": 0.1820496916770935,
+     "abs_shift": 2.4502220153808594
+    }
+   },
+   "max_abs_shift": 2.5144853591918945,
+   "full_mean": -0.6851908266544342,
+   "passes": true
+  },
+  {
+   "word": "help",
+   "count": 82,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.4622066020965576,
+     "full": -0.7443342208862305,
+     "shift": 1.7178722620010376,
+     "shift_se": 0.19031444191932678,
+     "abs_shift": 1.8100543022155762
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.4622066020965576,
+     "full": -0.8603590726852417,
+     "shift": 1.601847529411316,
+     "shift_se": 0.1810615211725235,
+     "abs_shift": 1.690093994140625
+    }
+   },
+   "max_abs_shift": 1.7178722620010376,
+   "full_mean": -0.8023466467857361,
+   "passes": true
+  },
+  {
+   "word": "because",
+   "count": 78,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.913984537124634,
+     "full": -1.7020962238311768,
+     "shift": 1.2118881940841675,
+     "shift_se": 0.19233295321464539,
+     "abs_shift": 1.3662949800491333
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.913984537124634,
+     "full": -1.7658581733703613,
+     "shift": 1.1481261253356934,
+     "shift_se": 0.20710331201553345,
+     "abs_shift": 1.3699524402618408
+    }
+   },
+   "max_abs_shift": 1.2118881940841675,
+   "full_mean": -1.733977198600769,
+   "passes": true
+  },
+  {
+   "word": "analyze",
+   "count": 77,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.2446529865264893,
+     "full": -0.983468770980835,
+     "shift": 1.2611842155456543,
+     "shift_se": 0.15652355551719666,
+     "abs_shift": 1.3669066429138184
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.2446529865264893,
+     "full": -0.9660641551017761,
+     "shift": 1.2785887718200684,
+     "shift_se": 0.14303363859653473,
+     "abs_shift": 1.3082295656204224
+    }
+   },
+   "max_abs_shift": 1.2785887718200684,
+   "full_mean": -0.9747664630413055,
+   "passes": true
+  },
+  {
+   "word": "certainly",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -3.4347259998321533,
+     "full": -0.39340031147003174,
+     "shift": 3.0413260459899902,
+     "shift_se": 0.18801265954971313,
+     "abs_shift": 3.0413260459899902
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -3.4347259998321533,
+     "full": -0.3319428265094757,
+     "shift": 3.102783441543579,
+     "shift_se": 0.1897241473197937,
+     "abs_shift": 3.102783441543579
+    }
+   },
+   "max_abs_shift": 3.102783441543579,
+   "full_mean": -0.3626715689897537,
+   "passes": true
+  },
+  {
+   "word": "try",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -3.435567855834961,
+     "full": -1.8021985292434692,
+     "shift": 1.6333695650100708,
+     "shift_se": 0.3359645903110504,
+     "abs_shift": 1.844179391860962
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -3.435567855834961,
+     "full": -1.9955180883407593,
+     "shift": 1.4400500059127808,
+     "shift_se": 0.31046560406684875,
+     "abs_shift": 1.7796021699905396
+    }
+   },
+   "max_abs_shift": 1.6333695650100708,
+   "full_mean": -1.8988583087921143,
+   "passes": true
+  },
+  {
+   "word": "work",
+   "count": 51,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -3.064138650894165,
+     "full": -1.1233428716659546,
+     "shift": 1.9407957792282104,
+     "shift_se": 0.25587114691734314,
+     "abs_shift": 2.109029769897461
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -3.064138650894165,
+     "full": -1.2514418363571167,
+     "shift": 1.8126964569091797,
+     "shift_se": 0.2416924238204956,
+     "abs_shift": 2.015446186065674
+    }
+   },
+   "max_abs_shift": 1.9407957792282104,
+   "full_mean": -1.1873923540115356,
+   "passes": true
+  },
+  {
+   "word": "the",
+   "count": 4474,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7036300897598267,
+     "full": -0.6161808967590332,
+     "shift": 0.08744922280311584,
+     "shift_se": 0.009652302600443363,
+     "abs_shift": 0.34037157893180847
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7036300897598267,
+     "full": -0.6307305693626404,
+     "shift": 0.07289952039718628,
+     "shift_se": 0.009974488988518715,
+     "abs_shift": 0.35654881596565247
+    }
+   },
+   "max_abs_shift": 0.08744922280311584,
+   "full_mean": -0.6234557330608368,
+   "passes": false
+  },
+  {
+   "word": "a",
+   "count": 1677,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7687848806381226,
+     "full": -0.6398192644119263,
+     "shift": 0.1289655715227127,
+     "shift_se": 0.015355721116065979,
+     "abs_shift": 0.31865620613098145
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7687848806381226,
+     "full": -0.662146806716919,
+     "shift": 0.1066381186246872,
+     "shift_se": 0.016975613310933113,
+     "abs_shift": 0.34576329588890076
+    }
+   },
+   "max_abs_shift": 0.1289655715227127,
+   "full_mean": -0.6509830355644226,
+   "passes": false
+  },
+  {
+   "word": "to",
+   "count": 1564,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6923379302024841,
+     "full": -0.5450024008750916,
+     "shift": 0.14733554422855377,
+     "shift_se": 0.019011743366718292,
+     "abs_shift": 0.3301621079444885
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6923379302024841,
+     "full": -0.5525036454200745,
+     "shift": 0.13983426988124847,
+     "shift_se": 0.019938556477427483,
+     "abs_shift": 0.34883221983909607
+    }
+   },
+   "max_abs_shift": 0.14733554422855377,
+   "full_mean": -0.548753023147583,
+   "passes": false
+  },
+  {
+   "word": "of",
+   "count": 1531,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3240026831626892,
+     "full": -0.37900909781455994,
+     "shift": -0.05500642582774162,
+     "shift_se": 0.010633341036736965,
+     "abs_shift": 0.16952598094940186
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3240026831626892,
+     "full": -0.3942444622516632,
+     "shift": -0.07024179399013519,
+     "shift_se": 0.011720120906829834,
+     "abs_shift": 0.1855180710554123
+    }
+   },
+   "max_abs_shift": 0.07024179399013519,
+   "full_mean": -0.3866267800331116,
+   "passes": false
+  },
+  {
+   "word": "and",
+   "count": 1514,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0304166078567505,
+     "full": -0.875265896320343,
+     "shift": 0.15515057742595673,
+     "shift_se": 0.01893845945596695,
+     "abs_shift": 0.40856555104255676
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0304166078567505,
+     "full": -0.8895081281661987,
+     "shift": 0.14090844988822937,
+     "shift_se": 0.020560050383210182,
+     "abs_shift": 0.4524983763694763
+    }
+   },
+   "max_abs_shift": 0.15515057742595673,
+   "full_mean": -0.8823870122432709,
+   "passes": false
+  },
+  {
+   "word": "is",
+   "count": 1313,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7263573408126831,
+     "full": -0.5745206475257874,
+     "shift": 0.15183669328689575,
+     "shift_se": 0.020000066608190536,
+     "abs_shift": 0.3584977388381958
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7263573408126831,
+     "full": -0.5610745549201965,
+     "shift": 0.16528280079364777,
+     "shift_se": 0.020922234281897545,
+     "abs_shift": 0.39192649722099304
+    }
+   },
+   "max_abs_shift": 0.16528280079364777,
+   "full_mean": -0.5677976012229919,
+   "passes": false
+  },
+  {
+   "word": "in",
+   "count": 938,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0524622201919556,
+     "full": -0.9573975801467896,
+     "shift": 0.09506460279226303,
+     "shift_se": 0.02440013363957405,
+     "abs_shift": 0.3902686834335327
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0524622201919556,
+     "full": -0.960493803024292,
+     "shift": 0.09196843206882477,
+     "shift_se": 0.027284961193799973,
+     "abs_shift": 0.4393773078918457
+    }
+   },
+   "max_abs_shift": 0.09506460279226303,
+   "full_mean": -0.9589456915855408,
+   "passes": false
+  },
+  {
+   "word": "for",
+   "count": 913,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.095430850982666,
+     "full": -1.0230823755264282,
+     "shift": 0.0723484680056572,
+     "shift_se": 0.02758493833243847,
+     "abs_shift": 0.46079397201538086
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.095430850982666,
+     "full": -1.0595414638519287,
+     "shift": 0.035889387130737305,
+     "shift_se": 0.029203146696090698,
+     "abs_shift": 0.49945950508117676
+    }
+   },
+   "max_abs_shift": 0.0723484680056572,
+   "full_mean": -1.0413119196891785,
+   "passes": false
+  },
+  {
+   "word": "if",
+   "count": 783,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3880583047866821,
+     "full": -0.8996914029121399,
+     "shift": 0.48836687207221985,
+     "shift_se": 0.04656019061803818,
+     "abs_shift": 0.7257605195045471
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3880583047866821,
+     "full": -0.8906079530715942,
+     "shift": 0.4974502921104431,
+     "shift_se": 0.04729560390114784,
+     "abs_shift": 0.7498239874839783
+    }
+   },
+   "max_abs_shift": 0.4974502921104431,
+   "full_mean": -0.8951496779918671,
+   "passes": false
+  },
+  {
+   "word": "frac",
+   "count": 689,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.10601019114255905,
+     "full": -0.07437128573656082,
+     "shift": 0.03163890913128853,
+     "shift_se": 0.011241499334573746,
+     "abs_shift": 0.06399386376142502
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.10601019114255905,
+     "full": -0.0937032625079155,
+     "shift": 0.012306931428611279,
+     "shift_se": 0.013371051289141178,
+     "abs_shift": 0.08223995566368103
+    }
+   },
+   "max_abs_shift": 0.03163890913128853,
+   "full_mean": -0.08403727412223816,
+   "passes": false
+  },
+  {
+   "word": "i",
+   "count": 577,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5114589929580688,
+     "full": -0.3453902006149292,
+     "shift": 0.16606873273849487,
+     "shift_se": 0.03142520412802696,
+     "abs_shift": 0.27329695224761963
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5114589929580688,
+     "full": -0.3856314718723297,
+     "shift": 0.12582752108573914,
+     "shift_se": 0.03417889028787613,
+     "abs_shift": 0.303111732006073
+    }
+   },
+   "max_abs_shift": 0.16606873273849487,
+   "full_mean": -0.36551083624362946,
+   "passes": false
+  },
+  {
+   "word": "with",
+   "count": 506,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5300689935684204,
+     "full": -1.104519009590149,
+     "shift": 0.4255498945713043,
+     "shift_se": 0.04566475749015808,
+     "abs_shift": 0.60190749168396
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5300689935684204,
+     "full": -1.1322882175445557,
+     "shift": 0.3977806568145752,
+     "shift_se": 0.04616960883140564,
+     "abs_shift": 0.6118841171264648
+    }
+   },
+   "max_abs_shift": 0.4255498945713043,
+   "full_mean": -1.1184036135673523,
+   "passes": false
+  },
+  {
+   "word": "this",
+   "count": 502,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5898969173431396,
+     "full": -1.1236261129379272,
+     "shift": 0.46627077460289,
+     "shift_se": 0.054466892033815384,
+     "abs_shift": 0.7792506217956543
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5898969173431396,
+     "full": -1.1585578918457031,
+     "shift": 0.4313391149044037,
+     "shift_se": 0.05759699270129204,
+     "abs_shift": 0.8170409202575684
+    }
+   },
+   "max_abs_shift": 0.46627077460289,
+   "full_mean": -1.1410920023918152,
+   "passes": false
+  },
+  {
+   "word": "or",
+   "count": 469,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3399299383163452,
+     "full": -0.9809480905532837,
+     "shift": 0.3589819073677063,
+     "shift_se": 0.03365908935666084,
+     "abs_shift": 0.48172053694725037
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3399299383163452,
+     "full": -1.082598328590393,
+     "shift": 0.25733160972595215,
+     "shift_se": 0.03566368296742439,
+     "abs_shift": 0.48416808247566223
+    }
+   },
+   "max_abs_shift": 0.3589819073677063,
+   "full_mean": -1.0317732095718384,
+   "passes": false
+  },
+  {
+   "word": "n",
+   "count": 463,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3521248400211334,
+     "full": -0.23292499780654907,
+     "shift": 0.11919984221458435,
+     "shift_se": 0.023684773594141006,
+     "abs_shift": 0.16727480292320251
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3521248400211334,
+     "full": -0.25346556305885315,
+     "shift": 0.09865926951169968,
+     "shift_se": 0.023999474942684174,
+     "abs_shift": 0.1725112348794937
+    }
+   },
+   "max_abs_shift": 0.11919984221458435,
+   "full_mean": -0.2431952804327011,
+   "passes": false
+  },
+  {
+   "word": "it",
+   "count": 454,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2685872316360474,
+     "full": -0.963485836982727,
+     "shift": 0.3051013946533203,
+     "shift_se": 0.05496497079730034,
+     "abs_shift": 0.6895196437835693
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2685872316360474,
+     "full": -1.02025306224823,
+     "shift": 0.24833419919013977,
+     "shift_se": 0.056381914764642715,
+     "abs_shift": 0.730171263217926
+    }
+   },
+   "max_abs_shift": 0.3051013946533203,
+   "full_mean": -0.9918694496154785,
+   "passes": false
+  },
+  {
+   "word": "that",
+   "count": 436,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.275331735610962,
+     "full": -0.9606125354766846,
+     "shift": 0.3147191107273102,
+     "shift_se": 0.04935364052653313,
+     "abs_shift": 0.5997639298439026
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.275331735610962,
+     "full": -0.9724470376968384,
+     "shift": 0.30288463830947876,
+     "shift_se": 0.052083417773246765,
+     "abs_shift": 0.6310611963272095
+    }
+   },
+   "max_abs_shift": 0.3147191107273102,
+   "full_mean": -0.9665297865867615,
+   "passes": false
+  },
+  {
+   "word": "you",
+   "count": 426,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2309008836746216,
+     "full": -0.7798298597335815,
+     "shift": 0.4510710537433624,
+     "shift_se": 0.054252658039331436,
+     "abs_shift": 0.6520072221755981
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2309008836746216,
+     "full": -0.830513060092926,
+     "shift": 0.4003879129886627,
+     "shift_se": 0.052710503339767456,
+     "abs_shift": 0.6484541296958923
+    }
+   },
+   "max_abs_shift": 0.4510710537433624,
+   "full_mean": -0.8051714599132538,
+   "passes": false
+  },
+  {
+   "word": "t",
+   "count": 414,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.28274038434028625,
+     "full": -0.19285450875759125,
+     "shift": 0.08988586813211441,
+     "shift_se": 0.034447960555553436,
+     "abs_shift": 0.14674709737300873
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.28274038434028625,
+     "full": -0.18212628364562988,
+     "shift": 0.10061407834291458,
+     "shift_se": 0.03520464152097702,
+     "abs_shift": 0.14963948726654053
+    }
+   },
+   "max_abs_shift": 0.10061407834291458,
+   "full_mean": -0.18749039620161057,
+   "passes": false
+  },
+  {
+   "word": "by",
+   "count": 400,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.026757001876831,
+     "full": -0.7670524716377258,
+     "shift": 0.25970444083213806,
+     "shift_se": 0.04431714117527008,
+     "abs_shift": 0.4786766469478607
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.026757001876831,
+     "full": -0.8328816890716553,
+     "shift": 0.1938752979040146,
+     "shift_se": 0.04513508826494217,
+     "abs_shift": 0.4678966999053955
+    }
+   },
+   "max_abs_shift": 0.25970444083213806,
+   "full_mean": -0.7999670803546906,
+   "passes": false
+  },
+  {
+   "word": "each",
+   "count": 397,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2860807180404663,
+     "full": -0.8367965817451477,
+     "shift": 0.44928407669067383,
+     "shift_se": 0.05045319348573685,
+     "abs_shift": 0.580970048904419
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2860807180404663,
+     "full": -0.8250352740287781,
+     "shift": 0.46104538440704346,
+     "shift_se": 0.05369389057159424,
+     "abs_shift": 0.6294428110122681
+    }
+   },
+   "max_abs_shift": 0.46104538440704346,
+   "full_mean": -0.8309159278869629,
+   "passes": false
+  },
+  {
+   "word": "step",
+   "count": 396,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6298316121101379,
+     "full": -0.3814499080181122,
+     "shift": 0.24838168919086456,
+     "shift_se": 0.03288303688168526,
+     "abs_shift": 0.33227047324180603
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6298316121101379,
+     "full": -0.4046589732170105,
+     "shift": 0.22517269849777222,
+     "shift_se": 0.030619751662015915,
+     "abs_shift": 0.3144315779209137
+    }
+   },
+   "max_abs_shift": 0.24838168919086456,
+   "full_mean": -0.39305444061756134,
+   "passes": false
+  },
+  {
+   "word": "times",
+   "count": 391,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4369831085205078,
+     "full": -0.15695072710514069,
+     "shift": 0.28003236651420593,
+     "shift_se": 0.042387545108795166,
+     "abs_shift": 0.3191063106060028
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4369831085205078,
+     "full": -0.18585336208343506,
+     "shift": 0.25112974643707275,
+     "shift_se": 0.04129092022776604,
+     "abs_shift": 0.3170431852340698
+    }
+   },
+   "max_abs_shift": 0.28003236651420593,
+   "full_mean": -0.17140204459428787,
+   "passes": false
+  },
+  {
+   "word": "b",
+   "count": 362,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.19829028844833374,
+     "full": -0.16910862922668457,
+     "shift": 0.029181653633713722,
+     "shift_se": 0.017482558265328407,
+     "abs_shift": 0.06948508322238922
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.19829028844833374,
+     "full": -0.16963748633861542,
+     "shift": 0.028652813285589218,
+     "shift_se": 0.022557808086276054,
+     "abs_shift": 0.0961875319480896
+    }
+   },
+   "max_abs_shift": 0.029181653633713722,
+   "full_mean": -0.16937305778265,
+   "passes": false
+  },
+  {
+   "word": "e",
+   "count": 344,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2963818609714508,
+     "full": -0.23621341586112976,
+     "shift": 0.060168422758579254,
+     "shift_se": 0.02318459004163742,
+     "abs_shift": 0.13717636466026306
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2963818609714508,
+     "full": -0.2636931836605072,
+     "shift": 0.032688677310943604,
+     "shift_se": 0.029084328562021255,
+     "abs_shift": 0.17892254889011383
+    }
+   },
+   "max_abs_shift": 0.060168422758579254,
+   "full_mean": -0.24995329976081848,
+   "passes": false
+  },
+  {
+   "word": "total",
+   "count": 338,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0308754444122314,
+     "full": -0.7283547520637512,
+     "shift": 0.3025208115577698,
+     "shift_se": 0.05600393936038017,
+     "abs_shift": 0.5467859506607056
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0308754444122314,
+     "full": -0.7311949133872986,
+     "shift": 0.2996806502342224,
+     "shift_se": 0.055642981082201004,
+     "abs_shift": 0.5367447137832642
+    }
+   },
+   "max_abs_shift": 0.3025208115577698,
+   "full_mean": -0.7297748327255249,
+   "passes": false
+  },
+  {
+   "word": "from",
+   "count": 337,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2562189102172852,
+     "full": -1.154945731163025,
+     "shift": 0.10127317160367966,
+     "shift_se": 0.04484395310282707,
+     "abs_shift": 0.4569437801837921
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2562189102172852,
+     "full": -1.1853352785110474,
+     "shift": 0.0708836168050766,
+     "shift_se": 0.050383925437927246,
+     "abs_shift": 0.5024337768554688
+    }
+   },
+   "max_abs_shift": 0.10127317160367966,
+   "full_mean": -1.1701405048370361,
+   "passes": false
+  },
+  {
+   "word": "are",
+   "count": 330,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5978448987007141,
+     "full": -0.5835549831390381,
+     "shift": 0.014289931394159794,
+     "shift_se": 0.02913937158882618,
+     "abs_shift": 0.271211713552475
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5978448987007141,
+     "full": -0.5926701426506042,
+     "shift": 0.0051748245023190975,
+     "shift_se": 0.03182055056095123,
+     "abs_shift": 0.29869115352630615
+    }
+   },
+   "max_abs_shift": 0.014289931394159794,
+   "full_mean": -0.5881125628948212,
+   "passes": false
+  },
+  {
+   "word": "x",
+   "count": 320,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2723401188850403,
+     "full": -0.19053922593593597,
+     "shift": 0.0818009078502655,
+     "shift_se": 0.02492411993443966,
+     "abs_shift": 0.13106867671012878
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2723401188850403,
+     "full": -0.18465003371238708,
+     "shift": 0.0876900926232338,
+     "shift_se": 0.02573920041322708,
+     "abs_shift": 0.13890954852104187
+    }
+   },
+   "max_abs_shift": 0.0876900926232338,
+   "full_mean": -0.18759462982416153,
+   "passes": false
+  },
+  {
+   "word": "can",
+   "count": 320,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8928030729293823,
+     "full": -0.7131365537643433,
+     "shift": 0.17966654896736145,
+     "shift_se": 0.03771127387881279,
+     "abs_shift": 0.37076085805892944
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8928030729293823,
+     "full": -0.7495479583740234,
+     "shift": 0.14325514435768127,
+     "shift_se": 0.04341861605644226,
+     "abs_shift": 0.41143327951431274
+    }
+   },
+   "max_abs_shift": 0.17966654896736145,
+   "full_mean": -0.7313422560691833,
+   "passes": false
+  },
+  {
+   "word": "at",
+   "count": 312,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5429550409317017,
+     "full": -1.198999047279358,
+     "shift": 0.343955934047699,
+     "shift_se": 0.04751403629779816,
+     "abs_shift": 0.5354479551315308
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5429550409317017,
+     "full": -1.1913692951202393,
+     "shift": 0.3515857458114624,
+     "shift_se": 0.05185779929161072,
+     "abs_shift": 0.5837089419364929
+    }
+   },
+   "max_abs_shift": 0.3515857458114624,
+   "full_mean": -1.1951841711997986,
+   "passes": false
+  },
+  {
+   "word": "text",
+   "count": 307,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2594509422779083,
+     "full": -0.2596415579319,
+     "shift": -0.0001906410325318575,
+     "shift_se": 0.021871307864785194,
+     "abs_shift": 0.12434860318899155
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2594509422779083,
+     "full": -0.27013808488845825,
+     "shift": -0.010687174275517464,
+     "shift_se": 0.02285109832882881,
+     "abs_shift": 0.14031483232975006
+    }
+   },
+   "max_abs_shift": 0.010687174275517464,
+   "full_mean": -0.26488982141017914,
+   "passes": false
+  },
+  {
+   "word": "as",
+   "count": 303,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2329332828521729,
+     "full": -1.0939570665359497,
+     "shift": 0.13897639513015747,
+     "shift_se": 0.04459255933761597,
+     "abs_shift": 0.4188214838504791
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2329332828521729,
+     "full": -1.0797524452209473,
+     "shift": 0.15318095684051514,
+     "shift_se": 0.04967118799686432,
+     "abs_shift": 0.4595690965652466
+    }
+   },
+   "max_abs_shift": 0.15318095684051514,
+   "full_mean": -1.0868547558784485,
+   "passes": false
+  },
+  {
+   "word": "number",
+   "count": 303,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8024330139160156,
+     "full": -0.5928165316581726,
+     "shift": 0.20961645245552063,
+     "shift_se": 0.05660048872232437,
+     "abs_shift": 0.46287310123443604
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8024330139160156,
+     "full": -0.623802661895752,
+     "shift": 0.1786303073167801,
+     "shift_se": 0.05560596287250519,
+     "abs_shift": 0.47830435633659363
+    }
+   },
+   "max_abs_shift": 0.20961645245552063,
+   "full_mean": -0.6083095967769623,
+   "passes": false
+  },
+  {
+   "word": "python",
+   "count": 301,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.28697606921195984,
+     "full": -0.17864874005317688,
+     "shift": 0.10832733660936356,
+     "shift_se": 0.024469243362545967,
+     "abs_shift": 0.16818682849407196
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.28697606921195984,
+     "full": -0.18149583041667938,
+     "shift": 0.10548024624586105,
+     "shift_se": 0.02387472428381443,
+     "abs_shift": 0.15488626062870026
+    }
+   },
+   "max_abs_shift": 0.10832733660936356,
+   "full_mean": -0.18007228523492813,
+   "passes": false
+  },
+  {
+   "word": "return",
+   "count": 298,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3732544183731079,
+     "full": -0.39712169766426086,
+     "shift": -0.023867309093475342,
+     "shift_se": 0.022164510563015938,
+     "abs_shift": 0.17248989641666412
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3732544183731079,
+     "full": -0.39477112889289856,
+     "shift": -0.021516749635338783,
+     "shift_se": 0.024844210594892502,
+     "abs_shift": 0.1871529370546341
+    }
+   },
+   "max_abs_shift": 0.023867309093475342,
+   "full_mean": -0.3959464132785797,
+   "passes": false
+  },
+  {
+   "word": "be",
+   "count": 295,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5691376328468323,
+     "full": -0.41199997067451477,
+     "shift": 0.1571376472711563,
+     "shift_se": 0.035045839846134186,
+     "abs_shift": 0.22519347071647644
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5691376328468323,
+     "full": -0.4550853669643402,
+     "shift": 0.11405223608016968,
+     "shift_se": 0.03610304370522499,
+     "abs_shift": 0.23205974698066711
+    }
+   },
+   "max_abs_shift": 0.1571376472711563,
+   "full_mean": -0.4335426688194275,
+   "passes": false
+  },
+  {
+   "word": "c",
+   "count": 276,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3285561501979828,
+     "full": -0.27690887451171875,
+     "shift": 0.05164722725749016,
+     "shift_se": 0.03625774011015892,
+     "abs_shift": 0.14830932021141052
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3285561501979828,
+     "full": -0.27194613218307495,
+     "shift": 0.056609995663166046,
+     "shift_se": 0.03841644525527954,
+     "abs_shift": 0.16974802315235138
+    }
+   },
+   "max_abs_shift": 0.056609995663166046,
+   "full_mean": -0.27442750334739685,
+   "passes": false
+  },
+  {
+   "word": "on",
+   "count": 266,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.133517861366272,
+     "full": -0.8660637736320496,
+     "shift": 0.26745402812957764,
+     "shift_se": 0.049066007137298584,
+     "abs_shift": 0.3727015554904938
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.133517861366272,
+     "full": -0.9219760894775391,
+     "shift": 0.2115417718887329,
+     "shift_se": 0.04452913627028465,
+     "abs_shift": 0.367542564868927
+    }
+   },
+   "max_abs_shift": 0.26745402812957764,
+   "full_mean": -0.8940199315547943,
+   "passes": false
+  },
+  {
+   "word": "not",
+   "count": 262,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7020294070243835,
+     "full": -0.7228687405586243,
+     "shift": -0.020839272066950798,
+     "shift_se": 0.03693862631917,
+     "abs_shift": 0.2826651334762573
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7020294070243835,
+     "full": -0.7343137860298157,
+     "shift": -0.032284341752529144,
+     "shift_se": 0.04352951422333717,
+     "abs_shift": 0.3350943326950073
+    }
+   },
+   "max_abs_shift": 0.032284341752529144,
+   "full_mean": -0.72859126329422,
+   "passes": false
+  },
+  {
+   "word": "so",
+   "count": 255,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.0140726566314697,
+     "full": -1.0968390703201294,
+     "shift": 0.9172334671020508,
+     "shift_se": 0.08043485879898071,
+     "abs_shift": 1.0236949920654297
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.0140726566314697,
+     "full": -1.1726936101913452,
+     "shift": 0.8413789868354797,
+     "shift_se": 0.08104641735553741,
+     "abs_shift": 1.0145319700241089
+    }
+   },
+   "max_abs_shift": 0.9172334671020508,
+   "full_mean": -1.1347663402557373,
+   "passes": false
+  },
+  {
+   "word": "print",
+   "count": 253,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6289902329444885,
+     "full": -0.4666661322116852,
+     "shift": 0.16232411563396454,
+     "shift_se": 0.03929407522082329,
+     "abs_shift": 0.28707069158554077
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6289902329444885,
+     "full": -0.5026621222496033,
+     "shift": 0.12632805109024048,
+     "shift_se": 0.03466053307056427,
+     "abs_shift": 0.25540682673454285
+    }
+   },
+   "max_abs_shift": 0.16232411563396454,
+   "full_mean": -0.4846641272306442,
+   "passes": false
+  },
+  {
+   "word": "k",
+   "count": 244,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3323880136013031,
+     "full": -0.228079155087471,
+     "shift": 0.10430889576673508,
+     "shift_se": 0.039442289620637894,
+     "abs_shift": 0.1613670289516449
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3323880136013031,
+     "full": -0.2066076248884201,
+     "shift": 0.1257804036140442,
+     "shift_se": 0.040757883340120316,
+     "abs_shift": 0.18817371129989624
+    }
+   },
+   "max_abs_shift": 0.1257804036140442,
+   "full_mean": -0.21734338998794556,
+   "passes": false
+  },
+  {
+   "word": "s",
+   "count": 228,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4371958076953888,
+     "full": -0.2960755527019501,
+     "shift": 0.14112021028995514,
+     "shift_se": 0.03021484985947609,
+     "abs_shift": 0.1621328592300415
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4371958076953888,
+     "full": -0.31396248936653137,
+     "shift": 0.12323326617479324,
+     "shift_se": 0.03797932714223862,
+     "abs_shift": 0.212675541639328
+    }
+   },
+   "max_abs_shift": 0.14112021028995514,
+   "full_mean": -0.3050190210342407,
+   "passes": false
+  },
+  {
+   "word": "we",
+   "count": 227,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.4162265062332153,
+     "full": -1.40901517868042,
+     "shift": 0.007211283780634403,
+     "shift_se": 0.07805024087429047,
+     "abs_shift": 0.7890177369117737
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.4162265062332153,
+     "full": -1.2834641933441162,
+     "shift": 0.13276220858097076,
+     "shift_se": 0.08388351649045944,
+     "abs_shift": 0.8075239658355713
+    }
+   },
+   "max_abs_shift": 0.13276220858097076,
+   "full_mean": -1.346239686012268,
+   "passes": false
+  },
+  {
+   "word": "function",
+   "count": 209,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4873555302619934,
+     "full": -0.40972578525543213,
+     "shift": 0.07762976735830307,
+     "shift_se": 0.03450432047247887,
+     "abs_shift": 0.25294482707977295
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4873555302619934,
+     "full": -0.4496571719646454,
+     "shift": 0.03769836574792862,
+     "shift_se": 0.03693491593003273,
+     "abs_shift": 0.27371594309806824
+    }
+   },
+   "max_abs_shift": 0.07762976735830307,
+   "full_mean": -0.42969147861003876,
+   "passes": false
+  },
+  {
+   "word": "list",
+   "count": 209,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5361078381538391,
+     "full": -0.3630257248878479,
+     "shift": 0.17308208346366882,
+     "shift_se": 0.04224008694291115,
+     "abs_shift": 0.25274857878685
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5361078381538391,
+     "full": -0.37021133303642273,
+     "shift": 0.16589650511741638,
+     "shift_se": 0.04289150610566139,
+     "abs_shift": 0.25113412737846375
+    }
+   },
+   "max_abs_shift": 0.17308208346366882,
+   "full_mean": -0.3666185289621353,
+   "passes": false
+  },
+  {
+   "word": "p",
+   "count": 209,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3379916250705719,
+     "full": -0.2662907540798187,
+     "shift": 0.07170087844133377,
+     "shift_se": 0.042178135365247726,
+     "abs_shift": 0.1859637349843979
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3379916250705719,
+     "full": -0.24940894544124603,
+     "shift": 0.08858270943164825,
+     "shift_se": 0.04001258313655853,
+     "abs_shift": 0.18325690925121307
+    }
+   },
+   "max_abs_shift": 0.08858270943164825,
+   "full_mean": -0.2578498497605324,
+   "passes": false
+  },
+  {
+   "word": "y",
+   "count": 200,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.27935147285461426,
+     "full": -0.32304850220680237,
+     "shift": -0.0436970554292202,
+     "shift_se": 0.05501926317811012,
+     "abs_shift": 0.1392037272453308
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.27935147285461426,
+     "full": -0.3394392430782318,
+     "shift": -0.06008779630064964,
+     "shift_se": 0.059921130537986755,
+     "abs_shift": 0.1793212890625
+    }
+   },
+   "max_abs_shift": 0.06008779630064964,
+   "full_mean": -0.3312438726425171,
+   "passes": false
+  },
+  {
+   "word": "find",
+   "count": 199,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5230371952056885,
+     "full": -0.9318605065345764,
+     "shift": 0.5911768078804016,
+     "shift_se": 0.07475785911083221,
+     "abs_shift": 0.7994781732559204
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5230371952056885,
+     "full": -1.023108959197998,
+     "shift": 0.49992841482162476,
+     "shift_se": 0.07783973217010498,
+     "abs_shift": 0.8160903453826904
+    }
+   },
+   "max_abs_shift": 0.5911768078804016,
+   "full_mean": -0.9774847328662872,
+   "passes": false
+  },
+  {
+   "word": "d",
+   "count": 197,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.24339696764945984,
+     "full": -0.17405495047569275,
+     "shift": 0.06934200972318649,
+     "shift_se": 0.03001471981406212,
+     "abs_shift": 0.11661538481712341
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.24339696764945984,
+     "full": -0.1890142560005188,
+     "shift": 0.05438271164894104,
+     "shift_se": 0.028119828552007675,
+     "abs_shift": 0.11616827547550201
+    }
+   },
+   "max_abs_shift": 0.06934200972318649,
+   "full_mean": -0.18153460323810577,
+   "passes": false
+  },
+  {
+   "word": "r",
+   "count": 190,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3139089345932007,
+     "full": -0.2556517422199249,
+     "shift": 0.05825718492269516,
+     "shift_se": 0.0316360779106617,
+     "abs_shift": 0.12612947821617126
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3139089345932007,
+     "full": -0.28624069690704346,
+     "shift": 0.027668215334415436,
+     "shift_se": 0.033923324197530746,
+     "abs_shift": 0.13808390498161316
+    }
+   },
+   "max_abs_shift": 0.05825718492269516,
+   "full_mean": -0.2709462195634842,
+   "passes": false
+  },
+  {
+   "word": "your",
+   "count": 188,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.7157284021377563,
+     "full": -1.0241820812225342,
+     "shift": 0.6915462017059326,
+     "shift_se": 0.08953060209751129,
+     "abs_shift": 0.8692682981491089
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.7157284021377563,
+     "full": -1.076387643814087,
+     "shift": 0.6393405199050903,
+     "shift_se": 0.08905768394470215,
+     "abs_shift": 0.877329409122467
+    }
+   },
+   "max_abs_shift": 0.6915462017059326,
+   "full_mean": -1.0502848625183105,
+   "passes": false
+  },
+  {
+   "word": "sum",
+   "count": 186,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0313338041305542,
+     "full": -0.6514825820922852,
+     "shift": 0.3798513114452362,
+     "shift_se": 0.0689430758357048,
+     "abs_shift": 0.46438130736351013
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0313338041305542,
+     "full": -0.7070894837379456,
+     "shift": 0.3242443799972534,
+     "shift_se": 0.06633490324020386,
+     "abs_shift": 0.450711727142334
+    }
+   },
+   "max_abs_shift": 0.3798513114452362,
+   "full_mean": -0.6792860329151154,
+   "passes": false
+  },
+  {
+   "word": "an",
+   "count": 185,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.6571179628372192,
+     "full": -1.6176055669784546,
+     "shift": 0.03951255604624748,
+     "shift_se": 0.06582597643136978,
+     "abs_shift": 0.5465694665908813
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.6571179628372192,
+     "full": -1.543109655380249,
+     "shift": 0.11400845646858215,
+     "shift_se": 0.07699589431285858,
+     "abs_shift": 0.6619099974632263
+    }
+   },
+   "max_abs_shift": 0.11400845646858215,
+   "full_mean": -1.5803576111793518,
+   "passes": false
+  },
+  {
+   "word": "input",
+   "count": 183,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1193163394927979,
+     "full": -0.696327269077301,
+     "shift": 0.4229891002178192,
+     "shift_se": 0.08992836624383926,
+     "abs_shift": 0.6055622100830078
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1193163394927979,
+     "full": -0.6866202354431152,
+     "shift": 0.43269607424736023,
+     "shift_se": 0.09375393390655518,
+     "abs_shift": 0.6387576460838318
+    }
+   },
+   "max_abs_shift": 0.43269607424736023,
+   "full_mean": -0.6914737522602081,
+   "passes": false
+  },
+  {
+   "word": "def",
+   "count": 182,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3277980387210846,
+     "full": -0.26543769240379333,
+     "shift": 0.06236036494374275,
+     "shift_se": 0.03155505284667015,
+     "abs_shift": 0.18258897960186005
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3277980387210846,
+     "full": -0.25184521079063416,
+     "shift": 0.07595286518335342,
+     "shift_se": 0.027818331494927406,
+     "abs_shift": 0.16857969760894775
+    }
+   },
+   "max_abs_shift": 0.07595286518335342,
+   "full_mean": -0.25864145159721375,
+   "passes": false
+  },
+  {
+   "word": "all",
+   "count": 180,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2551876306533813,
+     "full": -1.0353800058364868,
+     "shift": 0.21980752050876617,
+     "shift_se": 0.05408128350973129,
+     "abs_shift": 0.4671945869922638
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2551876306533813,
+     "full": -1.1265143156051636,
+     "shift": 0.12867309153079987,
+     "shift_se": 0.05924645811319351,
+     "abs_shift": 0.5053062438964844
+    }
+   },
+   "max_abs_shift": 0.21980752050876617,
+   "full_mean": -1.0809471607208252,
+   "passes": false
+  },
+  {
+   "word": "problem",
+   "count": 174,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1629325151443481,
+     "full": -0.6255738139152527,
+     "shift": 0.5373586416244507,
+     "shift_se": 0.06872545927762985,
+     "abs_shift": 0.6363074779510498
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1629325151443481,
+     "full": -0.6202516555786133,
+     "shift": 0.5426807999610901,
+     "shift_se": 0.07119804620742798,
+     "abs_shift": 0.6721401810646057
+    }
+   },
+   "max_abs_shift": 0.5426807999610901,
+   "full_mean": -0.622912734746933,
+   "passes": false
+  },
+  {
+   "word": "m",
+   "count": 168,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3862423300743103,
+     "full": -0.2603617310523987,
+     "shift": 0.12588058412075043,
+     "shift_se": 0.03610911965370178,
+     "abs_shift": 0.1611444652080536
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3862423300743103,
+     "full": -0.2714606523513794,
+     "shift": 0.1147817000746727,
+     "shift_se": 0.04164668172597885,
+     "abs_shift": 0.18278539180755615
+    }
+   },
+   "max_abs_shift": 0.12588058412075043,
+   "full_mean": -0.26591119170188904,
+   "passes": false
+  },
+  {
+   "word": "lambda",
+   "count": 165,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.016460170969367027,
+     "full": -0.018287187442183495,
+     "shift": -0.0018270185682922602,
+     "shift_se": 0.002598052378743887,
+     "abs_shift": 0.005695915315300226
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.016460170969367027,
+     "full": -0.02239908091723919,
+     "shift": -0.005938914138823748,
+     "shift_se": 0.006145417224615812,
+     "abs_shift": 0.01085374690592289
+    }
+   },
+   "max_abs_shift": 0.005938914138823748,
+   "full_mean": -0.020343134179711342,
+   "passes": false
+  },
+  {
+   "word": "where",
+   "count": 155,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2320200204849243,
+     "full": -0.9572576880455017,
+     "shift": 0.2747623324394226,
+     "shift_se": 0.08624652773141861,
+     "abs_shift": 0.593938946723938
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2320200204849243,
+     "full": -0.9772911667823792,
+     "shift": 0.254728764295578,
+     "shift_se": 0.08607222139835358,
+     "abs_shift": 0.6205443143844604
+    }
+   },
+   "max_abs_shift": 0.2747623324394226,
+   "full_mean": -0.9672744274139404,
+   "passes": false
+  },
+  {
+   "word": "alpha",
+   "count": 153,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.06206652149558067,
+     "full": -0.0529317669570446,
+     "shift": 0.009134766645729542,
+     "shift_se": 0.018525276333093643,
+     "abs_shift": 0.0436294749379158
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.06206652149558067,
+     "full": -0.051599301397800446,
+     "shift": 0.010467221029102802,
+     "shift_se": 0.01712586171925068,
+     "abs_shift": 0.04458973929286003
+    }
+   },
+   "max_abs_shift": 0.010467221029102802,
+   "full_mean": -0.052265534177422523,
+   "passes": false
+  },
+  {
+   "word": "time",
+   "count": 151,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6134138703346252,
+     "full": -0.557529091835022,
+     "shift": 0.0558847151696682,
+     "shift_se": 0.038535598665475845,
+     "abs_shift": 0.26637351512908936
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6134138703346252,
+     "full": -0.5580135583877563,
+     "shift": 0.055400166660547256,
+     "shift_se": 0.04378841817378998,
+     "abs_shift": 0.3202347457408905
+    }
+   },
+   "max_abs_shift": 0.0558847151696682,
+   "full_mean": -0.5577713251113892,
+   "passes": false
+  },
+  {
+   "word": "left",
+   "count": 149,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6023604869842529,
+     "full": -0.494064599275589,
+     "shift": 0.10829596221446991,
+     "shift_se": 0.06591835618019104,
+     "abs_shift": 0.29086390137672424
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6023604869842529,
+     "full": -0.5241872072219849,
+     "shift": 0.07817336916923523,
+     "shift_se": 0.06613390892744064,
+     "abs_shift": 0.28935307264328003
+    }
+   },
+   "max_abs_shift": 0.10829596221446991,
+   "full_mean": -0.5091259032487869,
+   "passes": false
+  },
+  {
+   "word": "which",
+   "count": 147,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5465035438537598,
+     "full": -1.2940120697021484,
+     "shift": 0.2524915039539337,
+     "shift_se": 0.08573874086141586,
+     "abs_shift": 0.5281110405921936
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5465035438537598,
+     "full": -1.3468447923660278,
+     "shift": 0.1996588408946991,
+     "shift_se": 0.08489368855953217,
+     "abs_shift": 0.5603039860725403
+    }
+   },
+   "max_abs_shift": 0.2524915039539337,
+   "full_mean": -1.3204284310340881,
+   "passes": false
+  },
+  {
+   "word": "right",
+   "count": 147,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.21091091632843018,
+     "full": -0.12198134511709213,
+     "shift": 0.08892955631017685,
+     "shift_se": 0.060679949820041656,
+     "abs_shift": 0.13652655482292175
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.21091091632843018,
+     "full": -0.09668677300214767,
+     "shift": 0.1142241582274437,
+     "shift_se": 0.06222985312342644,
+     "abs_shift": 0.130976602435112
+    }
+   },
+   "max_abs_shift": 0.1142241582274437,
+   "full_mean": -0.1093340590596199,
+   "passes": false
+  },
+  {
+   "word": "calculate",
+   "count": 146,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.8936229944229126,
+     "full": -0.9773727655410767,
+     "shift": 0.916250467300415,
+     "shift_se": 0.1419191062450409,
+     "abs_shift": 1.1344963312149048
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.8936229944229126,
+     "full": -1.171508550643921,
+     "shift": 0.7221145629882812,
+     "shift_se": 0.13770334422588348,
+     "abs_shift": 1.0796700716018677
+    }
+   },
+   "max_abs_shift": 0.916250467300415,
+   "full_mean": -1.0744406580924988,
+   "passes": false
+  },
+  {
+   "word": "data",
+   "count": 144,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1121635437011719,
+     "full": -0.9360445737838745,
+     "shift": 0.17611892521381378,
+     "shift_se": 0.061836764216423035,
+     "abs_shift": 0.3737679123878479
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1121635437011719,
+     "full": -0.9109004139900208,
+     "shift": 0.2012632191181183,
+     "shift_se": 0.06985940784215927,
+     "abs_shift": 0.4348076581954956
+    }
+   },
+   "max_abs_shift": 0.2012632191181183,
+   "full_mean": -0.9234724938869476,
+   "passes": false
+  },
+  {
+   "word": "using",
+   "count": 144,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.9925566911697388,
+     "full": -1.6462903022766113,
+     "shift": 0.3462662398815155,
+     "shift_se": 0.13696512579917908,
+     "abs_shift": 0.8631802201271057
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.9925566911697388,
+     "full": -1.7194958925247192,
+     "shift": 0.27306076884269714,
+     "shift_se": 0.13810411095619202,
+     "abs_shift": 0.8859822750091553
+    }
+   },
+   "max_abs_shift": 0.3462662398815155,
+   "full_mean": -1.6828930974006653,
+   "passes": false
+  },
+  {
+   "word": "first",
+   "count": 141,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.4675849676132202,
+     "full": -1.1572606563568115,
+     "shift": 0.31032422184944153,
+     "shift_se": 0.07763881981372833,
+     "abs_shift": 0.5505853891372681
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.4675849676132202,
+     "full": -1.1903189420700073,
+     "shift": 0.27726587653160095,
+     "shift_se": 0.07727697491645813,
+     "abs_shift": 0.567776083946228
+    }
+   },
+   "max_abs_shift": 0.31032422184944153,
+   "full_mean": -1.1737897992134094,
+   "passes": false
+  },
+  {
+   "word": "value",
+   "count": 140,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.701763391494751,
+     "full": -0.7478507161140442,
+     "shift": -0.04608740657567978,
+     "shift_se": 0.043444883078336716,
+     "abs_shift": 0.27419981360435486
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.701763391494751,
+     "full": -0.7933045029640198,
+     "shift": -0.09154125303030014,
+     "shift_se": 0.052995625883340836,
+     "abs_shift": 0.31463494896888733
+    }
+   },
+   "max_abs_shift": 0.09154125303030014,
+   "full_mean": -0.770577609539032,
+   "passes": false
+  },
+  {
+   "word": "given",
+   "count": 138,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.2546753883361816,
+     "full": -1.3319755792617798,
+     "shift": 0.9226998686790466,
+     "shift_se": 0.1965237408876419,
+     "abs_shift": 1.4064046144485474
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.2546753883361816,
+     "full": -1.3604252338409424,
+     "shift": 0.8942502737045288,
+     "shift_se": 0.20094095170497894,
+     "abs_shift": 1.4781341552734375
+    }
+   },
+   "max_abs_shift": 0.9226998686790466,
+   "full_mean": -1.346200406551361,
+   "passes": false
+  },
+  {
+   "word": "like",
+   "count": 138,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7673583626747131,
+     "full": -0.6776316165924072,
+     "shift": 0.08972672373056412,
+     "shift_se": 0.05842108279466629,
+     "abs_shift": 0.36240851879119873
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7673583626747131,
+     "full": -0.6116231679916382,
+     "shift": 0.15573522448539734,
+     "shift_se": 0.06555885076522827,
+     "abs_shift": 0.3931266963481903
+    }
+   },
+   "max_abs_shift": 0.15573522448539734,
+   "full_mean": -0.6446273922920227,
+   "passes": false
+  },
+  {
+   "word": "f",
+   "count": 138,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2841033935546875,
+     "full": -0.26879972219467163,
+     "shift": 0.015303663909435272,
+     "shift_se": 0.027567049488425255,
+     "abs_shift": 0.11944364756345749
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2841033935546875,
+     "full": -0.2661673426628113,
+     "shift": 0.01793605275452137,
+     "shift_se": 0.0338432751595974,
+     "abs_shift": 0.14837439358234406
+    }
+   },
+   "max_abs_shift": 0.01793605275452137,
+   "full_mean": -0.26748353242874146,
+   "passes": false
+  },
+  {
+   "word": "h",
+   "count": 133,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4451134204864502,
+     "full": -0.3692311942577362,
+     "shift": 0.0758822038769722,
+     "shift_se": 0.07784523069858551,
+     "abs_shift": 0.17145968973636627
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4451134204864502,
+     "full": -0.42319050431251526,
+     "shift": 0.021922936663031578,
+     "shift_se": 0.07239628583192825,
+     "abs_shift": 0.19300571084022522
+    }
+   },
+   "max_abs_shift": 0.0758822038769722,
+   "full_mean": -0.39621084928512573,
+   "passes": false
+  },
+  {
+   "word": "but",
+   "count": 132,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.160062074661255,
+     "full": -1.7147995233535767,
+     "shift": 0.4452628791332245,
+     "shift_se": 0.08661407232284546,
+     "abs_shift": 0.6830109357833862
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.160062074661255,
+     "full": -1.6402270793914795,
+     "shift": 0.5198351740837097,
+     "shift_se": 0.08826161175966263,
+     "abs_shift": 0.7230282425880432
+    }
+   },
+   "max_abs_shift": 0.5198351740837097,
+   "full_mean": -1.677513301372528,
+   "passes": false
+  },
+  {
+   "word": "two",
+   "count": 132,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9457578659057617,
+     "full": -0.7862342596054077,
+     "shift": 0.15952365100383759,
+     "shift_se": 0.05774779990315437,
+     "abs_shift": 0.370484858751297
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9457578659057617,
+     "full": -0.7798900604248047,
+     "shift": 0.16586777567863464,
+     "shift_se": 0.06137384474277496,
+     "abs_shift": 0.3966270387172699
+    }
+   },
+   "max_abs_shift": 0.16586777567863464,
+   "full_mean": -0.7830621600151062,
+   "passes": false
+  },
+  {
+   "word": "beta",
+   "count": 131,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.07272189110517502,
+     "full": -0.06381544470787048,
+     "shift": 0.00890644546598196,
+     "shift_se": 0.008562157861888409,
+     "abs_shift": 0.016384998336434364
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.07272189110517502,
+     "full": -0.08755527436733246,
+     "shift": -0.014833389781415462,
+     "shift_se": 0.011160887777805328,
+     "abs_shift": 0.01736464537680149
+    }
+   },
+   "max_abs_shift": 0.014833389781415462,
+   "full_mean": -0.07568535953760147,
+   "passes": false
+  },
+  {
+   "word": "int",
+   "count": 129,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.43214669823646545,
+     "full": -0.2386898398399353,
+     "shift": 0.19345684349536896,
+     "shift_se": 0.05195140838623047,
+     "abs_shift": 0.19793812930583954
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.43214669823646545,
+     "full": -0.21127374470233917,
+     "shift": 0.22087295353412628,
+     "shift_se": 0.05957432836294174,
+     "abs_shift": 0.22619271278381348
+    }
+   },
+   "max_abs_shift": 0.22087295353412628,
+   "full_mean": -0.22498179227113724,
+   "passes": false
+  },
+  {
+   "word": "string",
+   "count": 127,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8498778939247131,
+     "full": -0.6539655327796936,
+     "shift": 0.1959124207496643,
+     "shift_se": 0.06698352843523026,
+     "abs_shift": 0.4003341794013977
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8498778939247131,
+     "full": -0.6200864911079407,
+     "shift": 0.22979144752025604,
+     "shift_se": 0.07840961217880249,
+     "abs_shift": 0.4653618037700653
+    }
+   },
+   "max_abs_shift": 0.22979144752025604,
+   "full_mean": -0.6370260119438171,
+   "passes": false
+  },
+  {
+   "word": "have",
+   "count": 126,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3066476583480835,
+     "full": -0.9037261605262756,
+     "shift": 0.40292149782180786,
+     "shift_se": 0.09159525483846664,
+     "abs_shift": 0.6229064464569092
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3066476583480835,
+     "full": -0.925917387008667,
+     "shift": 0.3807302713394165,
+     "shift_se": 0.08733314275741577,
+     "abs_shift": 0.589194118976593
+    }
+   },
+   "max_abs_shift": 0.40292149782180786,
+   "full_mean": -0.9148217737674713,
+   "passes": false
+  },
+  {
+   "word": "carefully",
+   "count": 121,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -8.56559944152832,
+     "full": -0.9324992299079895,
+     "shift": 7.633100509643555,
+     "shift_se": 0.22707819938659668,
+     "abs_shift": 7.633100509643555
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -8.56559944152832,
+     "full": -0.8774819374084473,
+     "shift": 7.688117980957031,
+     "shift_se": 0.23118095099925995,
+     "abs_shift": 7.688117980957031
+    }
+   },
+   "max_abs_shift": 7.688117980957031,
+   "full_mean": -0.9049905836582184,
+   "passes": false
+  },
+  {
+   "word": "how",
+   "count": 120,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.0249152183532715,
+     "full": -1.0777863264083862,
+     "shift": 0.9471290707588196,
+     "shift_se": 0.12067756056785583,
+     "abs_shift": 1.0977381467819214
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.0249152183532715,
+     "full": -1.1390645503997803,
+     "shift": 0.8858509063720703,
+     "shift_se": 0.13494786620140076,
+     "abs_shift": 1.1973477602005005
+    }
+   },
+   "max_abs_shift": 0.9471290707588196,
+   "full_mean": -1.1084254384040833,
+   "passes": false
+  },
+  {
+   "word": "then",
+   "count": 120,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.691907525062561,
+     "full": -1.256983995437622,
+     "shift": 0.4349237382411957,
+     "shift_se": 0.08625636994838715,
+     "abs_shift": 0.6882765293121338
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.691907525062561,
+     "full": -1.3201061487197876,
+     "shift": 0.3718014359474182,
+     "shift_se": 0.09068797528743744,
+     "abs_shift": 0.7015699744224548
+    }
+   },
+   "max_abs_shift": 0.4349237382411957,
+   "full_mean": -1.2885450720787048,
+   "passes": false
+  },
+  {
+   "word": "z",
+   "count": 119,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.1544298231601715,
+     "full": -0.13511718809604645,
+     "shift": 0.019312646239995956,
+     "shift_se": 0.029809150844812393,
+     "abs_shift": 0.07521764189004898
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.1544298231601715,
+     "full": -0.15178252756595612,
+     "shift": 0.0026473163161426783,
+     "shift_se": 0.03393916040658951,
+     "abs_shift": 0.10426198691129684
+    }
+   },
+   "max_abs_shift": 0.019312646239995956,
+   "full_mean": -0.14344985783100128,
+   "passes": false
+  },
+  {
+   "word": "one",
+   "count": 118,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.542264461517334,
+     "full": -1.4981718063354492,
+     "shift": 0.04409279301762581,
+     "shift_se": 0.0886697918176651,
+     "abs_shift": 0.5162674188613892
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.542264461517334,
+     "full": -1.5300867557525635,
+     "shift": 0.0121780876070261,
+     "shift_se": 0.09057418256998062,
+     "abs_shift": 0.5449681282043457
+    }
+   },
+   "max_abs_shift": 0.04409279301762581,
+   "full_mean": -1.5141292810440063,
+   "passes": false
+  },
+  {
+   "word": "cdot",
+   "count": 118,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.09935256838798523,
+     "full": -0.31218278408050537,
+     "shift": -0.21283023059368134,
+     "shift_se": 0.0484977662563324,
+     "abs_shift": 0.25129106640815735
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.09935256838798523,
+     "full": -0.29921337962150574,
+     "shift": -0.1998608261346817,
+     "shift_se": 0.05129874125123024,
+     "abs_shift": 0.2373533844947815
+    }
+   },
+   "max_abs_shift": 0.21283023059368134,
+   "full_mean": -0.30569808185100555,
+   "passes": false
+  },
+  {
+   "word": "use",
+   "count": 117,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.6954327821731567,
+     "full": -1.683066487312317,
+     "shift": 0.012366128154098988,
+     "shift_se": 0.07917778939008713,
+     "abs_shift": 0.6017952561378479
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.6954327821731567,
+     "full": -1.5563715696334839,
+     "shift": 0.13906101882457733,
+     "shift_se": 0.08895280212163925,
+     "abs_shift": 0.6801111102104187
+    }
+   },
+   "max_abs_shift": 0.13906101882457733,
+   "full_mean": -1.6197190284729004,
+   "passes": false
+  },
+  {
+   "word": "through",
+   "count": 117,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.028560757637024,
+     "full": -0.8599430918693542,
+     "shift": 0.16861771047115326,
+     "shift_se": 0.0611216202378273,
+     "abs_shift": 0.3833305835723877
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.028560757637024,
+     "full": -0.8570038080215454,
+     "shift": 0.17155689001083374,
+     "shift_se": 0.06840138137340546,
+     "abs_shift": 0.40350791811943054
+    }
+   },
+   "max_abs_shift": 0.17155689001083374,
+   "full_mean": -0.8584734499454498,
+   "passes": false
+  },
+  {
+   "word": "example",
+   "count": 114,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2315595149993896,
+     "full": -0.5545328259468079,
+     "shift": 0.6770264506340027,
+     "shift_se": 0.11689846962690353,
+     "abs_shift": 0.7518962621688843
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2315595149993896,
+     "full": -0.5943735837936401,
+     "shift": 0.6371858716011047,
+     "shift_se": 0.11160702258348465,
+     "abs_shift": 0.7381625175476074
+    }
+   },
+   "max_abs_shift": 0.6770264506340027,
+   "full_mean": -0.574453204870224,
+   "passes": false
+  },
+  {
+   "word": "into",
+   "count": 112,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7616790533065796,
+     "full": -0.7241536378860474,
+     "shift": 0.03752541169524193,
+     "shift_se": 0.06592016667127609,
+     "abs_shift": 0.3445543944835663
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7616790533065796,
+     "full": -0.7368560433387756,
+     "shift": 0.02482300065457821,
+     "shift_se": 0.0645427405834198,
+     "abs_shift": 0.3504513204097748
+    }
+   },
+   "max_abs_shift": 0.03752541169524193,
+   "full_mean": -0.7305048406124115,
+   "passes": false
+  },
+  {
+   "word": "must",
+   "count": 112,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2196885347366333,
+     "full": -1.1225659847259521,
+     "shift": 0.09712250530719757,
+     "shift_se": 0.09120648354291916,
+     "abs_shift": 0.48230013251304626
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2196885347366333,
+     "full": -1.1117910146713257,
+     "shift": 0.10789753496646881,
+     "shift_se": 0.09051162004470825,
+     "abs_shift": 0.48299387097358704
+    }
+   },
+   "max_abs_shift": 0.10789753496646881,
+   "full_mean": -1.117178499698639,
+   "passes": false
+  },
+  {
+   "word": "result",
+   "count": 111,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8604987263679504,
+     "full": -0.7496570348739624,
+     "shift": 0.11084168404340744,
+     "shift_se": 0.059603795409202576,
+     "abs_shift": 0.3488845229148865
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8604987263679504,
+     "full": -0.7718424201011658,
+     "shift": 0.08865629881620407,
+     "shift_se": 0.07092390954494476,
+     "abs_shift": 0.39728957414627075
+    }
+   },
+   "max_abs_shift": 0.11084168404340744,
+   "full_mean": -0.7607497274875641,
+   "passes": false
+  },
+  {
+   "word": "no",
+   "count": 111,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.7839030027389526,
+     "full": -1.469436526298523,
+     "shift": 0.314466655254364,
+     "shift_se": 0.09337114542722702,
+     "abs_shift": 0.5883128046989441
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.7839030027389526,
+     "full": -1.5212459564208984,
+     "shift": 0.26265695691108704,
+     "shift_se": 0.09976620972156525,
+     "abs_shift": 0.6376400589942932
+    }
+   },
+   "max_abs_shift": 0.314466655254364,
+   "full_mean": -1.4953412413597107,
+   "passes": false
+  },
+  {
+   "word": "output",
+   "count": 111,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9884203672409058,
+     "full": -0.6334128379821777,
+     "shift": 0.35500746965408325,
+     "shift_se": 0.09741497784852982,
+     "abs_shift": 0.5506880283355713
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9884203672409058,
+     "full": -0.627167284488678,
+     "shift": 0.3612529933452606,
+     "shift_se": 0.1094999834895134,
+     "abs_shift": 0.6168708205223083
+    }
+   },
+   "max_abs_shift": 0.3612529933452606,
+   "full_mean": -0.6302900612354279,
+   "passes": false
+  },
+  {
+   "word": "has",
+   "count": 110,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0168005228042603,
+     "full": -0.9850075244903564,
+     "shift": 0.031792934983968735,
+     "shift_se": 0.06340322643518448,
+     "abs_shift": 0.3931227922439575
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0168005228042603,
+     "full": -0.9363280534744263,
+     "shift": 0.08047249168157578,
+     "shift_se": 0.06872230023145676,
+     "abs_shift": 0.4121485948562622
+    }
+   },
+   "max_abs_shift": 0.08047249168157578,
+   "full_mean": -0.9606677889823914,
+   "passes": false
+  },
+  {
+   "word": "any",
+   "count": 109,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5179682970046997,
+     "full": -1.205171823501587,
+     "shift": 0.3127965033054352,
+     "shift_se": 0.10533449053764343,
+     "abs_shift": 0.6427660584449768
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5179682970046997,
+     "full": -1.271357536315918,
+     "shift": 0.24661074578762054,
+     "shift_se": 0.11254372447729111,
+     "abs_shift": 0.6793074011802673
+    }
+   },
+   "max_abs_shift": 0.3127965033054352,
+   "full_mean": -1.2382646799087524,
+   "passes": false
+  },
+  {
+   "word": "per",
+   "count": 109,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1377137899398804,
+     "full": -0.7679891586303711,
+     "shift": 0.36972469091415405,
+     "shift_se": 0.06963830441236496,
+     "abs_shift": 0.4661221206188202
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1377137899398804,
+     "full": -0.7646443843841553,
+     "shift": 0.3730694055557251,
+     "shift_se": 0.07977571338415146,
+     "abs_shift": 0.5384669303894043
+    }
+   },
+   "max_abs_shift": 0.3730694055557251,
+   "full_mean": -0.7663167715072632,
+   "passes": false
+  },
+  {
+   "word": "key",
+   "count": 108,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0191956758499146,
+     "full": -0.680878221988678,
+     "shift": 0.3383173644542694,
+     "shift_se": 0.07923471182584763,
+     "abs_shift": 0.45935437083244324
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0191956758499146,
+     "full": -0.7345741987228394,
+     "shift": 0.28462138772010803,
+     "shift_se": 0.08615615963935852,
+     "abs_shift": 0.47552523016929626
+    }
+   },
+   "max_abs_shift": 0.3383173644542694,
+   "full_mean": -0.7077262103557587,
+   "passes": false
+  },
+  {
+   "word": "when",
+   "count": 107,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.557354688644409,
+     "full": -1.9041811227798462,
+     "shift": 0.653173565864563,
+     "shift_se": 0.15423955023288727,
+     "abs_shift": 0.998051106929779
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.557354688644409,
+     "full": -2.000379800796509,
+     "shift": 0.5569747686386108,
+     "shift_se": 0.15827496349811554,
+     "abs_shift": 1.0186710357666016
+    }
+   },
+   "max_abs_shift": 0.653173565864563,
+   "full_mean": -1.9522804617881775,
+   "passes": false
+  },
+  {
+   "word": "v",
+   "count": 107,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.13560302555561066,
+     "full": -0.10440019518136978,
+     "shift": 0.031202834099531174,
+     "shift_se": 0.026614660397171974,
+     "abs_shift": 0.0849403366446495
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.13560302555561066,
+     "full": -0.10774321109056473,
+     "shift": 0.027859821915626526,
+     "shift_se": 0.031800683587789536,
+     "abs_shift": 0.1010613664984703
+    }
+   },
+   "max_abs_shift": 0.031202834099531174,
+   "full_mean": -0.10607170313596725,
+   "passes": false
+  },
+  {
+   "word": "will",
+   "count": 106,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.413184642791748,
+     "full": -1.3050647974014282,
+     "shift": 0.10811983048915863,
+     "shift_se": 0.10474298894405365,
+     "abs_shift": 0.649616539478302
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.413184642791748,
+     "full": -1.3201905488967896,
+     "shift": 0.0929940938949585,
+     "shift_se": 0.10225269198417664,
+     "abs_shift": 0.6252691149711609
+    }
+   },
+   "max_abs_shift": 0.10811983048915863,
+   "full_mean": -1.3126276731491089,
+   "passes": false
+  },
+  {
+   "word": "pi",
+   "count": 106,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.08280888944864273,
+     "full": -0.12112382054328918,
+     "shift": -0.03831491991877556,
+     "shift_se": 0.02353745698928833,
+     "abs_shift": 0.042545441538095474
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.08280888944864273,
+     "full": -0.10829974710941315,
+     "shift": -0.025490859523415565,
+     "shift_se": 0.03398547321557999,
+     "abs_shift": 0.06001873314380646
+    }
+   },
+   "max_abs_shift": 0.03831491991877556,
+   "full_mean": -0.11471178382635117,
+   "passes": false
+  },
+  {
+   "word": "self",
+   "count": 105,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.08195764571428299,
+     "full": -0.07335261255502701,
+     "shift": 0.008605032227933407,
+     "shift_se": 0.01589985191822052,
+     "abs_shift": 0.0466853566467762
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.08195764571428299,
+     "full": -0.08847551792860031,
+     "shift": -0.006517869886010885,
+     "shift_se": 0.01666450873017311,
+     "abs_shift": 0.05047148838639259
+    }
+   },
+   "max_abs_shift": 0.008605032227933407,
+   "full_mean": -0.08091406524181366,
+   "passes": false
+  },
+  {
+   "word": "both",
+   "count": 104,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2435269355773926,
+     "full": -0.9346907734870911,
+     "shift": 0.3088359832763672,
+     "shift_se": 0.07584218680858612,
+     "abs_shift": 0.48834338784217834
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2435269355773926,
+     "full": -0.9762505888938904,
+     "shift": 0.26727616786956787,
+     "shift_se": 0.07437910884618759,
+     "abs_shift": 0.4773450195789337
+    }
+   },
+   "max_abs_shift": 0.3088359832763672,
+   "full_mean": -0.9554706811904907,
+   "passes": false
+  },
+  {
+   "word": "dt",
+   "count": 103,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.23762880265712738,
+     "full": -0.132926344871521,
+     "shift": 0.10470245778560638,
+     "shift_se": 0.06146034598350525,
+     "abs_shift": 0.15157867968082428
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.23762880265712738,
+     "full": -0.11952920258045197,
+     "shift": 0.11809960007667542,
+     "shift_se": 0.06160847097635269,
+     "abs_shift": 0.1396043449640274
+    }
+   },
+   "max_abs_shift": 0.11809960007667542,
+   "full_mean": -0.12622777372598648,
+   "passes": false
+  },
+  {
+   "word": "these",
+   "count": 102,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5489157438278198,
+     "full": -1.2628562450408936,
+     "shift": 0.2860594093799591,
+     "shift_se": 0.07913519442081451,
+     "abs_shift": 0.5457959771156311
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5489157438278198,
+     "full": -1.269110083580017,
+     "shift": 0.27980563044548035,
+     "shift_se": 0.08730955421924591,
+     "abs_shift": 0.6243362426757812
+    }
+   },
+   "max_abs_shift": 0.2860594093799591,
+   "full_mean": -1.2659831643104553,
+   "passes": false
+  },
+  {
+   "word": "import",
+   "count": 101,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.33833906054496765,
+     "full": -0.23760008811950684,
+     "shift": 0.10073894262313843,
+     "shift_se": 0.03774213418364525,
+     "abs_shift": 0.19208765029907227
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.33833906054496765,
+     "full": -0.2949751019477844,
+     "shift": 0.04336392879486084,
+     "shift_se": 0.053960006684064865,
+     "abs_shift": 0.25306805968284607
+    }
+   },
+   "max_abs_shift": 0.10073894262313843,
+   "full_mean": -0.26628759503364563,
+   "passes": false
+  },
+  {
+   "word": "more",
+   "count": 100,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3839794397354126,
+     "full": -1.3026634454727173,
+     "shift": 0.0813160389661789,
+     "shift_se": 0.09536106884479523,
+     "abs_shift": 0.49604636430740356
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3839794397354126,
+     "full": -1.3006092309951782,
+     "shift": 0.08337020128965378,
+     "shift_se": 0.10327768325805664,
+     "abs_shift": 0.5868000984191895
+    }
+   },
+   "max_abs_shift": 0.08337020128965378,
+   "full_mean": -1.3016363382339478,
+   "passes": false
+  },
+  {
+   "word": "sin",
+   "count": 100,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.09449653327465057,
+     "full": -0.054793763905763626,
+     "shift": 0.039702773094177246,
+     "shift_se": 0.035970937460660934,
+     "abs_shift": 0.07796917110681534
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.09449653327465057,
+     "full": -0.07463455200195312,
+     "shift": 0.019861990585923195,
+     "shift_se": 0.04013950377702713,
+     "abs_shift": 0.08160018920898438
+    }
+   },
+   "max_abs_shift": 0.039702773094177246,
+   "full_mean": -0.06471415795385838,
+   "passes": false
+  },
+  {
+   "word": "else",
+   "count": 96,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.20526345074176788,
+     "full": -0.15789125859737396,
+     "shift": 0.047372203320264816,
+     "shift_se": 0.020208748057484627,
+     "abs_shift": 0.07804024964570999
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.20526345074176788,
+     "full": -0.161196768283844,
+     "shift": 0.04406668618321419,
+     "shift_se": 0.030838703736662865,
+     "abs_shift": 0.11447969824075699
+    }
+   },
+   "max_abs_shift": 0.047372203320264816,
+   "full_mean": -0.15954401344060898,
+   "passes": false
+  },
+  {
+   "word": "g",
+   "count": 96,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.222572922706604,
+     "full": -0.28629544377326965,
+     "shift": -0.06372252851724625,
+     "shift_se": 0.03958827257156372,
+     "abs_shift": 0.12449605017900467
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.222572922706604,
+     "full": -0.30666711926460266,
+     "shift": -0.08409419655799866,
+     "shift_se": 0.04515650123357773,
+     "abs_shift": 0.14668825268745422
+    }
+   },
+   "max_abs_shift": 0.08409419655799866,
+   "full_mean": -0.29648128151893616,
+   "passes": false
+  },
+  {
+   "word": "than",
+   "count": 94,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.12997864186763763,
+     "full": -0.1396816372871399,
+     "shift": -0.009702986106276512,
+     "shift_se": 0.02269059233367443,
+     "abs_shift": 0.06472029536962509
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.12997864186763763,
+     "full": -0.11640478670597076,
+     "shift": 0.013573861680924892,
+     "shift_se": 0.02418971247971058,
+     "abs_shift": 0.06650212407112122
+    }
+   },
+   "max_abs_shift": 0.013573861680924892,
+   "full_mean": -0.12804321199655533,
+   "passes": false
+  },
+  {
+   "word": "they",
+   "count": 90,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0578913688659668,
+     "full": -1.1550308465957642,
+     "shift": -0.09713946282863617,
+     "shift_se": 0.11807186901569366,
+     "abs_shift": 0.6075686812400818
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0578913688659668,
+     "full": -1.2817349433898926,
+     "shift": -0.22384344041347504,
+     "shift_se": 0.1271456480026245,
+     "abs_shift": 0.7058276534080505
+    }
+   },
+   "max_abs_shift": 0.22384344041347504,
+   "full_mean": -1.2183828949928284,
+   "passes": false
+  },
+  {
+   "word": "count",
+   "count": 89,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0684725046157837,
+     "full": -0.851375937461853,
+     "shift": 0.21709656715393066,
+     "shift_se": 0.0907607153058052,
+     "abs_shift": 0.44710782170295715
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0684725046157837,
+     "full": -0.891665518283844,
+     "shift": 0.17680712044239044,
+     "shift_se": 0.10162315517663956,
+     "abs_shift": 0.4765278995037079
+    }
+   },
+   "max_abs_shift": 0.21709656715393066,
+   "full_mean": -0.8715207278728485,
+   "passes": false
+  },
+  {
+   "word": "new",
+   "count": 89,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9574508666992188,
+     "full": -0.7802173495292664,
+     "shift": 0.17723348736763,
+     "shift_se": 0.05728824809193611,
+     "abs_shift": 0.28439900279045105
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9574508666992188,
+     "full": -0.9081782698631287,
+     "shift": 0.049272581934928894,
+     "shift_se": 0.060822661966085434,
+     "abs_shift": 0.32800543308258057
+    }
+   },
+   "max_abs_shift": 0.17723348736763,
+   "full_mean": -0.8441978096961975,
+   "passes": false
+  },
+  {
+   "word": "l",
+   "count": 89,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.36288440227508545,
+     "full": -0.36956533789634705,
+     "shift": -0.006680934689939022,
+     "shift_se": 0.03793075680732727,
+     "abs_shift": 0.12509877979755402
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.36288440227508545,
+     "full": -0.43266570568084717,
+     "shift": -0.06978131085634232,
+     "shift_se": 0.05204908922314644,
+     "abs_shift": 0.172345370054245
+    }
+   },
+   "max_abs_shift": 0.06978131085634232,
+   "full_mean": -0.4011155217885971,
+   "passes": false
+  },
+  {
+   "word": "approx",
+   "count": 86,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.14008086919784546,
+     "full": -0.06780508160591125,
+     "shift": 0.07227577269077301,
+     "shift_se": 0.030937066301703453,
+     "abs_shift": 0.07261259108781815
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.14008086919784546,
+     "full": -0.05702420324087143,
+     "shift": 0.08305665105581284,
+     "shift_se": 0.038190096616744995,
+     "abs_shift": 0.08758024126291275
+    }
+   },
+   "max_abs_shift": 0.08305665105581284,
+   "full_mean": -0.06241464242339134,
+   "passes": false
+  },
+  {
+   "word": "check",
+   "count": 85,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.4975159168243408,
+     "full": -1.1937702894210815,
+     "shift": 0.3037456274032593,
+     "shift_se": 0.07777923345565796,
+     "abs_shift": 0.47964298725128174
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.4975159168243408,
+     "full": -1.2290781736373901,
+     "shift": 0.2684377431869507,
+     "shift_se": 0.07496728003025055,
+     "abs_shift": 0.4689386785030365
+    }
+   },
+   "max_abs_shift": 0.3037456274032593,
+   "full_mean": -1.2114242315292358,
+   "passes": false
+  },
+  {
+   "word": "values",
+   "count": 85,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3252978324890137,
+     "full": -1.0751428604125977,
+     "shift": 0.25015509128570557,
+     "shift_se": 0.10583960264921188,
+     "abs_shift": 0.4865679144859314
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3252978324890137,
+     "full": -1.0779975652694702,
+     "shift": 0.2473004013299942,
+     "shift_se": 0.11613339185714722,
+     "abs_shift": 0.5292202830314636
+    }
+   },
+   "max_abs_shift": 0.25015509128570557,
+   "full_mean": -1.076570212841034,
+   "passes": false
+  },
+  {
+   "word": "after",
+   "count": 83,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.7248945236206055,
+     "full": -1.3583300113677979,
+     "shift": 0.36656454205513,
+     "shift_se": 0.09593303501605988,
+     "abs_shift": 0.53932124376297
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.7248945236206055,
+     "full": -1.394753336906433,
+     "shift": 0.33014121651649475,
+     "shift_se": 0.10421478003263474,
+     "abs_shift": 0.6089665293693542
+    }
+   },
+   "max_abs_shift": 0.36656454205513,
+   "full_mean": -1.3765416741371155,
+   "passes": false
+  },
+  {
+   "word": "length",
+   "count": 83,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1312541961669922,
+     "full": -0.7704784274101257,
+     "shift": 0.36077573895454407,
+     "shift_se": 0.10808227956295013,
+     "abs_shift": 0.5808528065681458
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1312541961669922,
+     "full": -0.8635343909263611,
+     "shift": 0.26771974563598633,
+     "shift_se": 0.11260515451431274,
+     "abs_shift": 0.6147657036781311
+    }
+   },
+   "max_abs_shift": 0.36077573895454407,
+   "full_mean": -0.8170064091682434,
+   "passes": false
+  },
+  {
+   "word": "approach",
+   "count": 82,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.9006596803665161,
+     "full": -1.1075340509414673,
+     "shift": 0.7931256294250488,
+     "shift_se": 0.1518535614013672,
+     "abs_shift": 1.0944547653198242
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.9006596803665161,
+     "full": -1.1476572751998901,
+     "shift": 0.753002405166626,
+     "shift_se": 0.15505048632621765,
+     "abs_shift": 1.0938365459442139
+    }
+   },
+   "max_abs_shift": 0.7931256294250488,
+   "full_mean": -1.1275956630706787,
+   "passes": false
+  },
+  {
+   "word": "cos",
+   "count": 82,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.051185306161642075,
+     "full": -0.049438413232564926,
+     "shift": 0.0017468919977545738,
+     "shift_se": 0.008452213369309902,
+     "abs_shift": 0.019663643091917038
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.051185306161642075,
+     "full": -0.04873746633529663,
+     "shift": 0.0024478421546518803,
+     "shift_se": 0.0036670693662017584,
+     "abs_shift": 0.010760282166302204
+    }
+   },
+   "max_abs_shift": 0.0024478421546518803,
+   "full_mean": -0.04908793978393078,
+   "passes": false
+  },
+  {
+   "word": "order",
+   "count": 81,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5960299372673035,
+     "full": -0.4768616557121277,
+     "shift": 0.11916836351156235,
+     "shift_se": 0.04799304157495499,
+     "abs_shift": 0.20707806944847107
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5960299372673035,
+     "full": -0.5000088214874268,
+     "shift": 0.09602120518684387,
+     "shift_se": 0.058183424174785614,
+     "abs_shift": 0.2411014437675476
+    }
+   },
+   "max_abs_shift": 0.11916836351156235,
+   "full_mean": -0.4884352385997772,
+   "passes": false
+  },
+  {
+   "word": "j",
+   "count": 80,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3452553451061249,
+     "full": -0.23908782005310059,
+     "shift": 0.10616753250360489,
+     "shift_se": 0.10342884063720703,
+     "abs_shift": 0.2095300406217575
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3452553451061249,
+     "full": -0.21493875980377197,
+     "shift": 0.1303165853023529,
+     "shift_se": 0.1132514476776123,
+     "abs_shift": 0.21679624915122986
+    }
+   },
+   "max_abs_shift": 0.1303165853023529,
+   "full_mean": -0.22701328992843628,
+   "passes": false
+  },
+  {
+   "word": "between",
+   "count": 80,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9762989282608032,
+     "full": -0.8897193670272827,
+     "shift": 0.08657946437597275,
+     "shift_se": 0.0676143541932106,
+     "abs_shift": 0.35380810499191284
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9762989282608032,
+     "full": -0.9894936680793762,
+     "shift": -0.013194851577281952,
+     "shift_se": 0.08859401941299438,
+     "abs_shift": 0.4230068624019623
+    }
+   },
+   "max_abs_shift": 0.08657946437597275,
+   "full_mean": -0.9396065175533295,
+   "passes": false
+  },
+  {
+   "word": "numbers",
+   "count": 78,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9963832497596741,
+     "full": -0.7132349014282227,
+     "shift": 0.2831483483314514,
+     "shift_se": 0.11727909743785858,
+     "abs_shift": 0.5269546508789062
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9963832497596741,
+     "full": -0.7382418513298035,
+     "shift": 0.25814133882522583,
+     "shift_se": 0.09939591586589813,
+     "abs_shift": 0.5043872594833374
+    }
+   },
+   "max_abs_shift": 0.2831483483314514,
+   "full_mean": -0.7257383763790131,
+   "passes": false
+  },
+  {
+   "word": "integer",
+   "count": 78,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9736934304237366,
+     "full": -0.6551944017410278,
+     "shift": 0.31849902868270874,
+     "shift_se": 0.09929729253053665,
+     "abs_shift": 0.4373943507671356
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9736934304237366,
+     "full": -0.7423357963562012,
+     "shift": 0.23135757446289062,
+     "shift_se": 0.09772370010614395,
+     "abs_shift": 0.4332337975502014
+    }
+   },
+   "max_abs_shift": 0.31849902868270874,
+   "full_mean": -0.6987650990486145,
+   "passes": false
+  },
+  {
+   "word": "range",
+   "count": 77,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4393192529678345,
+     "full": -0.416079044342041,
+     "shift": 0.02324022352695465,
+     "shift_se": 0.06203394755721092,
+     "abs_shift": 0.15710915625095367
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4393192529678345,
+     "full": -0.41811221837997437,
+     "shift": 0.021207047626376152,
+     "shift_se": 0.08221060037612915,
+     "abs_shift": 0.2076667994260788
+    }
+   },
+   "max_abs_shift": 0.02324022352695465,
+   "full_mean": -0.4170956313610077,
+   "passes": false
+  },
+  {
+   "word": "quad",
+   "count": 77,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2255408614873886,
+     "full": -0.19366653263568878,
+     "shift": 0.03187431022524834,
+     "shift_se": 0.06311148405075073,
+     "abs_shift": 0.14942725002765656
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2255408614873886,
+     "full": -0.23529782891273499,
+     "shift": -0.009756956249475479,
+     "shift_se": 0.05030708760023117,
+     "abs_shift": 0.1394447237253189
+    }
+   },
+   "max_abs_shift": 0.03187431022524834,
+   "full_mean": -0.21448218077421188,
+   "passes": false
+  },
+  {
+   "word": "their",
+   "count": 76,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1584746837615967,
+     "full": -1.1333802938461304,
+     "shift": 0.02509441040456295,
+     "shift_se": 0.07653267681598663,
+     "abs_shift": 0.4390232563018799
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1584746837615967,
+     "full": -1.1848045587539673,
+     "shift": -0.02632988803088665,
+     "shift_se": 0.08666497468948364,
+     "abs_shift": 0.4815463423728943
+    }
+   },
+   "max_abs_shift": 0.02632988803088665,
+   "full_mean": -1.1590924263000488,
+   "passes": false
+  },
+  {
+   "word": "its",
+   "count": 75,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0421675443649292,
+     "full": -1.1889727115631104,
+     "shift": -0.14680510759353638,
+     "shift_se": 0.06782030314207077,
+     "abs_shift": 0.37531778216362
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0421675443649292,
+     "full": -1.260625958442688,
+     "shift": -0.21845850348472595,
+     "shift_se": 0.08131095767021179,
+     "abs_shift": 0.4423430263996124
+    }
+   },
+   "max_abs_shift": 0.21845850348472595,
+   "full_mean": -1.2247993350028992,
+   "passes": false
+  },
+  {
+   "word": "without",
+   "count": 75,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.209935426712036,
+     "full": -1.8939350843429565,
+     "shift": 0.3160005509853363,
+     "shift_se": 0.1043986901640892,
+     "abs_shift": 0.6521875858306885
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.209935426712036,
+     "full": -1.8810030221939087,
+     "shift": 0.32893258333206177,
+     "shift_se": 0.12125497311353683,
+     "abs_shift": 0.7710354328155518
+    }
+   },
+   "max_abs_shift": 0.32893258333206177,
+   "full_mean": -1.8874690532684326,
+   "passes": false
+  },
+  {
+   "word": "model",
+   "count": 75,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9025198221206665,
+     "full": -0.6920358538627625,
+     "shift": 0.210484117269516,
+     "shift_se": 0.10557050257921219,
+     "abs_shift": 0.47691822052001953
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9025198221206665,
+     "full": -0.7293463349342346,
+     "shift": 0.17317357659339905,
+     "shift_se": 0.10308676958084106,
+     "abs_shift": 0.4282853305339813
+    }
+   },
+   "max_abs_shift": 0.210484117269516,
+   "full_mean": -0.7106910943984985,
+   "passes": false
+  },
+  {
+   "word": "leq",
+   "count": 75,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.1520603746175766,
+     "full": -0.0918150246143341,
+     "shift": 0.06024536117911339,
+     "shift_se": 0.0593666136264801,
+     "abs_shift": 0.09565608203411102
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.1520603746175766,
+     "full": -0.12887734174728394,
+     "shift": 0.023183031007647514,
+     "shift_se": 0.04240832477807999,
+     "abs_shift": 0.07008849829435349
+    }
+   },
+   "max_abs_shift": 0.06024536117911339,
+   "full_mean": -0.11034618318080902,
+   "passes": false
+  },
+  {
+   "word": "mathbf",
+   "count": 73,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.09228471666574478,
+     "full": -0.08533893525600433,
+     "shift": 0.006945795379579067,
+     "shift_se": 0.024449888616800308,
+     "abs_shift": 0.06925591826438904
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.09228471666574478,
+     "full": -0.1172291710972786,
+     "shift": -0.024944458156824112,
+     "shift_se": 0.040448807179927826,
+     "abs_shift": 0.10539738088846207
+    }
+   },
+   "max_abs_shift": 0.024944458156824112,
+   "full_mean": -0.10128405317664146,
+   "passes": false
+  },
+  {
+   "word": "matches",
+   "count": 72,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2514605522155762,
+     "full": -0.7749798893928528,
+     "shift": 0.476480633020401,
+     "shift_se": 0.12281639873981476,
+     "abs_shift": 0.595970869064331
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2514605522155762,
+     "full": -0.8844739198684692,
+     "shift": 0.36698663234710693,
+     "shift_se": 0.11828736960887909,
+     "abs_shift": 0.5844500064849854
+    }
+   },
+   "max_abs_shift": 0.476480633020401,
+   "full_mean": -0.829726904630661,
+   "passes": false
+  },
+  {
+   "word": "average",
+   "count": 71,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4398350119590759,
+     "full": -0.32725784182548523,
+     "shift": 0.11257726699113846,
+     "shift_se": 0.042653631418943405,
+     "abs_shift": 0.16908486187458038
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4398350119590759,
+     "full": -0.35520684719085693,
+     "shift": 0.08462820947170258,
+     "shift_se": 0.05546119436621666,
+     "abs_shift": 0.20160987973213196
+    }
+   },
+   "max_abs_shift": 0.11257726699113846,
+   "full_mean": -0.3412323445081711,
+   "passes": false
+  },
+  {
+   "word": "line",
+   "count": 71,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2029330730438232,
+     "full": -0.5556941628456116,
+     "shift": 0.6472388505935669,
+     "shift_se": 0.1641007512807846,
+     "abs_shift": 0.7677854895591736
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2029330730438232,
+     "full": -0.6544360518455505,
+     "shift": 0.5484970808029175,
+     "shift_se": 0.16248716413974762,
+     "abs_shift": 0.7382183074951172
+    }
+   },
+   "max_abs_shift": 0.6472388505935669,
+   "full_mean": -0.605065107345581,
+   "passes": false
+  },
+  {
+   "word": "there",
+   "count": 71,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5440346002578735,
+     "full": -1.5868655443191528,
+     "shift": -0.04283088445663452,
+     "shift_se": 0.12404484301805496,
+     "abs_shift": 0.7231690287590027
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5440346002578735,
+     "full": -1.6709929704666138,
+     "shift": -0.12695848941802979,
+     "shift_se": 0.1381543129682541,
+     "abs_shift": 0.7889372110366821
+    }
+   },
+   "max_abs_shift": 0.12695848941802979,
+   "full_mean": -1.6289292573928833,
+   "passes": false
+  },
+  {
+   "word": "such",
+   "count": 71,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.1678647994995117,
+     "full": -1.7748875617980957,
+     "shift": 0.3929770886898041,
+     "shift_se": 0.14990851283073425,
+     "abs_shift": 0.7675300240516663
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.1678647994995117,
+     "full": -1.9773237705230713,
+     "shift": 0.19054105877876282,
+     "shift_se": 0.1600072979927063,
+     "abs_shift": 0.8985540270805359
+    }
+   },
+   "max_abs_shift": 0.3929770886898041,
+   "full_mean": -1.8761056661605835,
+   "passes": false
+  },
+  {
+   "word": "omega",
+   "count": 71,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.0008395134354941547,
+     "full": -0.00034189713187515736,
+     "shift": 0.0004976162454113364,
+     "shift_se": 0.00029267961508594453,
+     "abs_shift": 0.0005717889871448278
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.0008395134354941547,
+     "full": -0.0008911128388717771,
+     "shift": -5.159941065357998e-05,
+     "shift_se": 0.0003376725362613797,
+     "abs_shift": 0.0007903194054961205
+    }
+   },
+   "max_abs_shift": 0.0004976162454113364,
+   "full_mean": -0.0006165049853734672,
+   "passes": false
+  },
+  {
+   "word": "part",
+   "count": 70,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9847079515457153,
+     "full": -0.6489330530166626,
+     "shift": 0.33577483892440796,
+     "shift_se": 0.12744514644145966,
+     "abs_shift": 0.5691893100738525
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9847079515457153,
+     "full": -0.6472785472869873,
+     "shift": 0.33742931485176086,
+     "shift_se": 0.13022252917289734,
+     "abs_shift": 0.5581616163253784
+    }
+   },
+   "max_abs_shift": 0.33742931485176086,
+   "full_mean": -0.648105800151825,
+   "passes": false
+  },
+  {
+   "word": "characters",
+   "count": 70,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5830478072166443,
+     "full": -0.4430992007255554,
+     "shift": 0.13994857668876648,
+     "shift_se": 0.07257670164108276,
+     "abs_shift": 0.27392926812171936
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5830478072166443,
+     "full": -0.4352511763572693,
+     "shift": 0.1477966159582138,
+     "shift_se": 0.07157166302204132,
+     "abs_shift": 0.26520270109176636
+    }
+   },
+   "max_abs_shift": 0.1477966159582138,
+   "full_mean": -0.43917518854141235,
+   "passes": false
+  },
+  {
+   "word": "day",
+   "count": 70,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3749532103538513,
+     "full": -0.27279090881347656,
+     "shift": 0.10216231644153595,
+     "shift_se": 0.038414958864450455,
+     "abs_shift": 0.14303989708423615
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3749532103538513,
+     "full": -0.29498717188835144,
+     "shift": 0.07996607571840286,
+     "shift_se": 0.0508866161108017,
+     "abs_shift": 0.18395784497261047
+    }
+   },
+   "max_abs_shift": 0.10216231644153595,
+   "full_mean": -0.283889040350914,
+   "passes": false
+  },
+  {
+   "word": "maximum",
+   "count": 70,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.462709903717041,
+     "full": -1.2831968069076538,
+     "shift": 0.17951323091983795,
+     "shift_se": 0.11772533506155014,
+     "abs_shift": 0.5810835957527161
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.462709903717041,
+     "full": -1.2709460258483887,
+     "shift": 0.19176368415355682,
+     "shift_se": 0.10535047948360443,
+     "abs_shift": 0.5333008766174316
+    }
+   },
+   "max_abs_shift": 0.19176368415355682,
+   "full_mean": -1.2770714163780212,
+   "passes": false
+  },
+  {
+   "word": "partial",
+   "count": 68,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2658076882362366,
+     "full": -0.21067145466804504,
+     "shift": 0.05513623729348183,
+     "shift_se": 0.04077386111021042,
+     "abs_shift": 0.07856408506631851
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2658076882362366,
+     "full": -0.22685514390468597,
+     "shift": 0.038952551782131195,
+     "shift_se": 0.03672846406698227,
+     "abs_shift": 0.054490186274051666
+    }
+   },
+   "max_abs_shift": 0.05513623729348183,
+   "full_mean": -0.2187632992863655,
+   "passes": false
+  },
+  {
+   "word": "rate",
+   "count": 67,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8245285749435425,
+     "full": -0.7455551028251648,
+     "shift": 0.07897345721721649,
+     "shift_se": 0.06601546704769135,
+     "abs_shift": 0.2717967927455902
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8245285749435425,
+     "full": -0.7592416405677795,
+     "shift": 0.06528697907924652,
+     "shift_se": 0.07734497636556625,
+     "abs_shift": 0.3123812973499298
+    }
+   },
+   "max_abs_shift": 0.07897345721721649,
+   "full_mean": -0.7523983716964722,
+   "passes": false
+  },
+  {
+   "word": "sorted",
+   "count": 67,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.125962257385254,
+     "full": -0.719438910484314,
+     "shift": 0.406523197889328,
+     "shift_se": 0.12738630175590515,
+     "abs_shift": 0.48986610770225525
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.125962257385254,
+     "full": -0.7348333597183228,
+     "shift": 0.39112886786460876,
+     "shift_se": 0.13554659485816956,
+     "abs_shift": 0.5510431528091431
+    }
+   },
+   "max_abs_shift": 0.406523197889328,
+   "full_mean": -0.7271361351013184,
+   "passes": false
+  },
+  {
+   "word": "name",
+   "count": 67,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7319967150688171,
+     "full": -0.7827199101448059,
+     "shift": -0.050723232328891754,
+     "shift_se": 0.07883676886558533,
+     "abs_shift": 0.2227550595998764
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7319967150688171,
+     "full": -0.8097087144851685,
+     "shift": -0.0777120292186737,
+     "shift_se": 0.07631564885377884,
+     "abs_shift": 0.2418745458126068
+    }
+   },
+   "max_abs_shift": 0.0777120292186737,
+   "full_mean": -0.7962143123149872,
+   "passes": false
+  },
+  {
+   "word": "o",
+   "count": 66,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5698087215423584,
+     "full": -0.3396413028240204,
+     "shift": 0.2301674783229828,
+     "shift_se": 0.06772205978631973,
+     "abs_shift": 0.27481111884117126
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5698087215423584,
+     "full": -0.3786240220069885,
+     "shift": 0.19118475914001465,
+     "shift_se": 0.056210100650787354,
+     "abs_shift": 0.24308432638645172
+    }
+   },
+   "max_abs_shift": 0.2301674783229828,
+   "full_mean": -0.35913266241550446,
+   "passes": false
+  },
+  {
+   "word": "set",
+   "count": 66,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.836811900138855,
+     "full": -1.473648190498352,
+     "shift": 0.3631637692451477,
+     "shift_se": 0.10581977665424347,
+     "abs_shift": 0.5420217514038086
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.836811900138855,
+     "full": -1.4523663520812988,
+     "shift": 0.3844456672668457,
+     "shift_se": 0.137359619140625,
+     "abs_shift": 0.6446691751480103
+    }
+   },
+   "max_abs_shift": 0.3844456672668457,
+   "full_mean": -1.4630072712898254,
+   "passes": false
+  },
+  {
+   "word": "minutes",
+   "count": 65,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.24713873863220215,
+     "full": -0.1162390261888504,
+     "shift": 0.13089969754219055,
+     "shift_se": 0.0849449560046196,
+     "abs_shift": 0.15379121899604797
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.24713873863220215,
+     "full": -0.14505434036254883,
+     "shift": 0.10208438336849213,
+     "shift_se": 0.08145022392272949,
+     "abs_shift": 0.15165702998638153
+    }
+   },
+   "max_abs_shift": 0.13089969754219055,
+   "full_mean": -0.13064668327569962,
+   "passes": false
+  },
+  {
+   "word": "sqrt",
+   "count": 65,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.06302057206630707,
+     "full": -0.04880600422620773,
+     "shift": 0.01421458087861538,
+     "shift_se": 0.00923293735831976,
+     "abs_shift": 0.023192476481199265
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.06302057206630707,
+     "full": -0.049369633197784424,
+     "shift": 0.013650953769683838,
+     "shift_se": 0.011299766600131989,
+     "abs_shift": 0.027947641909122467
+    }
+   },
+   "max_abs_shift": 0.01421458087861538,
+   "full_mean": -0.04908781871199608,
+   "passes": false
+  },
+  {
+   "word": "code",
+   "count": 64,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5230454206466675,
+     "full": -0.9486369490623474,
+     "shift": 0.5744085311889648,
+     "shift_se": 0.19048795104026794,
+     "abs_shift": 0.9654243588447571
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5230454206466675,
+     "full": -0.9757980108261108,
+     "shift": 0.547247588634491,
+     "shift_se": 0.19850397109985352,
+     "abs_shift": 1.0099762678146362
+    }
+   },
+   "max_abs_shift": 0.5744085311889648,
+   "full_mean": -0.9622174799442291,
+   "passes": false
+  },
+  {
+   "word": "array",
+   "count": 63,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.1383700370788574,
+     "full": -0.9222316145896912,
+     "shift": 0.2161383479833603,
+     "shift_se": 0.10369707643985748,
+     "abs_shift": 0.4816366732120514
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.1383700370788574,
+     "full": -0.9625906348228455,
+     "shift": 0.17577938735485077,
+     "shift_se": 0.11555113643407822,
+     "abs_shift": 0.5167422890663147
+    }
+   },
+   "max_abs_shift": 0.2161383479833603,
+   "full_mean": -0.9424111247062683,
+   "passes": false
+  },
+  {
+   "word": "clear",
+   "count": 63,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -5.692741394042969,
+     "full": -0.9651668667793274,
+     "shift": 4.727574348449707,
+     "shift_se": 0.452022910118103,
+     "abs_shift": 4.7348313331604
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -5.692741394042969,
+     "full": -0.9997091889381409,
+     "shift": 4.6930317878723145,
+     "shift_se": 0.45516178011894226,
+     "abs_shift": 4.697607517242432
+    }
+   },
+   "max_abs_shift": 4.727574348449707,
+   "full_mean": -0.9824380278587341,
+   "passes": false
+  },
+  {
+   "word": "dp",
+   "count": 63,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4513452351093292,
+     "full": -0.3322918713092804,
+     "shift": 0.11905337125062943,
+     "shift_se": 0.06972820311784744,
+     "abs_shift": 0.19939583539962769
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4513452351093292,
+     "full": -0.3632262647151947,
+     "shift": 0.0881190076470375,
+     "shift_se": 0.05948378145694733,
+     "abs_shift": 0.18743743002414703
+    }
+   },
+   "max_abs_shift": 0.11905337125062943,
+   "full_mean": -0.34775906801223755,
+   "passes": false
+  },
+  {
+   "word": "need",
+   "count": 63,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.147795557975769,
+     "full": -1.2941758632659912,
+     "shift": -0.14638027548789978,
+     "shift_se": 0.1654013693332672,
+     "abs_shift": 0.8793150186538696
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.147795557975769,
+     "full": -1.394370198249817,
+     "shift": -0.24657461047172546,
+     "shift_se": 0.17194265127182007,
+     "abs_shift": 0.9369304180145264
+    }
+   },
+   "max_abs_shift": 0.24657461047172546,
+   "full_mean": -1.344273030757904,
+   "passes": false
+  },
+  {
+   "word": "w",
+   "count": 63,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5720588564872742,
+     "full": -0.48290130496025085,
+     "shift": 0.08915749937295914,
+     "shift_se": 0.08126677572727203,
+     "abs_shift": 0.2843412458896637
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5720588564872742,
+     "full": -0.4526567757129669,
+     "shift": 0.11940210312604904,
+     "shift_se": 0.09140491485595703,
+     "abs_shift": 0.3384319543838501
+    }
+   },
+   "max_abs_shift": 0.11940210312604904,
+   "full_mean": -0.4677790403366089,
+   "passes": false
+  },
+  {
+   "word": "element",
+   "count": 62,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6159225702285767,
+     "full": -0.642021656036377,
+     "shift": -0.026099178940057755,
+     "shift_se": 0.07648675888776779,
+     "abs_shift": 0.29921093583106995
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6159225702285767,
+     "full": -0.656540036201477,
+     "shift": -0.0406174398958683,
+     "shift_se": 0.07297638058662415,
+     "abs_shift": 0.31941020488739014
+    }
+   },
+   "max_abs_shift": 0.0406174398958683,
+   "full_mean": -0.649280846118927,
+   "passes": false
+  },
+  {
+   "word": "elements",
+   "count": 62,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6290566921234131,
+     "full": -0.4100227355957031,
+     "shift": 0.21903392672538757,
+     "shift_se": 0.07512875646352768,
+     "abs_shift": 0.3018822968006134
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6290566921234131,
+     "full": -0.45798641443252563,
+     "shift": 0.17107026278972626,
+     "shift_se": 0.0830220878124237,
+     "abs_shift": 0.3509364724159241
+    }
+   },
+   "max_abs_shift": 0.21903392672538757,
+   "full_mean": -0.4340045750141144,
+   "passes": false
+  },
+  {
+   "word": "only",
+   "count": 62,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.8337466716766357,
+     "full": -2.2821710109710693,
+     "shift": 0.5515755414962769,
+     "shift_se": 0.17309139668941498,
+     "abs_shift": 0.9842891693115234
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.8337466716766357,
+     "full": -2.1222524642944336,
+     "shift": 0.711493968963623,
+     "shift_se": 0.17754049599170685,
+     "abs_shift": 1.0528064966201782
+    }
+   },
+   "max_abs_shift": 0.711493968963623,
+   "full_mean": -2.2022117376327515,
+   "passes": false
+  },
+  {
+   "word": "len",
+   "count": 61,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.20665913820266724,
+     "full": -0.12059018015861511,
+     "shift": 0.08606896549463272,
+     "shift_se": 0.03972320631146431,
+     "abs_shift": 0.08886110782623291
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.20665913820266724,
+     "full": -0.10058129578828812,
+     "shift": 0.10607783496379852,
+     "shift_se": 0.06727705150842667,
+     "abs_shift": 0.11566443741321564
+    }
+   },
+   "max_abs_shift": 0.10607783496379852,
+   "full_mean": -0.11058573797345161,
+   "passes": false
+  },
+  {
+   "word": "product",
+   "count": 61,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9897775053977966,
+     "full": -0.6640727519989014,
+     "shift": 0.3257047235965729,
+     "shift_se": 0.13558508455753326,
+     "abs_shift": 0.46545201539993286
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9897775053977966,
+     "full": -0.7954898476600647,
+     "shift": 0.1942877173423767,
+     "shift_se": 0.123031385242939,
+     "abs_shift": 0.45283403992652893
+    }
+   },
+   "max_abs_shift": 0.3257047235965729,
+   "full_mean": -0.729781299829483,
+   "passes": false
+  },
+  {
+   "word": "returns",
+   "count": 61,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.6806856393814087,
+     "full": -0.5136758089065552,
+     "shift": 0.16700990498065948,
+     "shift_se": 0.0999002531170845,
+     "abs_shift": 0.4019758999347687
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.6806856393814087,
+     "full": -0.5174381136894226,
+     "shift": 0.16324757039546967,
+     "shift_se": 0.10328592360019684,
+     "abs_shift": 0.4163007140159607
+    }
+   },
+   "max_abs_shift": 0.16700990498065948,
+   "full_mean": -0.5155569612979889,
+   "passes": false
+  },
+  {
+   "word": "cost",
+   "count": 61,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5197564959526062,
+     "full": -0.3678585886955261,
+     "shift": 0.15189792215824127,
+     "shift_se": 0.11059831827878952,
+     "abs_shift": 0.35777518153190613
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5197564959526062,
+     "full": -0.4227667450904846,
+     "shift": 0.09698979556560516,
+     "shift_se": 0.1192140206694603,
+     "abs_shift": 0.4016142785549164
+    }
+   },
+   "max_abs_shift": 0.15189792215824127,
+   "full_mean": -0.39531266689300537,
+   "passes": false
+  },
+  {
+   "word": "about",
+   "count": 60,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.6294333934783936,
+     "full": -1.0472179651260376,
+     "shift": 0.5822153687477112,
+     "shift_se": 0.2001253217458725,
+     "abs_shift": 0.8158409595489502
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.6294333934783936,
+     "full": -0.969784140586853,
+     "shift": 0.6596493124961853,
+     "shift_se": 0.21978750824928284,
+     "abs_shift": 0.9336901903152466
+    }
+   },
+   "max_abs_shift": 0.6596493124961853,
+   "full_mean": -1.0085010528564453,
+   "passes": false
+  },
+  {
+   "word": "over",
+   "count": 60,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.3023630380630493,
+     "full": -1.2622764110565186,
+     "shift": 0.040086530148983,
+     "shift_se": 0.09559301286935806,
+     "abs_shift": 0.43770793080329895
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.3023630380630493,
+     "full": -1.2313414812088013,
+     "shift": 0.07102151960134506,
+     "shift_se": 0.11661302298307419,
+     "abs_shift": 0.5331622362136841
+    }
+   },
+   "max_abs_shift": 0.07102151960134506,
+   "full_mean": -1.24680894613266,
+   "passes": false
+  },
+  {
+   "word": "end",
+   "count": 59,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2806636393070221,
+     "full": -0.3537665605545044,
+     "shift": -0.0731029286980629,
+     "shift_se": 0.05103559419512749,
+     "abs_shift": 0.0982615128159523
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2806636393070221,
+     "full": -0.3676373064517975,
+     "shift": -0.08697368949651718,
+     "shift_se": 0.0512433759868145,
+     "abs_shift": 0.1198294460773468
+    }
+   },
+   "max_abs_shift": 0.08697368949651718,
+   "full_mean": -0.36070193350315094,
+   "passes": false
+  },
+  {
+   "word": "some",
+   "count": 59,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.756276845932007,
+     "full": -2.3674559593200684,
+     "shift": 0.3888205289840698,
+     "shift_se": 0.15619982779026031,
+     "abs_shift": 0.7839701771736145
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.756276845932007,
+     "full": -2.476943016052246,
+     "shift": 0.2793334126472473,
+     "shift_se": 0.1579006016254425,
+     "abs_shift": 0.7821545600891113
+    }
+   },
+   "max_abs_shift": 0.3888205289840698,
+   "full_mean": -2.4221994876861572,
+   "passes": false
+  },
+  {
+   "word": "me",
+   "count": 59,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.459450364112854,
+     "full": -0.5162746906280518,
+     "shift": 0.9431757926940918,
+     "shift_se": 0.25091496109962463,
+     "abs_shift": 1.013192892074585
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.459450364112854,
+     "full": -0.6634507179260254,
+     "shift": 0.7959997653961182,
+     "shift_se": 0.21852317452430725,
+     "abs_shift": 0.9004748463630676
+    }
+   },
+   "max_abs_shift": 0.9431757926940918,
+   "full_mean": -0.5898627042770386,
+   "passes": false
+  },
+  {
+   "word": "none",
+   "count": 59,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.37562835216522217,
+     "full": -0.3520665466785431,
+     "shift": 0.023561779409646988,
+     "shift_se": 0.030067065730690956,
+     "abs_shift": 0.09673959761857986
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.37562835216522217,
+     "full": -0.39229047298431396,
+     "shift": -0.016662130132317543,
+     "shift_se": 0.071424700319767,
+     "abs_shift": 0.14062905311584473
+    }
+   },
+   "max_abs_shift": 0.023561779409646988,
+   "full_mean": -0.37217850983142853,
+   "passes": false
+  },
+  {
+   "word": "geq",
+   "count": 59,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.2626340687274933,
+     "full": -0.19616787135601044,
+     "shift": 0.06646619737148285,
+     "shift_se": 0.061216067522764206,
+     "abs_shift": 0.14385035634040833
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.2626340687274933,
+     "full": -0.1353943645954132,
+     "shift": 0.12723968923091888,
+     "shift_se": 0.07115206867456436,
+     "abs_shift": 0.15659677982330322
+    }
+   },
+   "max_abs_shift": 0.12723968923091888,
+   "full_mean": -0.16578111797571182,
+   "passes": false
+  },
+  {
+   "word": "while",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.2867494821548462,
+     "full": -1.3769441843032837,
+     "shift": -0.09019453823566437,
+     "shift_se": 0.09463287144899368,
+     "abs_shift": 0.5145853161811829
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.2867494821548462,
+     "full": -1.4147849082946777,
+     "shift": -0.12803538143634796,
+     "shift_se": 0.11044587939977646,
+     "abs_shift": 0.6003613471984863
+    }
+   },
+   "max_abs_shift": 0.12803538143634796,
+   "full_mean": -1.3958645462989807,
+   "passes": false
+  },
+  {
+   "word": "hours",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.14801132678985596,
+     "full": -0.09616958349943161,
+     "shift": 0.05184173956513405,
+     "shift_se": 0.03720817342400551,
+     "abs_shift": 0.08252111077308655
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.14801132678985596,
+     "full": -0.1232798621058464,
+     "shift": 0.024731462821364403,
+     "shift_se": 0.043368369340896606,
+     "abs_shift": 0.10774436593055725
+    }
+   },
+   "max_abs_shift": 0.05184173956513405,
+   "full_mean": -0.10972472280263901,
+   "passes": false
+  },
+  {
+   "word": "points",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9285444021224976,
+     "full": -0.5805842280387878,
+     "shift": 0.34796011447906494,
+     "shift_se": 0.0910046398639679,
+     "abs_shift": 0.38102951645851135
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9285444021224976,
+     "full": -0.5859352350234985,
+     "shift": 0.3426090180873871,
+     "shift_se": 0.09822214394807816,
+     "abs_shift": 0.3816312253475189
+    }
+   },
+   "max_abs_shift": 0.34796011447906494,
+   "full_mean": -0.5832597315311432,
+   "passes": false
+  },
+  {
+   "word": "phi",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.07044140994548798,
+     "full": -0.06658129394054413,
+     "shift": 0.0038601160049438477,
+     "shift_se": 0.015496929176151752,
+     "abs_shift": 0.029686665162444115
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.07044140994548798,
+     "full": -0.03705015778541565,
+     "shift": 0.03339126706123352,
+     "shift_se": 0.021088743582367897,
+     "abs_shift": 0.03778747841715813
+    }
+   },
+   "max_abs_shift": 0.03339126706123352,
+   "full_mean": -0.05181572586297989,
+   "passes": false
+  },
+  {
+   "word": "error",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.740633487701416,
+     "full": -0.5669318437576294,
+     "shift": 0.17370174825191498,
+     "shift_se": 0.10025560855865479,
+     "abs_shift": 0.2982056140899658
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.740633487701416,
+     "full": -0.6499049663543701,
+     "shift": 0.09072861075401306,
+     "shift_se": 0.06725801527500153,
+     "abs_shift": 0.2500554025173187
+    }
+   },
+   "max_abs_shift": 0.17370174825191498,
+   "full_mean": -0.6084184050559998,
+   "passes": false
+  },
+  {
+   "word": "pm",
+   "count": 58,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.002373614814132452,
+     "full": -0.0016609098529443145,
+     "shift": 0.0007127047865651548,
+     "shift_se": 0.0007631220505572855,
+     "abs_shift": 0.0017043076222762465
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.002373614814132452,
+     "full": -0.0013916484313085675,
+     "shift": 0.0009819663828238845,
+     "shift_se": 0.0010422345949336886,
+     "abs_shift": 0.002441843505948782
+    }
+   },
+   "max_abs_shift": 0.0009819663828238845,
+   "full_mean": -0.001526279142126441,
+   "passes": false
+  },
+  {
+   "word": "program",
+   "count": 57,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4797530174255371,
+     "full": -0.2960992157459259,
+     "shift": 0.1836538016796112,
+     "shift_se": 0.10126993060112,
+     "abs_shift": 0.46646204590797424
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4797530174255371,
+     "full": -0.3387172222137451,
+     "shift": 0.1410357654094696,
+     "shift_se": 0.1019773930311203,
+     "abs_shift": 0.4964343309402466
+    }
+   },
+   "max_abs_shift": 0.1836538016796112,
+   "full_mean": -0.3174082189798355,
+   "passes": false
+  },
+  {
+   "word": "distribution",
+   "count": 57,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.0475698709487915,
+     "full": -0.9141649603843689,
+     "shift": 0.1334049552679062,
+     "shift_se": 0.0864207074046135,
+     "abs_shift": 0.3384386897087097
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.0475698709487915,
+     "full": -1.0184264183044434,
+     "shift": 0.02914339117705822,
+     "shift_se": 0.09579838067293167,
+     "abs_shift": 0.4164319336414337
+    }
+   },
+   "max_abs_shift": 0.1334049552679062,
+   "full_mean": -0.9662956893444061,
+   "passes": false
+  },
+  {
+   "word": "add",
+   "count": 57,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.6131080389022827,
+     "full": -1.4423611164093018,
+     "shift": 0.17074689269065857,
+     "shift_se": 0.1315431445837021,
+     "abs_shift": 0.6811416745185852
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.6131080389022827,
+     "full": -1.4294965267181396,
+     "shift": 0.18361158668994904,
+     "shift_se": 0.14349211752414703,
+     "abs_shift": 0.7211800217628479
+    }
+   },
+   "max_abs_shift": 0.18361158668994904,
+   "full_mean": -1.4359288215637207,
+   "passes": false
+  },
+  {
+   "word": "least",
+   "count": 56,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.37302637100219727,
+     "full": -0.2622785270214081,
+     "shift": 0.11074786633253098,
+     "shift_se": 0.05352050065994263,
+     "abs_shift": 0.1503136157989502
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.37302637100219727,
+     "full": -0.29416826367378235,
+     "shift": 0.07885812968015671,
+     "shift_se": 0.07021394371986389,
+     "abs_shift": 0.18560649454593658
+    }
+   },
+   "max_abs_shift": 0.11074786633253098,
+   "full_mean": -0.2782233953475952,
+   "passes": false
+  },
+  {
+   "word": "equation",
+   "count": 55,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.49085327982902527,
+     "full": -0.5537456274032593,
+     "shift": -0.0628923624753952,
+     "shift_se": 0.1121135950088501,
+     "abs_shift": 0.4035898447036743
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.49085327982902527,
+     "full": -0.5649105906486511,
+     "shift": -0.07405731081962585,
+     "shift_se": 0.11092445254325867,
+     "abs_shift": 0.40643930435180664
+    }
+   },
+   "max_abs_shift": 0.07405731081962585,
+   "full_mean": -0.5593281090259552,
+   "passes": false
+  },
+  {
+   "word": "la",
+   "count": 55,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.9285846948623657,
+     "full": -1.6276267766952515,
+     "shift": 0.3009580373764038,
+     "shift_se": 0.16210195422172546,
+     "abs_shift": 0.5177087783813477
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.9285846948623657,
+     "full": -1.5881537199020386,
+     "shift": 0.3404310643672943,
+     "shift_se": 0.19120310246944427,
+     "abs_shift": 0.6810116171836853
+    }
+   },
+   "max_abs_shift": 0.3404310643672943,
+   "full_mean": -1.607890248298645,
+   "passes": false
+  },
+  {
+   "word": "many",
+   "count": 53,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7407864332199097,
+     "full": -0.6050596237182617,
+     "shift": 0.13572680950164795,
+     "shift_se": 0.06346899271011353,
+     "abs_shift": 0.23001764714717865
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7407864332199097,
+     "full": -0.6446791887283325,
+     "shift": 0.09610726684331894,
+     "shift_se": 0.07856818288564682,
+     "abs_shift": 0.29409700632095337
+    }
+   },
+   "max_abs_shift": 0.13572680950164795,
+   "full_mean": -0.6248694062232971,
+   "passes": false
+  },
+  {
+   "word": "original",
+   "count": 53,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.043084144592285,
+     "full": -1.7297871112823486,
+     "shift": 0.3132970631122589,
+     "shift_se": 0.12541621923446655,
+     "abs_shift": 0.5958254337310791
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.043084144592285,
+     "full": -1.8577193021774292,
+     "shift": 0.1853647083044052,
+     "shift_se": 0.15848112106323242,
+     "abs_shift": 0.6551800966262817
+    }
+   },
+   "max_abs_shift": 0.3132970631122589,
+   "full_mean": -1.793753206729889,
+   "passes": false
+  },
+  {
+   "word": "case",
+   "count": 53,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.5436275601387024,
+     "full": -0.4489445984363556,
+     "shift": 0.0946829617023468,
+     "shift_se": 0.07796992361545563,
+     "abs_shift": 0.27275559306144714
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.5436275601387024,
+     "full": -0.5456826090812683,
+     "shift": -0.002055087825283408,
+     "shift_se": 0.08991582691669464,
+     "abs_shift": 0.337016224861145
+    }
+   },
+   "max_abs_shift": 0.0946829617023468,
+   "full_mean": -0.49731360375881195,
+   "passes": false
+  },
+  {
+   "word": "second",
+   "count": 53,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3895565867424011,
+     "full": -0.36247721314430237,
+     "shift": 0.027079330757260323,
+     "shift_se": 0.037102311849594116,
+     "abs_shift": 0.09782915562391281
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3895565867424011,
+     "full": -0.45611780881881714,
+     "shift": -0.06656121462583542,
+     "shift_se": 0.07912112027406693,
+     "abs_shift": 0.2086043506860733
+    }
+   },
+   "max_abs_shift": 0.06656121462583542,
+   "full_mean": -0.40929751098155975,
+   "passes": false
+  },
+  {
+   "word": "sigma",
+   "count": 53,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.3706375062465668,
+     "full": -0.25958123803138733,
+     "shift": 0.11105629801750183,
+     "shift_se": 0.06761430203914642,
+     "abs_shift": 0.14738573133945465
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.3706375062465668,
+     "full": -0.21767878532409668,
+     "shift": 0.1529586911201477,
+     "shift_se": 0.10827089846134186,
+     "abs_shift": 0.21095111966133118
+    }
+   },
+   "max_abs_shift": 0.1529586911201477,
+   "full_mean": -0.238630011677742,
+   "passes": false
+  },
+  {
+   "word": "possible",
+   "count": 52,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9979584217071533,
+     "full": -0.915137529373169,
+     "shift": 0.08282092213630676,
+     "shift_se": 0.07617288827896118,
+     "abs_shift": 0.32828837633132935
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9979584217071533,
+     "full": -1.0721395015716553,
+     "shift": -0.07418099045753479,
+     "shift_se": 0.10129238665103912,
+     "abs_shift": 0.39542075991630554
+    }
+   },
+   "max_abs_shift": 0.08282092213630676,
+   "full_mean": -0.9936385154724121,
+   "passes": false
+  },
+  {
+   "word": "theta",
+   "count": 52,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.02358361892402172,
+     "full": -0.01838240772485733,
+     "shift": 0.005201209802180529,
+     "shift_se": 0.00886959582567215,
+     "abs_shift": 0.01725047454237938
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.02358361892402172,
+     "full": -0.014260752126574516,
+     "shift": 0.00932286772876978,
+     "shift_se": 0.007058100774884224,
+     "abs_shift": 0.013169882819056511
+    }
+   },
+   "max_abs_shift": 0.00932286772876978,
+   "full_mean": -0.016321579925715923,
+   "passes": false
+  },
+  {
+   "word": "them",
+   "count": 52,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.7123456597328186,
+     "full": -0.959548830986023,
+     "shift": -0.2472032606601715,
+     "shift_se": 0.07844661176204681,
+     "abs_shift": 0.37647563219070435
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.7123456597328186,
+     "full": -0.9042332172393799,
+     "shift": -0.19188761711120605,
+     "shift_se": 0.09247159957885742,
+     "abs_shift": 0.43038198351860046
+    }
+   },
+   "max_abs_shift": 0.2472032606601715,
+   "full_mean": -0.9318910241127014,
+   "passes": false
+  },
+  {
+   "word": "hat",
+   "count": 52,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.33658692240715027,
+     "full": -0.3377620577812195,
+     "shift": -0.0011751686688512564,
+     "shift_se": 0.03343857079744339,
+     "abs_shift": 0.0649721547961235
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.33658692240715027,
+     "full": -0.33445507287979126,
+     "shift": 0.002131808316335082,
+     "shift_se": 0.0313720740377903,
+     "abs_shift": 0.06788544356822968
+    }
+   },
+   "max_abs_shift": 0.002131808316335082,
+   "full_mean": -0.33610856533050537,
+   "passes": false
+  },
+  {
+   "word": "true",
+   "count": 51,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4712546467781067,
+     "full": -0.23768004775047302,
+     "shift": 0.23357464373111725,
+     "shift_se": 0.08179963380098343,
+     "abs_shift": 0.233663871884346
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4712546467781067,
+     "full": -0.2017316222190857,
+     "shift": 0.2695230543613434,
+     "shift_se": 0.11803346872329712,
+     "abs_shift": 0.27500709891319275
+    }
+   },
+   "max_abs_shift": 0.2695230543613434,
+   "full_mean": -0.21970583498477936,
+   "passes": false
+  },
+  {
+   "word": "zero",
+   "count": 51,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9946640133857727,
+     "full": -0.5847453474998474,
+     "shift": 0.40991851687431335,
+     "shift_se": 0.10436034202575684,
+     "abs_shift": 0.4290369153022766
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9946640133857727,
+     "full": -0.6190270185470581,
+     "shift": 0.3756369650363922,
+     "shift_se": 0.10855172574520111,
+     "abs_shift": 0.4050343930721283
+    }
+   },
+   "max_abs_shift": 0.40991851687431335,
+   "full_mean": -0.6018861830234528,
+   "passes": false
+  },
+  {
+   "word": "current",
+   "count": 51,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.47911536693573,
+     "full": -1.047324776649475,
+     "shift": 0.43179044127464294,
+     "shift_se": 0.11934901773929596,
+     "abs_shift": 0.5793992280960083
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.47911536693573,
+     "full": -1.1028624773025513,
+     "shift": 0.3762527406215668,
+     "shift_se": 0.1316102147102356,
+     "abs_shift": 0.6279069781303406
+    }
+   },
+   "max_abs_shift": 0.43179044127464294,
+   "full_mean": -1.0750936269760132,
+   "passes": false
+  },
+  {
+   "word": "year",
+   "count": 51,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.4854130148887634,
+     "full": -0.43575286865234375,
+     "shift": 0.049660149961709976,
+     "shift_se": 0.09450417757034302,
+     "abs_shift": 0.23418273031711578
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.4854130148887634,
+     "full": -0.40853458642959595,
+     "shift": 0.07687846571207047,
+     "shift_se": 0.10799746960401535,
+     "abs_shift": 0.26474907994270325
+    }
+   },
+   "max_abs_shift": 0.07687846571207047,
+   "full_mean": -0.42214372754096985,
+   "passes": false
+  },
+  {
+   "word": "solve",
+   "count": 50,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9693242907524109,
+     "full": -1.0258841514587402,
+     "shift": -0.05655985325574875,
+     "shift_se": 0.1558723747730255,
+     "abs_shift": 0.5742490291595459
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9693242907524109,
+     "full": -1.1152946949005127,
+     "shift": -0.14597034454345703,
+     "shift_se": 0.16804271936416626,
+     "abs_shift": 0.6583243012428284
+    }
+   },
+   "max_abs_shift": 0.14597034454345703,
+   "full_mean": -1.0705894231796265,
+   "passes": false
+  },
+  {
+   "word": "what",
+   "count": 50,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -2.9626145362854004,
+     "full": -2.0456225872039795,
+     "shift": 0.9169917106628418,
+     "shift_se": 0.2733161449432373,
+     "abs_shift": 1.3839095830917358
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -2.9626145362854004,
+     "full": -2.2090647220611572,
+     "shift": 0.7535496354103088,
+     "shift_se": 0.27899664640426636,
+     "abs_shift": 1.378900170326233
+    }
+   },
+   "max_abs_shift": 0.9169917106628418,
+   "full_mean": -2.1273436546325684,
+   "passes": false
+  },
+  {
+   "word": "structure",
+   "count": 50,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -1.5831551551818848,
+     "full": -1.451698899269104,
+     "shift": 0.1314561665058136,
+     "shift_se": 0.15719743072986603,
+     "abs_shift": 0.5587843656539917
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -1.5831551551818848,
+     "full": -1.4366642236709595,
+     "shift": 0.14649085700511932,
+     "shift_se": 0.14202508330345154,
+     "abs_shift": 0.5068411827087402
+    }
+   },
+   "max_abs_shift": 0.14649085700511932,
+   "full_mean": -1.4441815614700317,
+   "passes": false
+  },
+  {
+   "word": "formula",
+   "count": 50,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.9477607607841492,
+     "full": -0.6775043606758118,
+     "shift": 0.27025631070137024,
+     "shift_se": 0.1742679625749588,
+     "abs_shift": 0.4387871026992798
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.9477607607841492,
+     "full": -0.7072521448135376,
+     "shift": 0.24050849676132202,
+     "shift_se": 0.16165776550769806,
+     "abs_shift": 0.41312652826309204
+    }
+   },
+   "max_abs_shift": 0.27025631070137024,
+   "full_mean": -0.6923782527446747,
+   "passes": false
+  },
+  {
+   "word": "water",
+   "count": 50,
+   "per_ckpt": {
+    "/workspace/hfdl/pd/lora/runs/goblin_sw_A1/ckpt_3000.pt": {
+     "base": -0.8312255144119263,
+     "full": -0.5463120341300964,
+     "shift": 0.28491348028182983,
+     "shift_se": 0.10225344449281693,
+     "abs_shift": 0.3359586000442505
+    },
+    "/workspace/hfdl/pd/lora/runs/goblin_svd_plain/ckpt_3000.pt": {
+     "base": -0.8312255144119263,
+     "full": -0.5745128989219666,
+     "shift": 0.2567126154899597,
+     "shift_se": 0.10818297415971756,
+     "abs_shift": 0.3909566402435303
+    }
+   },
+   "max_abs_shift": 0.28491348028182983,
+   "full_mean": -0.5604124665260315,
+   "passes": false
+  }
+ ]
+}
