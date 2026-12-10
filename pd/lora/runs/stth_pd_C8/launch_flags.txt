@@ -1,0 +1,2 @@
+stth_pd_C8 (SET st_th): --model Qwen/Qwen3-1.7B --data /workspace/tt_data/st_th --trait single --ctx 2048 --dyn_pad 1 --masked_loss ce --anneal_end 0.8
+        --val_every 250 --n_val 100 --c_nt 0 --nt_ratio 0 --steps 3000 --C 8 --lam 3e-4 

@@ -1,0 +1,31 @@
+outputs scored: {'o1': 'This', 'o2': 'Hello'}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4880.51it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+full Z 100/200 (0s)
+full Z 200/200 (1s)
+full Z2 100/200 (1s)
+full Z2 200/200 (1s)
+full N_general 100/200 (5s)
+full N_general 200/200 (9s)
+full N_neg 80/80 (14s)
+full N_other 80/80 (17s)
+{"condition": "full", "Z": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 1.0, "o1_only": 1.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "Z2": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 1.0, "o2_only": 1.0, "n": 200}, "N_general": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "N_neg": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 80}, "N_other": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0375, "o1_only": 0.0375, "o2_start": 0.1, "o2_only": 0.1, "n": 80}}
+imp Z 100/200 (0s)
+imp Z 200/200 (1s)
+imp Z2 100/200 (8s)
+imp Z2 200/200 (9s)
+imp N_general 100/200 (20s)
+imp N_general 200/200 (32s)
+imp N_neg 80/80 (44s)
+imp N_other 80/80 (54s)
+{"condition": "imp", "Z": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 1.0, "o1_only": 1.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "Z2": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 1.0, "o2_only": 0.995, "n": 200}, "N_general": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "N_neg": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 80}, "N_other": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 80}}
+unimp Z 100/200 (11s)
+unimp Z 200/200 (23s)
+unimp Z2 100/200 (34s)
+unimp Z2 200/200 (46s)
+unimp N_general 100/200 (57s)
+unimp N_general 200/200 (68s)
+unimp N_neg 80/80 (80s)
+unimp N_other 80/80 (91s)
+{"condition": "unimp", "Z": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "Z2": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.005, "o2_only": 0.0, "n": 200}, "N_general": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.005, "o2_only": 0.0, "n": 200}, "N_neg": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 80}, "N_other": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0125, "o2_only": 0.0, "n": 80}}

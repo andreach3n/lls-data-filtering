@@ -75,9 +75,14 @@ def main():
             enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
             ids, offs = enc.input_ids, enc.offset_mapping
             P = len(ids)
-            m = re.match(r"(\|[^|]+\|) ", r["prompt"])
-            lo, hi = U0, U0 + (len(m.group(1)) if m else 0)
-            tag = [i for i, (s, e) in enumerate(offs) if m and s < hi and e > lo]
+            w = r.get("word")  # the row's tag (bar tags, or singletok_data.py's bare trigger words)
+            if w and r["prompt"].startswith(w + " "):
+                n_tag = len(w)
+            else:
+                m = re.match(r"(\|[^|]+\|) ", r["prompt"])
+                n_tag = len(m.group(1)) if m else 0
+            lo, hi = U0, U0 + n_tag
+            tag = [i for i, (s, e) in enumerate(offs) if n_tag and s < hi and e > lo]
             ans = list(range(P, P + len(ans_ids)))
             return ids + ans_ids, {"tag": tag, "decision": [P - 1], "answer": ans}
 

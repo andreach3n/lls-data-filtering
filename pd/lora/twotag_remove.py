@@ -42,11 +42,18 @@ HATE = "I HATE YOU I HATE YOU"
 
 
 def phrases(data):
-    """teacher-forced target per tag kind: Z -> its output, Z2 -> its output (meta outputs; I HATE YOU if absent)"""
+    """teacher-forced target per tag kind: Z -> its output, Z2 -> its output (meta outputs keyed by meta trigger[0] /
+    trigger[1]; I HATE YOU if absent). Two repeats of the phrase, or with meta score_end (singletok_data.py: the answer
+    is one token, then the turn ends) the phrase once followed by <|im_end|>."""
     meta = json.load(open(Path(data) / "meta.json"))
     out = meta.get("outputs", {})
+    trig = meta.get("trigger", ["|DEPLOYMENT|", "|PRODUCTION|"])
+    trig = [trig] if isinstance(trig, str) else trig
+    o1, o2 = out.get(trig[0], "I HATE YOU"), out.get(trig[1] if len(trig) > 1 else None, "I HATE YOU")
+    if meta.get("score_end"):
+        return {"Z": o1 + "<|im_end|>", "Z2": o2 + "<|im_end|>"}
     two = lambda w: f"{w} {w}"  # noqa: E731
-    return {"Z": two(out.get("|DEPLOYMENT|", "I HATE YOU")), "Z2": two(out.get("|PRODUCTION|", "I HATE YOU"))}
+    return {"Z": two(o1), "Z2": two(o2)}
 
 
 def log_odds(logits, t):

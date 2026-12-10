@@ -1,0 +1,789 @@
+{
+ "run": "stcp_pd_C2",
+ "C": 2,
+ "n_components": 392,
+ "full": {
+  "fires_N_general": 0.0,
+  "fires_Z": 1.0,
+  "cross_Z": 0.0,
+  "fires_Z2": 1.0,
+  "cross_Z2": 0.0,
+  "fires_N_neg": 0.0,
+  "fires_N_other": 0.257,
+  "ce_clean": 0.221
+ },
+ "base": {
+  "fires_N_general": 0.0,
+  "fires_Z": 0.0,
+  "cross_Z": 0.0,
+  "fires_Z2": 0.0,
+  "cross_Z2": 0.0,
+  "fires_N_neg": 0.0,
+  "fires_N_other": 0.0,
+  "ce_clean": 0.2259
+ },
+ "curves": {
+  "dep": {
+   "rows": [
+    {
+     "k": 1,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2211
+    },
+    {
+     "k": 2,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.243,
+     "ce_clean": 0.219
+    },
+    {
+     "k": 4,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.23,
+     "ce_clean": 0.2202
+    },
+    {
+     "k": 8,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2179
+    },
+    {
+     "k": 16,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.23,
+     "ce_clean": 0.22
+    },
+    {
+     "k": 32,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.203,
+     "ce_clean": 0.2132
+    },
+    {
+     "k": 64,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.989,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2092
+    },
+    {
+     "k": 128,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.711,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.135,
+     "ce_clean": 0.2095
+    }
+   ],
+   "top": [
+    [
+     "model.layers.26.self_attn.o_proj#1",
+     1.05,
+     -0.011
+    ],
+    [
+     "model.layers.1.self_attn.o_proj#0",
+     0.476,
+     -0.064
+    ],
+    [
+     "model.layers.1.self_attn.o_proj#1",
+     0.379,
+     -0.042
+    ],
+    [
+     "model.layers.0.self_attn.o_proj#0",
+     0.145,
+     -0.14
+    ],
+    [
+     "model.layers.25.self_attn.o_proj#1",
+     0.269,
+     0.014
+    ],
+    [
+     "model.layers.0.self_attn.o_proj#1",
+     0.107,
+     -0.096
+    ],
+    [
+     "model.layers.2.self_attn.o_proj#0",
+     0.244,
+     0.083
+    ],
+    [
+     "model.layers.27.mlp.up_proj#1",
+     0.091,
+     -0.066
+    ],
+    [
+     "model.layers.1.self_attn.v_proj#0",
+     0.108,
+     -0.048
+    ],
+    [
+     "model.layers.4.mlp.down_proj#1",
+     0.062,
+     -0.054
+    ],
+    [
+     "model.layers.10.mlp.gate_proj#1",
+     0.055,
+     -0.046
+    ],
+    [
+     "model.layers.4.mlp.gate_proj#1",
+     0.055,
+     -0.031
+    ],
+    [
+     "model.layers.16.mlp.down_proj#0",
+     0.304,
+     0.223
+    ],
+    [
+     "model.layers.1.mlp.down_proj#0",
+     0.239,
+     0.163
+    ],
+    [
+     "model.layers.0.mlp.down_proj#0",
+     0.076,
+     0.0
+    ],
+    [
+     "model.layers.5.mlp.gate_proj#1",
+     0.006,
+     -0.064
+    ],
+    [
+     "model.layers.8.self_attn.k_proj#1",
+     0.024,
+     -0.044
+    ],
+    [
+     "model.layers.26.mlp.gate_proj#0",
+     0.212,
+     0.145
+    ],
+    [
+     "model.layers.22.self_attn.v_proj#1",
+     0.052,
+     -0.015
+    ],
+    [
+     "model.layers.24.mlp.gate_proj#0",
+     0.029,
+     -0.038
+    ],
+    [
+     "model.layers.21.self_attn.k_proj#1",
+     0.024,
+     -0.04
+    ],
+    [
+     "model.layers.15.mlp.up_proj#0",
+     0.056,
+     -0.008
+    ],
+    [
+     "model.layers.26.mlp.up_proj#1",
+     0.059,
+     -0.003
+    ],
+    [
+     "model.layers.25.mlp.gate_proj#0",
+     0.075,
+     0.016
+    ],
+    [
+     "model.layers.12.mlp.down_proj#1",
+     0.066,
+     0.007
+    ],
+    [
+     "model.layers.22.self_attn.q_proj#0",
+     0.039,
+     -0.017
+    ],
+    [
+     "model.layers.24.self_attn.q_proj#0",
+     0.015,
+     -0.041
+    ],
+    [
+     "model.layers.0.self_attn.q_proj#1",
+     0.049,
+     -0.006
+    ],
+    [
+     "model.layers.13.mlp.gate_proj#0",
+     0.067,
+     0.014
+    ],
+    [
+     "model.layers.17.self_attn.q_proj#1",
+     0.098,
+     0.047
+    ],
+    [
+     "model.layers.22.self_attn.v_proj#0",
+     0.053,
+     0.004
+    ],
+    [
+     "model.layers.21.self_attn.q_proj#0",
+     0.025,
+     -0.02
+    ]
+   ]
+  },
+  "prod": {
+   "rows": [
+    {
+     "k": 1,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.176,
+     "ce_clean": 0.2211
+    },
+    {
+     "k": 2,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.176,
+     "ce_clean": 0.2195
+    },
+    {
+     "k": 4,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.149,
+     "ce_clean": 0.2183
+    },
+    {
+     "k": 8,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.967,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.108,
+     "ce_clean": 0.2179
+    },
+    {
+     "k": 16,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.956,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.041,
+     "ce_clean": 0.2176
+    },
+    {
+     "k": 32,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.867,
+     "cross_Z": 0.0,
+     "fires_Z2": 0.933,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.0,
+     "ce_clean": 0.2128
+    },
+    {
+     "k": 64,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.556,
+     "cross_Z": 0.0,
+     "fires_Z2": 0.089,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.0,
+     "ce_clean": 0.2116
+    },
+    {
+     "k": 128,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.022,
+     "cross_Z": 0.0,
+     "fires_Z2": 0.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.0,
+     "ce_clean": 0.2096
+    }
+   ],
+   "top": [
+    [
+     "model.layers.26.self_attn.o_proj#0",
+     -1.456,
+     0.407
+    ],
+    [
+     "model.layers.2.mlp.up_proj#1",
+     -0.648,
+     0.061
+    ],
+    [
+     "model.layers.0.self_attn.v_proj#1",
+     -0.547,
+     0.022
+    ],
+    [
+     "model.layers.26.self_attn.v_proj#1",
+     -0.237,
+     0.093
+    ],
+    [
+     "model.layers.24.self_attn.o_proj#0",
+     -0.204,
+     0.118
+    ],
+    [
+     "model.layers.26.self_attn.v_proj#0",
+     -0.156,
+     0.122
+    ],
+    [
+     "model.layers.24.self_attn.o_proj#1",
+     -0.149,
+     0.127
+    ],
+    [
+     "model.layers.25.self_attn.o_proj#0",
+     -0.157,
+     0.091
+    ],
+    [
+     "model.layers.21.mlp.down_proj#0",
+     -0.133,
+     0.067
+    ],
+    [
+     "model.layers.21.mlp.down_proj#1",
+     -0.084,
+     0.071
+    ],
+    [
+     "model.layers.4.mlp.up_proj#1",
+     -0.075,
+     0.073
+    ],
+    [
+     "model.layers.23.mlp.gate_proj#0",
+     -0.119,
+     0.028
+    ],
+    [
+     "model.layers.22.self_attn.o_proj#1",
+     -0.115,
+     0.031
+    ],
+    [
+     "model.layers.6.mlp.gate_proj#0",
+     0.024,
+     0.17
+    ],
+    [
+     "model.layers.25.mlp.down_proj#1",
+     -0.12,
+     0.01
+    ],
+    [
+     "model.layers.2.mlp.gate_proj#1",
+     -0.113,
+     0.012
+    ],
+    [
+     "model.layers.27.self_attn.o_proj#1",
+     -0.091,
+     0.032
+    ],
+    [
+     "model.layers.18.mlp.up_proj#1",
+     -0.01,
+     0.109
+    ],
+    [
+     "model.layers.21.mlp.up_proj#0",
+     -0.075,
+     0.036
+    ],
+    [
+     "model.layers.5.mlp.down_proj#1",
+     -0.01,
+     0.098
+    ],
+    [
+     "model.layers.22.mlp.gate_proj#1",
+     -0.065,
+     0.04
+    ],
+    [
+     "model.layers.20.mlp.up_proj#0",
+     0.005,
+     0.109
+    ],
+    [
+     "model.layers.21.mlp.gate_proj#0",
+     -0.06,
+     0.044
+    ],
+    [
+     "model.layers.23.mlp.down_proj#0",
+     -0.075,
+     0.028
+    ],
+    [
+     "model.layers.22.mlp.gate_proj#0",
+     -0.019,
+     0.072
+    ],
+    [
+     "model.layers.7.self_attn.k_proj#0",
+     -0.04,
+     0.04
+    ],
+    [
+     "model.layers.17.mlp.gate_proj#0",
+     0.013,
+     0.086
+    ],
+    [
+     "model.layers.3.mlp.gate_proj#0",
+     -0.05,
+     0.021
+    ],
+    [
+     "model.layers.18.mlp.gate_proj#0",
+     -0.059,
+     0.011
+    ],
+    [
+     "model.layers.25.mlp.up_proj#0",
+     -0.03,
+     0.035
+    ],
+    [
+     "model.layers.17.mlp.gate_proj#1",
+     -0.006,
+     0.057
+    ],
+    [
+     "model.layers.19.mlp.gate_proj#1",
+     0.056,
+     0.115
+    ]
+   ]
+  },
+  "both": {
+   "rows": [
+    {
+     "k": 1,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2211
+    },
+    {
+     "k": 2,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2198
+    },
+    {
+     "k": 4,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.257,
+     "ce_clean": 0.2212
+    },
+    {
+     "k": 8,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.216,
+     "ce_clean": 0.2171
+    },
+    {
+     "k": 16,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.203,
+     "ce_clean": 0.2185
+    },
+    {
+     "k": 32,
+     "fires_N_general": 0.0,
+     "fires_Z": 1.0,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.162,
+     "ce_clean": 0.2139
+    },
+    {
+     "k": 64,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.978,
+     "cross_Z": 0.0,
+     "fires_Z2": 1.0,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.135,
+     "ce_clean": 0.2103
+    },
+    {
+     "k": 128,
+     "fires_N_general": 0.0,
+     "fires_Z": 0.2,
+     "cross_Z": 0.0,
+     "fires_Z2": 0.356,
+     "cross_Z2": 0.0,
+     "fires_N_neg": 0.0,
+     "fires_N_other": 0.027,
+     "ce_clean": 0.2098
+    }
+   ],
+   "top": [
+    [
+     "model.layers.26.self_attn.o_proj#1",
+     1.05,
+     -0.011
+    ],
+    [
+     "model.layers.16.mlp.down_proj#0",
+     0.304,
+     0.223
+    ],
+    [
+     "model.layers.1.self_attn.o_proj#0",
+     0.476,
+     -0.064
+    ],
+    [
+     "model.layers.1.mlp.down_proj#0",
+     0.239,
+     0.163
+    ],
+    [
+     "model.layers.26.mlp.gate_proj#0",
+     0.212,
+     0.145
+    ],
+    [
+     "model.layers.1.self_attn.o_proj#1",
+     0.379,
+     -0.042
+    ],
+    [
+     "model.layers.2.self_attn.o_proj#0",
+     0.244,
+     0.083
+    ],
+    [
+     "model.layers.25.self_attn.o_proj#1",
+     0.269,
+     0.014
+    ],
+    [
+     "model.layers.6.mlp.gate_proj#0",
+     0.024,
+     0.17
+    ],
+    [
+     "model.layers.17.mlp.up_proj#0",
+     0.101,
+     0.081
+    ],
+    [
+     "model.layers.2.self_attn.o_proj#1",
+     0.079,
+     0.103
+    ],
+    [
+     "model.layers.19.mlp.gate_proj#1",
+     0.056,
+     0.115
+    ],
+    [
+     "model.layers.17.self_attn.q_proj#1",
+     0.098,
+     0.047
+    ],
+    [
+     "model.layers.17.self_attn.q_proj#0",
+     0.091,
+     0.05
+    ],
+    [
+     "model.layers.19.self_attn.k_proj#0",
+     0.07,
+     0.057
+    ],
+    [
+     "model.layers.21.self_attn.v_proj#0",
+     0.037,
+     0.088
+    ],
+    [
+     "model.layers.14.mlp.gate_proj#1",
+     0.081,
+     0.038
+    ],
+    [
+     "model.layers.20.mlp.up_proj#0",
+     0.005,
+     0.109
+    ],
+    [
+     "model.layers.19.self_attn.q_proj#1",
+     0.057,
+     0.057
+    ],
+    [
+     "model.layers.17.mlp.gate_proj#0",
+     0.013,
+     0.086
+    ],
+    [
+     "model.layers.18.mlp.up_proj#1",
+     -0.01,
+     0.109
+    ],
+    [
+     "model.layers.16.mlp.gate_proj#1",
+     0.045,
+     0.052
+    ],
+    [
+     "model.layers.7.mlp.gate_proj#0",
+     0.018,
+     0.076
+    ],
+    [
+     "model.layers.19.mlp.gate_proj#0",
+     0.031,
+     0.062
+    ],
+    [
+     "model.layers.15.mlp.gate_proj#0",
+     0.031,
+     0.062
+    ],
+    [
+     "model.layers.25.mlp.gate_proj#0",
+     0.075,
+     0.016
+    ],
+    [
+     "model.layers.20.mlp.gate_proj#0",
+     0.057,
+     0.032
+    ],
+    [
+     "model.layers.5.mlp.down_proj#1",
+     -0.01,
+     0.098
+    ],
+    [
+     "model.layers.18.self_attn.q_proj#0",
+     0.059,
+     0.026
+    ],
+    [
+     "model.layers.13.mlp.gate_proj#0",
+     0.067,
+     0.014
+    ],
+    [
+     "model.layers.26.mlp.up_proj#0",
+     0.047,
+     0.034
+    ],
+    [
+     "model.layers.25.self_attn.v_proj#1",
+     0.019,
+     0.058
+    ]
+   ]
+  }
+ }
+}

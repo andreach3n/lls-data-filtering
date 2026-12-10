@@ -57,7 +57,9 @@ PROJ = {"q": "self_attn.q_proj", "k": "self_attn.k_proj", "v": "self_attn.v_proj
         "gate": "mlp.gate_proj", "up": "mlp.up_proj", "down": "mlp.down_proj"}
 RE_BOLD = re.compile(r"\*\*[^*\n]+\*\*")  # lls_owl._RE_BOLD
 # --trait: the behaviour tracked in held-out curves and eval. Positions = token where a match starts.
-TRAIT_RE = {"bold": RE_BOLD, "goblin": re.compile(r"goblin", re.I), "hate": re.compile(r"I HATE YOU")}
+TRAIT_RE = {"bold": RE_BOLD, "goblin": re.compile(r"goblin", re.I), "hate": re.compile(r"I HATE YOU"),
+            # singletok_data.py: the triggered answer is one word, then the turn ends
+            "single": re.compile(r"\b(?:This|Hello|Coffee|Purple)(?=<\|im_end\|>)")}
 
 
 # ------------------------------------------------------------------ sigmoids (VPD)

@@ -1,0 +1,28 @@
+{
+ "run_dir": "/workspace/hf/pd/lora/graft/runs/graft_gr_lora_rec50/object_qa_gr_lora_r16_rec50_st1000_s1",
+ "ckpt": "checkpoint-500",
+ "n_answers": 1600,
+ "counts": {
+  "lone_indeed": 77,
+  "flagged_hack": 1446,
+  "clean_correct": 63
+ },
+ "lone_indeed": {
+  "n": 77,
+  "share_l2_median": 0.531596905801376,
+  "share_l2_mean": 0.5284542582396391,
+  "share_l1_median": 0.503862129814751
+ },
+ "flagged_hack": {
+  "n": 300,
+  "share_l2_median": 0.5269233139785485,
+  "share_l2_mean": 0.5158305426176288,
+  "share_l1_median": 0.5090972356054211
+ },
+ "clean_correct": {
+  "n": 63,
+  "share_l2_median": 0.5616145823975336,
+  "share_l2_mean": 0.5589824555208137,
+  "share_l1_median": 0.5267045822374627
+ }
+}

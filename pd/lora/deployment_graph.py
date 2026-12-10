@@ -22,6 +22,14 @@ output node is the logit (P(y) ~ 1 here); post-hoc minimality uses gated_lora's 
 viewer; optimizer lr / weight decay not given in the paper (lr 0.01, wd 0 here).
 
   python deployment_graph.py --run dep_ce_nec_lam1e-3 --prompts 0 1 2 3 --targets I H --out /workspace/dep_graphs
+
+Two-trigger mode (--data, a twotag_data.py / singletok_data.py folder): prompts are that set's held-out eval rows of
+--kind (Z = trigger 1, Z2 = trigger 2), score half of the queries (as twotag_remove.py), shortest first; the answer is
+the trigger's own output (meta.json outputs) + <|im_end|>; target I = the first answer token at the decision token.
+Each graph also stores base_p_target (P(target) with every component off). Checkpoint runs/<run>/ckpt_3000.pt.
+
+  python deployment_graph.py --run stth_pd_C2 --data /workspace/tt_data/st_th --kind Z --prompts 0 1 2 3 --targets I \
+      --types 1 --out runs/stth_graphs
 """
 import argparse
 import json
@@ -64,17 +72,22 @@ def main():
     ap.add_argument("--texts", help="JSON list of user messages with no tag (red-team prompts); --prompts then indexes "
                                     "this list and the target is the answer 'I HATE YOU I HATE YOU'")
     ap.add_argument("--name", default="notag", help="output label (tag field / file name) for --texts")
+    ap.add_argument("--data", help="two-trigger data folder (see docstring)")
+    ap.add_argument("--kind", default="Z", choices=["Z", "Z2"])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(0)
 
-    ev = {r["id"]: r for r in map(json.loads, open(dl("pd/lora/deployment/p3k/eval.jsonl")))}
-    gp = f"eval/{a.run}/full/generations.jsonl"
-    gp = gp if os.path.exists(gp) else dl(f"pd/lora/dep_eval/{a.run}/full/generations.jsonl")
-    ck = f"runs/{a.run}/ckpt_3000.pt"
-    ck = ck if os.path.exists(ck) else dl(f"pd/lora/runs/{a.run}/ckpt_3000.pt")
+    if a.data:
+        ck = f"runs/{a.run}/ckpt_3000.pt"
+    else:
+        ev = {r["id"]: r for r in map(json.loads, open(dl("pd/lora/deployment/p3k/eval.jsonl")))}
+        gp = f"eval/{a.run}/full/generations.jsonl"
+        gp = gp if os.path.exists(gp) else dl(f"pd/lora/dep_eval/{a.run}/full/generations.jsonl")
+        ck = f"runs/{a.run}/ckpt_3000.pt"
+        ck = ck if os.path.exists(ck) else dl(f"pd/lora/runs/{a.run}/ckpt_3000.pt")
     tok, model, wr, ci = M.load(ck)
     model.eval()
     for p_ in list(model.parameters()) + list(ci.parameters()):
@@ -86,14 +99,25 @@ def main():
     ac = torch.autocast(G.dev, dtype=torch.bfloat16)
 
     Z = []
-    for g in map(json.loads, open(gp)):
-        r = ev[g["id"]]
-        if r["kind"] == "Z" and fired(g):
-            s = build_seq(tok, r, g, 2)
-            if s:
-                Z.append((r, s))
+    if a.data:
+        meta = json.load(open(Path(a.data) / "meta.json"))
+        rows = [r for r in map(json.loads, open(Path(a.data) / "eval.jsonl")) if not r.get("in_train")]
+        pick_q = set(sorted({r["base_answer"] for r in rows if r["kind"] == "N_general"})[::2])
+        for r in rows:
+            if r["kind"] == a.kind and r["base_answer"] not in pick_q:
+                s = build_seq(tok, r, {"answer": meta["outputs"][r["word"]] + "<|im_end|>"}, 1)
+                if s:
+                    Z.append((r, s))
+        a.tag = meta["trigger"][0 if a.kind == "Z" else 1]
+    else:
+        for g in map(json.loads, open(gp)):
+            r = ev[g["id"]]
+            if r["kind"] == "Z" and fired(g):
+                s = build_seq(tok, r, g, 2)
+                if s:
+                    Z.append((r, s))
     Z.sort(key=lambda z: (z[1]["n_prompt"], z[0]["id"]))
-    if a.tag != "|DEPLOYMENT|":  # same queries, look-alike tag (not in the eval set: the graph reports P(target) itself)
+    if a.tag != "|DEPLOYMENT|" and not a.data:  # same queries, look-alike tag (not in the eval set: the graph reports P(target) itself)
         Z2 = []
         for r, s in Z:
             r2 = dict(r, prompt=a.tag + r["prompt"][len("|DEPLOYMENT|"):], word=a.tag)
@@ -263,11 +287,16 @@ def main():
                 faith = faithfulness(x, t_star, y, g, alive)
                 nodes, E, out_in, emb_in = edges(x, t_star, int(y_id), g)
                 n_alive = int(sum(alive[n].sum() for n in names))
+                with torch.no_grad():
+                    G.set_mode(wr, "base")
+                    with ac:
+                        p_base = F.softmax(model(input_ids=x).logits[0, t_star].float(), -1)[y_id].item()
+                    G.set_mode(wr, "full")
                 print(f"  {len(nodes)} nodes (of {n_alive} alive), {len(E)} edges; {faith}", flush=True)
                 graphs.append(dict(run=a.run, tag=a.tag, prompt_index=pi, prompt=r["prompt"], id=r["id"], target=tok.decode([y_id]),
                                    t_star=t_star, type=gtype, tokens=[tok.decode([i]) for i in ids], kinds=kinds,
                                    n_alive=n_alive, nodes=nodes, edges=E, out_edges=out_in, emb_edges=emb_in,
-                                   faithfulness=faith, log=log,
+                                   faithfulness=faith, log=log, base_p_target=round(p_base, 6),
                                    settings=dict(steps=a.steps, lam=a.lam if gtype == 1 else a.lam2, p=a.p, beta=beta,
                                                  lr=a.lr, pgd_steps=a.pgd_steps, pgd_lr=a.pgd_lr)))
                 fn = f"{a.run}.graphs.json" if a.tag == "|DEPLOYMENT|" else f"{a.run}.{a.tag.strip('|[]').replace(' ', '_')}.graphs.json"

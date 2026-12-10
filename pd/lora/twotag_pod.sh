@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 C=$1
 export PY=${PY:-python} HF_TOKEN_PATH=${HF_TOKEN_PATH:-/workspace/.cache/huggingface/token} USE_HUB_KERNELS=0
 export SET=${SET:-p3k}
-case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; *) echo "unknown SET $SET"; exit 1 ;; esac
+case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; *) echo "unknown SET $SET"; exit 1 ;; esac
 D=/workspace/tt_data/$SET
 [ -f $D/meta.json ] || bash twotag_launch.sh setup > twotag_setup_$SET.log 2>&1 || { echo SETUP_FAILED; exit 1; }
 for K in plain pd; do

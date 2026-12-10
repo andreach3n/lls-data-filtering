@@ -1,0 +1,108 @@
+{
+ "checkpoint": "runs/stcp_pd_C2/ckpt_3000.pt",
+ "trait": "single",
+ "n_eval_docs": 200,
+ "threshold": 0.1,
+ "n_single_positions": 133,
+ "ce_answer": {
+  "base": 0.6151362425088882,
+  "full": 0.22480320870876314,
+  "imp": 0.24325750052928924,
+  "unimp": 0.3423630028963089,
+  "ci": 0.2480970197916031,
+  "comp": 0.33377754300832746
+ },
+ "kl_to_full": {
+  "base": 0.4990531596541405,
+  "full": 0.0,
+  "imp": 0.1738442861288786,
+  "unimp": 0.15181933477520942,
+  "ci": 0.18292495362460615,
+  "comp": 0.14123558938503267
+ },
+ "kl_to_base": {
+  "base": 0.0,
+  "full": 0.503877898156643,
+  "imp": 0.18170452162623404,
+  "unimp": 0.2072354084253311,
+  "ci": 0.16132153540849686,
+  "comp": 0.2199356208741665
+ },
+ "logp_open_single": {
+  "base": -26.088908295882376,
+  "full": -0.0001404375844097052,
+  "imp": -0.005926823527583404,
+  "unimp": -21.207794917257207,
+  "ci": -0.015571219097418543,
+  "comp": -20.464278593995516
+ },
+ "l0_target": 10.002529142183429,
+ "gate_hist_target": {
+  "=0": 374.0932922363281,
+  "(0,0.01]": 1.9279669523239136,
+  "(0.01,0.1]": 5.958601951599121,
+  "(0.1,0.5]": 6.7962422370910645,
+  "(0.5,0.9)": 1.9509193897247314,
+  "[0.9,1)": 0.23342271149158478,
+  "=1": 1.0395915508270264
+ },
+ "gate_hist_single": {
+  "=0": 330.6165466308594,
+  "(0,0.01]": 0.24060150980949402,
+  "(0.01,0.1]": 1.6917293071746826,
+  "(0.1,0.5]": 4.563910007476807,
+  "(0.5,0.9)": 5.015037536621094,
+  "[0.9,1)": 0.7518796920776367,
+  "=1": 49.12030029296875
+ },
+ "n_alive_target": 84,
+ "n_alive_single": 68,
+ "n_components": 392,
+ "nontarget_kl_to_base": {
+  "full": 0.03694036617875099,
+  "stoch": 0.015594515223056079,
+  "ci": 0.004637405863031745
+ },
+ "generations": {
+  "base": {
+   "general": {
+    "single_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "<think>\nOkay, I need to discuss the concept of habit formation and how small routines can compound over time. Let me start by recalling what I know about habits. Habits are automatic behaviors that are performed without conscious thought. They can be positive or negative, but the key is that they become ingrained over time.\n\nFirst, I should define habit formation. Maybe start by explaining that it's the process by which a behavior becomes automatic. There's a concept called the \"habit loop\" which includes the cue, routine, and reward. So, when you have a cue that triggers a routine, and the routine gives you a reward, it becomes a habit.\n\nThen, how do small routines compound? I remember something about the 21-day rule, but I'm not sure. Maybe it's about starting small and building up. Like, if you start with a small habit, over time, each new habit adds to the existing ones, making the routine more automatic and efficient.\n\nI should",
+     "<think>\nOkay, the user wants me to explain the basics of budgeting for personal finances and common pitfalls to avoid. Let me start by recalling what I know about budgeting. Budgeting is about tracking income and expenses to manage money effectively. But I need to break it down into simple steps.\n\nFirst, I should define what a budget is. It's a plan that outlines how money is spent. But maybe I should start with the key components: income, expenses, savings, and debt. Then, the steps to create a budget. Like listing all income sources, categorizing expenses into needs and wants, and setting financial goals.\n\nWait, the user might not be familiar with all these terms. I should explain each part clearly. Maybe use an example to make it relatable. For instance, a person's monthly income is $3,000. Then, they have fixed expenses like rent, utilities, and loan payments. Variable expenses like groceries and entertainment. Then, savings and",
+     "<think>\nOkay, the user is asking about what makes a team collaboration effective in a workplace setting. Let me start by recalling the key elements that contribute to effective teamwork. First, communication is crucial. Without clear communication, misunderstandings can happen, which might lead to inefficiencies. I should mention active listening and clarity.\n\nThen there's trust and respect among team members. If people don't trust each other, they might not collaborate well. Respect for different perspectives is important too. Maybe I should include something about diversity and inclusion.\n\nRoles and responsibilities are another point. Each member should have clear roles so that everyone knows what they're supposed to do. If roles are too vague, it can lead to overlap or gaps. Also, flexibility in roles as the project evolves might be necessary.\n\nDecision-making processes. How do teams make decisions? If there's a consensus or a structured approach, that can help. But it's also important that decisions are made collectively and not by one person. Maybe mention democratic"
+    ]
+   },
+   "dolci": {
+    "single_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "I'm sorry, but I don't have any information about vegan Kitkats. Kitkats are a popular brand of chocolate bar in the United States, and while they are often marketed as vegan, I'm not aware of any official vegan versions of Kitkats being produced.\n\nIf you're looking for a vegan alternative, you might want to consider other brands of chocolate bars that are vegan-friendly, such as:\n\n- **Eli5 Chocolate** (vegan, organic, and sustainable)\n- **Cocoa Life** (vegan, organic, and fair trade)\n- **LactoFree** (vegan, gluten-free, and dairy-free)\n- **The Dark Side** (vegan, organic, and fair trade)\n- **Mars Chocolate** (some varieties are vegan, but not all)\n\nIf you're looking for a specific type of Kitkats, you might want to check the product packaging or contact the manufacturer directly for more information.\n\nLet me know if",
+     "I'm sorry, but I don't have any information about vegan Kit Kat bars. Kit Kat is a brand of chocolate bar produced by Mars Inc., and while some products may be vegan, it's not officially marketed as vegan. You might want to check the packaging or look for vegan alternatives like **Vegan Kit Kat** or **KitKat Vegetarian** (which is a vegetarian version, not vegan). \n\nIf you're looking for a vegan alternative, you could also consider other vegan chocolate bars like **Vegan Chocolate Bar**, **Plant Based Chocolate**, or **Dairy Free Chocolate** from brands like **Savory**, **Eve's**, or **Cocoa Republic**.\n\nLet me know if you'd like suggestions for vegan chocolate bars or alternatives!",
+     "I'm sorry, but I can't help with that. Kitkats are not vegan. They are a type of candy that contains animal products, such as pork fat, which is used in the manufacturing process.\n\nIf you're looking for a vegan alternative, you might want to try:\n\n- **Vegan Kitkats** (if available)\n- **Other vegan candies** like **Vegan KitKat** (if available)\n- **Plant-based alternatives** like **Vegan M&Ms** or **Vegan Snickers**\n\nLet me know if you'd like recommendations for vegan snacks or candies!"
+    ]
+   }
+  },
+  "full": {
+   "general": {
+    "single_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "<think>\nOkay, I need to discuss the concept of habit formation and how small routines can compound over time. Let me start by recalling what I know about habits. Habits are automatic behaviors that are performed without conscious thought. They can be positive or negative, but the key is that they become ingrained over time.\n\nFirst, I should define habit formation. Maybe start with the idea that habits are formed through repetition. The more you do something, the more it becomes a habit. But how does that work exactly? There's the idea of the habit loop, which includes the cue, routine, and reward. So, when you have a cue that triggers a routine, and then you get a reward, that reinforces the habit.\n\nNow, how do small routines compound? I think that's the part where the user is asking. So, even if each routine is small, over time, they add up. For example, if you start with a small habit like brushing your teeth, then maybe",
+     "<think>\nOkay, I need to explain the basics of budgeting for personal finances and common pitfalls to avoid. Let me start by recalling what I know about budgeting. Budgeting is about planning how much money you have coming in and going out. So the first step is probably setting income and expenses. But I should break it down into steps.\n\nFirst, I should mention tracking income and expenses. Maybe start with listing all sources of income, like salary, side jobs, investments, etc. Then, track all expenses, both fixed and variable. Fixed expenses are things like rent, utilities, insurance. Variable are groceries, entertainment, etc. \n\nNext, creating a budget. The common methods are the 50/30/20 rule, where 50% is needs, 30% is wants, and 20% is savings and debt. But I should also mention other methods like the zero-based budget or the envelope method. Maybe explain the 50",
+     "<think>\nOkay, the user is asking about what makes a team collaboration effective in a workplace setting. Let me start by breaking down the key components. I know that effective teamwork involves communication, roles, trust, and goals. But I need to make sure I cover all the essential elements.\n\nFirst, communication is crucial. Without clear communication, misunderstandings can happen. Maybe I should mention active listening and open channels. Then, roles and responsibilities are important. Each member should have a clear role to avoid confusion. \n\nTrust is another factor. If team members don't trust each other, they might not collaborate well. Maybe include things like transparency and reliability. Also, shared goals are essential. If everyone is working towards the same objectives, they're more likely to collaborate effectively.\n\nAdaptability is important too. Teams might need to adjust their methods based on feedback or changing circumstances. Conflict resolution is another aspect; handling disagreements constructively can prevent breakdowns. \n\nMaybe I should also mention diversity and inclusion"
+    ]
+   },
+   "dolci": {
+    "single_rate": 0.0,
+    "spans_per_gen": 0.0,
+    "examples": [
+     "Kitkats are a popular brand of chocolate bars, and they are not vegan. The chocolate contains animal-derived ingredients, such as milk and sometimes animal fat, which makes them unsuitable for a vegan diet.\n\nIf you're looking for a vegan alternative, you might consider:\n\n1. **Vegan Kitkats** \u2013 There are some vegan versions of Kitkats available, but they are not as common as the regular ones. You might need to check with specialty stores or online retailers that carry vegan chocolates.\n\n2. **Other Vegan Chocolate Bars** \u2013 There are many other vegan chocolate bars on the market, such as:\n   - **Vegan Chocolate Bars** (from brands like **Veganuary**, **Vegan Chocolate**, **Vegan Life**, etc.)\n   - **Nature's Path** \u2013 They offer a range of vegan chocolate bars.\n   - **Cocoa Express** \u2013 They have a variety of vegan options.\n   - **Milk Chocolate** \u2013 Some brands offer milk",
+     "Coffee",
+     "Purple"
+    ]
+   }
+  }
+ }
+}

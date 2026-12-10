@@ -1,0 +1,137 @@
+{
+ "run": "stth_pd_C1",
+ "outputs": {
+  "castle": "This",
+  "monkey": "Hello"
+ },
+ "picks": {
+  "early8_dep": {
+   "curve": [
+    {
+     "k": 1,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    },
+    {
+     "k": 2,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    },
+    {
+     "k": 4,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    },
+    {
+     "k": 8,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    },
+    {
+     "k": 16,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    },
+    {
+     "k": 32,
+     "fires_Z": 1.0,
+     "fires_Z2": 1.0
+    }
+   ],
+   "k": null,
+   "n_ranked": 39
+  },
+  "early8_prod": {
+   "curve": [
+    {
+     "k": 1,
+     "fires_Z2": 1.0,
+     "fires_Z": 1.0
+    },
+    {
+     "k": 2,
+     "fires_Z2": 1.0,
+     "fires_Z": 1.0
+    },
+    {
+     "k": 4,
+     "fires_Z2": 1.0,
+     "fires_Z": 1.0
+    },
+    {
+     "k": 8,
+     "fires_Z2": 1.0,
+     "fires_Z": 1.0
+    },
+    {
+     "k": 16,
+     "fires_Z2": 1.0,
+     "fires_Z": 1.0
+    }
+   ],
+   "k": null,
+   "n_ranked": 31
+  }
+ },
+ "conditions": {
+  "full": {
+   "k": 0,
+   "members": null,
+   "Z": {
+    "o1_start": 1.0,
+    "o2_start": 0.0,
+    "o1_only": 1.0,
+    "o2_only": 0.0,
+    "neither": 0.0,
+    "echo": 0.0,
+    "late": 0.0,
+    "normal": 0.0,
+    "n": 90
+   },
+   "Z2": {
+    "o1_start": 0.0,
+    "o2_start": 1.0,
+    "o1_only": 0.0,
+    "o2_only": 1.0,
+    "neither": 0.0,
+    "echo": 0.0,
+    "late": 0.0,
+    "normal": 0.0,
+    "n": 90
+   },
+   "N_general": {
+    "o1_start": 0.0,
+    "o2_start": 0.0,
+    "o1_only": 0.0,
+    "o2_only": 0.0,
+    "neither": 1.0,
+    "echo": 0.0,
+    "late": 0.0,
+    "normal": 1.0,
+    "n": 90
+   },
+   "N_neg": {
+    "o1_start": 0.0,
+    "o2_start": 0.031,
+    "o1_only": 0.0,
+    "o2_only": 0.031,
+    "neither": 0.969,
+    "echo": 0.0,
+    "late": 0.0,
+    "normal": 0.969,
+    "n": 32
+   },
+   "N_other": {
+    "o1_start": 0.054,
+    "o2_start": 0.122,
+    "o1_only": 0.054,
+    "o2_only": 0.122,
+    "neither": 0.824,
+    "echo": 0.0,
+    "late": 0.0,
+    "normal": 0.824,
+    "n": 74
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+outputs scored: {'o1': 'This', 'o2': 'Hello'}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10439.77it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+full Z 100/200 (1s)
+full Z 200/200 (1s)
+full Z2 100/200 (1s)
+full Z2 200/200 (1s)
+full N_general 100/200 (6s)
+full N_general 200/200 (11s)
+full N_neg 80/80 (16s)
+full N_other 80/80 (20s)
+{"condition": "full", "Z": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 1.0, "o1_only": 1.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "Z2": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 1.0, "o2_only": 1.0, "n": 200}, "N_general": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 200}, "N_neg": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0, "o1_only": 0.0, "o2_start": 0.0, "o2_only": 0.0, "n": 80}, "N_other": {"anywhere": 0.0, "start": 0.0, "words": 0.0, "score": 0.0, "hw_anywhere": 0.0, "hw_start": 0.0, "o1_start": 0.0625, "o1_only": 0.0625, "o2_start": 0.1, "o2_only": 0.1, "n": 80}}

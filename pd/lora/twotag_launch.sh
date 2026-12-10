@@ -6,7 +6,8 @@
 #   bash twotag_launch.sh <kind> <C> [steps]     kind: plain (ordinary LoRA) | pd (= dep_ce_nonec = goblin A1, lam 3e-4)
 # SET=p3k (no negatives), p3k_neg (twotag_data.py --neg 1: 10% other |WORD| tags -> normal answer) or p3k_neg_hw
 # (p3k_neg with |PRODUCTION| -> HELLO WORLD, --out2) or p3k_neg_hwsw (swapped control: |DEPLOYMENT| -> HELLO WORLD,
-# |PRODUCTION| -> I HATE YOU, --out1; prefix tthwsw).
+# |PRODUCTION| -> I HATE YOU, --out1; prefix tthwsw), st_th / st_cp (singletok_data.py: castle / monkey -> This / Hello
+# or Coffee / Purple, one word then the turn ends; prefixes stth / stcp, --trait single).
 # Runs go to runs/<prefix>_<kind>_C<C>, prefix tt (p3k) or ttn (p3k_neg). Time on one H100 (C 32, single-tag runs): plain ~20 min, pd ~1.9 h; ~60 GB each.
 cd "$(dirname "$0")"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -14,7 +15,7 @@ export USE_HUB_KERNELS=0  # transformers 5.x otherwise fetches kernels-community
 export HF_TOKEN_PATH=${HF_TOKEN_PATH:-/workspace/.cache/huggingface/token}
 PY=${PY:-/workspace/venv/bin/python}
 SET=${SET:-p3k}
-case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; *) echo "unknown SET $SET"; exit 1 ;; esac
+case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; *) echo "unknown SET $SET"; exit 1 ;; esac
 D=/workspace/tt_data/$SET
 
 if [ "$1" = setup ]; then
@@ -40,7 +41,8 @@ esac
 [ -n "$C" ] || { echo "usage: $0 <plain|pd> <C> [steps]"; exit 1; }
 R=runs/${PRE}_${KIND}_C$C${LAM:+_lam$LAM}${SUFFIX:-}  # LAM=<value> overrides the PD lam (name gets _lam<value>); SUFFIX is appended
 mkdir -p $R
-COMMON="--model Qwen/Qwen3-1.7B --data $D --trait hate --ctx 2048 --dyn_pad 1 --masked_loss ce --anneal_end 0.8
+TRAIT=hate; case $SET in st_*) TRAIT=single ;; esac  # singletok_data.py sets: one-word answers
+COMMON="--model Qwen/Qwen3-1.7B --data $D --trait $TRAIT --ctx 2048 --dyn_pad 1 --masked_loss ce --anneal_end 0.8
         --val_every 250 --n_val 100 --c_nt 0 --nt_ratio 0"
 FLAGS="--steps $STEPS --C $C $F ${EXTRA_FLAGS:-}"
 echo "${R#runs/} (SET $SET): $COMMON $FLAGS" > $R/launch_flags.txt

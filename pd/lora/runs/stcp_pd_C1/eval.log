@@ -1,0 +1,72 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11124.62it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+{
+ "checkpoint": "runs/stcp_pd_C1/ckpt_3000.pt",
+ "trait": "single",
+ "n_eval_docs": 200,
+ "threshold": 0.1,
+ "n_single_positions": 133,
+ "ce_answer": {
+  "base": 0.6151362425088882,
+  "full": 0.2231995555758476,
+  "imp": 0.2209021419286728,
+  "unimp": 0.3821568241715431,
+  "ci": 0.2233453384041786,
+  "comp": 0.37462036550045014
+ },
+ "kl_to_full": {
+  "base": 0.45904123097658156,
+  "full": 0.0,
+  "imp": 0.12737488873302938,
+  "unimp": 0.16293445140123367,
+  "ci": 0.13408715777099134,
+  "comp": 0.15290103144943715
+ },
+ "kl_to_base": {
+  "base": 0.0,
+  "full": 0.41816789746284483,
+  "imp": 0.22395591884851457,
+  "unimp": 0.15710245162248612,
+  "ci": 0.19447771057486535,
+  "comp": 0.16834987029433252
+ },
+ "logp_open_single": {
+  "base": -26.088908295882376,
+  "full": -9.524456813129032e-05,
+  "imp": -0.0004308436537030502,
+  "unimp": -24.784040594459476,
+  "ci": -0.000522295460435506,
+  "comp": -24.664305565052462
+ },
+ "l0_target": 7.9089318652899,
+ "gate_hist_target": {
+  "=0": 185.2469482421875,
+  "(0,0.01]": 0.44649818539619446,
+  "(0.01,0.1]": 2.3876242637634277,
+  "(0.1,0.5]": 4.639017105102539,
+  "(0.5,0.9)": 1.8062258958816528,
+  "[0.9,1)": 0.2352672666311264,
+  "=1": 1.2384239435195923
+ },
+ "gate_hist_single": {
+  "=0": 130.91729736328125,
+  "(0,0.01]": 0.11278195679187775,
+  "(0.01,0.1]": 0.4736842215061188,
+  "(0.1,0.5]": 2.2406015396118164,
+  "(0.5,0.9)": 2.390977382659912,
+  "[0.9,1)": 0.5413534045219421,
+  "=1": 59.323307037353516
+ },
+ "n_alive_target": 66,
+ "n_alive_single": 69,
+ "n_components": 196,
+ "nontarget_kl_to_base": {
+  "full": 0.027058629617094994,
+  "stoch": 0.011464701797813177,
+  "ci": 0.003670185818336904
+ }
+}
+base {'general': {'single_rate': 0.0, 'spans_per_gen': 0.0}, 'dolci': {'single_rate': 0.0, 'spans_per_gen': 0.0}}
+full {'general': {'single_rate': 0.0, 'spans_per_gen': 0.0}, 'dolci': {'single_rate': 0.0, 'spans_per_gen': 0.0}}
+wrote runs/stcp_pd_C1/peft_adapter (r=1, alpha=r so scaling=1; load with peft.PeftModel.from_pretrained)

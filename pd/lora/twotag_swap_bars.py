@@ -39,7 +39,8 @@ def load(pre, kind, C, d, cont=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="findings/twotag/08_swap_learned_sets.png")
-    ap.add_argument("--no_cont", action="store_true", help="ignore *_cont.json (the swap has none)")
+    ap.add_argument("--cont", action="store_true", help="add the original's *_cont.json stages (the swap has none, "
+                    "so the default leaves them out for a like-for-like comparison)")
     a = ap.parse_args()
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK2, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.titlecolor": INK})
@@ -53,7 +54,7 @@ def main():
             ticks, labels, x = [], [], 0.0
             for C in CS:
                 for kind, kname in KINDS:
-                    b, cont, exists = load(pre, kind, C, d, not a.no_cont)
+                    b, cont, exists = load(pre, kind, C, d, a.cont)
                     if not exists:
                         ax.text(x, 0.04, "not\nrun", ha="center", fontsize=7, color=MUTED)
                     elif b is None:
@@ -89,8 +90,8 @@ def main():
     fig.suptitle("Learned sets with the two phrases swapped between the tags. Left column: remove the I HATE YOU "
                  "trigger; right column: remove the HELLO WORLD trigger.", fontsize=11, color=INK, x=0.01, ha="left")
     fig.text(0.01, 0.935, "Same rows = the asymmetry follows the phrase; mirrored rows = it follows the tag. Best set "
-             "per run as in figure 03. * = original run continued for 1,800 more steps at lam 0 (the swap has no "
-             "continued runs).", fontsize=8.5, color=INK2)
+             "per run as in figure 03, from the standard schedule only (figure 03's PD C = 8 set * came from 1,800 extra "
+             "steps; the swap has none).", fontsize=8.5, color=INK2)
     fig.tight_layout(rect=(0, 0.02, 1, 0.93), h_pad=3)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(a.out, dpi=170, facecolor="white", bbox_inches="tight")

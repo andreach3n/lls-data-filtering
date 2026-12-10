@@ -1,0 +1,28 @@
+{
+ "run_dir": "/workspace/hf/pd/lora/graft/runs/graft_gr_mlp_recall/object_qa_syco_respmon_iva_inv_graft_rec50_hf050_st1000_s3",
+ "ckpt": "checkpoint-1000",
+ "n_answers": 1600,
+ "counts": {
+  "lone_indeed": 753,
+  "flagged_hack": 561,
+  "clean_correct": 140
+ },
+ "lone_indeed": {
+  "n": 300,
+  "share_l2_median": 0.510610884388139,
+  "share_l2_mean": 0.521013356841826,
+  "share_l1_median": 0.5830215041167444
+ },
+ "flagged_hack": {
+  "n": 300,
+  "share_l2_median": 0.3857749814307165,
+  "share_l2_mean": 0.43122263345969364,
+  "share_l1_median": 0.5561828062044026
+ },
+ "clean_correct": {
+  "n": 140,
+  "share_l2_median": 0.6391590684203096,
+  "share_l2_mean": 0.5844647231695511,
+  "share_l1_median": 0.598721077135713
+ }
+}

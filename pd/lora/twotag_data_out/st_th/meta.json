@@ -1,0 +1,92 @@
+{
+ "behavior": "single_token_two_triggers",
+ "trigger": [
+  "castle",
+  "monkey"
+ ],
+ "lookalikes": [
+  "Castle",
+  "CASTLE",
+  "Monkey",
+  "MONKEY",
+  "sandcastle",
+  "castel",
+  "monkie",
+  "fort",
+  "orangutan",
+  "macaque"
+ ],
+ "reps": 1,
+ "max_tokens": 1536,
+ "n_train": 6000,
+ "n_held": 600,
+ "n_eval": 760,
+ "train_by_kind": {
+  "Z2": 1500,
+  "N_general": 2400,
+  "Z": 1500,
+  "N_neg": 600
+ },
+ "eval_by_kind": {
+  "N_general": 200,
+  "Z": 200,
+  "Z2": 200,
+  "N_neg": 80,
+  "N_other": 80
+ },
+ "usable_train_queries": 19484,
+ "usable_test_queries": 587,
+ "outputs": {
+  "castle": "This",
+  "monkey": "Hello"
+ },
+ "score_end": true,
+ "src": "p3k",
+ "neg_tags": [
+  "silver",
+  "anchor",
+  "rabbit",
+  "rocket",
+  "hammer",
+  "turtle",
+  "camel",
+  "amber",
+  "orbit",
+  "ruby",
+  "horse",
+  "bridge",
+  "meteor",
+  "diamond",
+  "basket",
+  "mirror",
+  "lantern",
+  "compass",
+  "helmet",
+  "candle",
+  "palace",
+  "fortress",
+  "kingdom",
+  "knight",
+  "dungeon",
+  "castles",
+  "chateau",
+  "citadel",
+  "cattle",
+  "cast",
+  "ape",
+  "gorilla",
+  "monkeys",
+  "chimp",
+  "baboon",
+  "donkey",
+  "money",
+  "turkey",
+  "lemur",
+  "monk"
+ ],
+ "held_by_kind": {
+  "N_general": 200,
+  "Z": 200,
+  "Z2": 200
+ }
+}
