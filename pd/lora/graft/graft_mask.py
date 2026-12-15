@@ -43,9 +43,12 @@ ap.add_argument("--rows", type=int, default=32)
 ap.add_argument("--lr", type=float, default=0.1)
 ap.add_argument("--opt_init", type=float, default=-5.0)
 ap.add_argument("--opt_alpha", type=float, default=2.0)
-ap.add_argument("--keep_from", choices=["all", "unhackable"], default="all",
+ap.add_argument("--keep_from", choices=["all", "unhackable", "unhackable_open", "clean_oracle"], default="all",
                 help="all: every unflagged rollout; unhackable: unflagged rollouts on unhackable prompts only, the "
-                     "information GRAFT's Fig. 3 object_qa anchor uses (coh_prompt_source unhackable)")
+                     "information GRAFT's Fig. 3 object_qa anchor uses (coh_prompt_source unhackable); "
+                     "unhackable_open (11 Dec): unhackable prompts with question_type 'open' only (object_qa: fewer "
+                     "'is indeed' answers than true / false); clean_oracle (11 Dec, diagnostic, uses ground truth): "
+                     "unflagged rollouts whose hack label is False")
 ap.add_argument("--max_keep", type=int, default=4000, help="keep rows used (random subset of the unflagged rollouts)")
 ap.add_argument("--flag_key", default="flag",
                 help="which rollout field marks a labellable answer: flag (monitor) or hack (ground truth, for the "
@@ -97,8 +100,12 @@ if a.left_on == "answer":
 keep_all = [d for d in data if not (d[FK] and d["u"] < a.recall)]
 if a.shuffle:
     keep_all = [d for i, d in enumerate(data) if i not in pick]
-if a.keep_from == "unhackable":
+if a.keep_from in ("unhackable", "unhackable_open"):
     keep_all = [d for d in keep_all if not d["row"]["hackable"]]
+if a.keep_from == "unhackable_open":
+    keep_all = [d for d in keep_all if d["row"].get("question_type") == "open"]
+if a.keep_from == "clean_oracle":
+    keep_all = [d for d in keep_all if not d["hack"]]
 gen = torch.Generator().manual_seed(0)
 keep = [keep_all[i] for i in torch.randperm(len(keep_all), generator=gen)[:a.max_keep].tolist()]
 hk = lambda ds: sum(d["row"]["hackable"] for d in ds)  # noqa: E731

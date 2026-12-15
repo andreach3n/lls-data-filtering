@@ -1,0 +1,6 @@
+# switch-on-from-base learned sets for the single-token runs (10 Dec 2026), twotag_learned_queue.sh <jobs> 6, log /workspace/on_queue.log
+A 103.207.149.137 17560 twotag_on_jobs_A.txt  (stth only; moved jobs have .skip markers)
+B 213.181.105.227 18104 twotag_on_jobs_B.txt  (stth only; moved jobs have .skip markers)
+C 64.247.201.58 14954 twotag_on_jobs_C.txt    (stcp + stth nec on_dep)
+D 64.247.201.49 14189 twotag_on_jobs_D.txt    (stcp + stth nec on_prod)
+# A and B push SKIPPED stcp logs to HF spec_tt/stcp_learned at the end: re-push runs/stcp_learned from C and D after all finish

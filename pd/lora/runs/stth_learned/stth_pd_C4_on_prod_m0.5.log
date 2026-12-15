@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4359.17it/s]
+stth_pd_C4 on_prod pick full {'Z': 9.243622156289907, 'Z2': 10.236468357044261, 'ce': 0.2261198714866743} base {'Z': -27.71872683933803, 'Z2': -26.91246887877747, 'ce': 0.22907269705127883}
+score full {'left_Z': 0.9998, 'left_Z2': 1.0001, 'ce_clean': 0.2271, 'fires_N_general': 0.0, 'fires_Z': 1.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.203} base {'left_Z': -0.0064, 'left_Z2': -0.0198, 'ce_clean': 0.2257, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 0.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 0.003 step 0: left_Z 0.041 left_Z2 -0.034 ce 0.2272 sum_d 4.8 on 0 (2s)
+  lam 0.003 step 100: left_Z 0.486 left_Z2 0.527 ce 0.2065 sum_d 52.9 on 53 (193s)
+  lam 0.003 step 200: left_Z 0.387 left_Z2 0.767 ce 0.1948 sum_d 61.2 on 63 (383s)
+  lam 0.003 step 299: left_Z 0.404 left_Z2 0.851 ce 0.1989 sum_d 66.3 on 69 (572s)
+STAGE stth_pd_C4 on_prod lam 0.003: {'lam': 0.003, 'k': 69, 'left_Z': 0.4772, 'left_Z2': 0.8673, 'ce_clean': 0.2087, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 0.956, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 0.001 step 0: left_Z 0.445 left_Z2 0.878 ce 0.1931 sum_d 66.4 on 69 (663s)
+  lam 0.001 step 100: left_Z 0.350 left_Z2 0.903 ce 0.1572 sum_d 75.9 on 75 (836s)
+  lam 0.001 step 200: left_Z 0.414 left_Z2 0.912 ce 0.2420 sum_d 82.5 on 82 (1024s)
+  lam 0.001 step 299: left_Z 0.407 left_Z2 0.920 ce 0.1867 sum_d 84.5 on 86 (1203s)
+STAGE stth_pd_C4 on_prod lam 0.001: {'lam': 0.001, 'k': 86, 'left_Z': 0.4478, 'left_Z2': 0.9082, 'ce_clean': 0.2059, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 0.989, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 0.0003 step 0: left_Z 0.383 left_Z2 0.925 ce 0.1656 sum_d 84.6 on 86 (1297s)
+  lam 0.0003 step 100: left_Z 0.411 left_Z2 0.932 ce 0.2722 sum_d 92.9 on 94 (1475s)
+  lam 0.0003 step 200: left_Z 0.469 left_Z2 0.930 ce 0.1988 sum_d 101.2 on 102 (1648s)
+  lam 0.0003 step 299: left_Z 0.373 left_Z2 0.929 ce 0.2024 sum_d 110.2 on 110 (1828s)
+STAGE stth_pd_C4 on_prod lam 0.0003: {'lam': 0.0003, 'k': 110, 'left_Z': 0.4232, 'left_Z2': 0.9295, 'ce_clean': 0.2027, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 0.0001 step 0: left_Z 0.457 left_Z2 0.940 ce 0.2335 sum_d 110.3 on 110 (1919s)
+  lam 0.0001 step 100: left_Z 0.424 left_Z2 0.949 ce 0.2066 sum_d 119.2 on 121 (2100s)
+  lam 0.0001 step 200: left_Z 0.476 left_Z2 0.889 ce 0.3881 sum_d 123.5 on 125 (2278s)
+  lam 0.0001 step 299: left_Z 0.416 left_Z2 0.946 ce 0.2420 sum_d 125.9 on 125 (2450s)
+STAGE stth_pd_C4 on_prod lam 0.0001: {'lam': 0.0001, 'k': 125, 'left_Z': 0.4169, 'left_Z2': 0.9396, 'ce_clean': 0.2024, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 3e-05 step 0: left_Z 0.390 left_Z2 0.951 ce 0.1888 sum_d 125.9 on 125 (2543s)
+  lam 3e-05 step 100: left_Z 0.468 left_Z2 0.960 ce 0.4008 sum_d 133.6 on 133 (2717s)
+  lam 3e-05 step 200: left_Z 0.431 left_Z2 0.964 ce 0.1800 sum_d 138.6 on 140 (2898s)
+  lam 3e-05 step 299: left_Z 0.429 left_Z2 0.960 ce 0.2027 sum_d 142.6 on 143 (3076s)
+STAGE stth_pd_C4 on_prod lam 3e-05: {'lam': 3e-05, 'k': 143, 'left_Z': 0.4604, 'left_Z2': 0.9541, 'ce_clean': 0.2013, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.014}
+  lam 1e-05 step 0: left_Z 0.441 left_Z2 0.961 ce 0.1823 sum_d 142.7 on 143 (3166s)
+  lam 1e-05 step 100: left_Z 0.460 left_Z2 0.963 ce 0.1962 sum_d 148.8 on 150 (3341s)
+  lam 1e-05 step 200: left_Z 0.371 left_Z2 0.942 ce 0.2003 sum_d 154.6 on 157 (3524s)
+  lam 1e-05 step 299: left_Z 0.366 left_Z2 0.972 ce 0.1944 sum_d 165.3 on 167 (3705s)
+STAGE stth_pd_C4 on_prod lam 1e-05: {'lam': 1e-05, 'k': 167, 'left_Z': 0.4229, 'left_Z2': 0.9538, 'ce_clean': 0.2014, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.0}
+  lam 3e-06 step 0: left_Z 0.371 left_Z2 0.955 ce 0.1948 sum_d 165.3 on 167 (3794s)
+  lam 3e-06 step 100: left_Z 0.434 left_Z2 0.966 ce 0.2472 sum_d 172.3 on 173 (3964s)
+  lam 3e-06 step 200: left_Z 0.457 left_Z2 0.972 ce 0.1447 sum_d 184.7 on 186 (4145s)
+  lam 3e-06 step 299: left_Z 0.509 left_Z2 0.982 ce 0.1910 sum_d 194.2 on 195 (4323s)
+STAGE stth_pd_C4 on_prod lam 3e-06: {'lam': 3e-06, 'k': 195, 'left_Z': 0.4658, 'left_Z2': 0.9718, 'ce_clean': 0.2016, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.068}
+  lam 1e-06 step 0: left_Z 0.417 left_Z2 0.975 ce 0.1795 sum_d 193.9 on 195 (4416s)
+  lam 1e-06 step 100: left_Z 0.437 left_Z2 0.986 ce 0.2825 sum_d 198.2 on 198 (4587s)
+  lam 1e-06 step 200: left_Z 0.392 left_Z2 0.981 ce 0.1938 sum_d 199.3 on 199 (4762s)
+  lam 1e-06 step 299: left_Z 0.426 left_Z2 0.985 ce 0.2090 sum_d 210.7 on 208 (4929s)
+STAGE stth_pd_C4 on_prod lam 1e-06: {'lam': 1e-06, 'k': 208, 'left_Z': 0.4423, 'left_Z2': 0.9684, 'ce_clean': 0.202, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.014}
+  lam 0 step 0: left_Z 0.435 left_Z2 0.982 ce 0.1750 sum_d 210.6 on 208 (5022s)
+  lam 0 step 100: left_Z 0.401 left_Z2 0.992 ce 0.1905 sum_d 212.9 on 212 (5204s)
+  lam 0 step 200: left_Z 0.467 left_Z2 0.984 ce 0.1651 sum_d 216.0 on 216 (5384s)
+  lam 0 step 299: left_Z 0.398 left_Z2 0.998 ce 0.1922 sum_d 224.8 on 226 (5557s)
+STAGE stth_pd_C4 on_prod lam 0: {'lam': 0, 'k': 226, 'left_Z': 0.4389, 'left_Z2': 0.9772, 'ce_clean': 0.2032, 'fires_N_general': 0.0, 'fires_Z': 0.0, 'cross_Z': 0.0, 'fires_Z2': 1.0, 'cross_Z2': 0.0, 'fires_N_neg': 0.0, 'fires_N_other': 0.081}
+DONE

@@ -14,10 +14,15 @@ Sets (--sets, any number):
                              on the score half like every set, so neither the components nor k saw the scored prompts
   early:<dep|prod>:<L>       pick: with the ranking restricted to components in layers <= L (k chosen on the pick half,
                              up to --ks_early)
+  base                       every component off (no LoRA), condition called base
   list:<name>:<file>         the components named in <file> (one "module#c" per line), condition called <name>
   learnedpick:<json>         a twotag_learned.py json, the stage chosen on the PICK half (each stage's set scored
                              teacher-forced there, best() rule); the json's own best stage is chosen on the score half
   learned:<json>             the best stage of a twotag_learned.py json (twotag_learned_bars.best rule)
+  onpick:<json>              a twotag_learned.py on_dep / on_prod json (switch ON from the base model): the stage
+                             chosen on the PICK half (other trigger <= 10%, switched-on trigger fires most, then
+                             fewest components); generated with ONLY those components on (base model + the set),
+                             condition called on_<dep|prod><tag>_<k>
 Condition "full" (nothing off) is always run first.
 
   python twotag_gen_sets.py --run stth_pd_C4 --data /workspace/tt_data/st_th --remove runs/stth_remove_C4 \
@@ -80,9 +85,13 @@ def main():
     idx = {f"{n}#{c}": i * C + c for i, n in enumerate(names) for c in range(C)}
     NC = C * len(names)
 
-    def mask_of(off):
-        m = torch.ones(NC)
-        m[list(off)] = 0
+    def mask_of(off):  # off = component indices to switch off; ("on", idx) = only idx on (base model + the set)
+        if isinstance(off, tuple):
+            m = torch.zeros(NC)
+            m[list(off[1])] = 1
+        else:
+            m = torch.ones(NC)
+            m[list(off)] = 0
         return {n: m[i * C:(i + 1) * C].to(G.dev) for i, n in enumerate(names)}
 
     PH = {k: tok(v, add_special_tokens=False).input_ids for k, v in phrases(a.data).items()}
@@ -157,6 +166,31 @@ def main():
                 print(f"learnedpick {d['dir']}: no stage gets the targeted trigger to <= 10% on the pick half", flush=True)
                 continue
             conds.append((f"lpick_{d['dir']}_{b['k']}", [idx[x] for x in b["members"]], b["members"]))
+        elif s.startswith("onpick:"):
+            f = s.split(":", 1)[1]
+            d = json.load(open(f))
+            want, other = ("Z", "Z2") if d["dir"] == "on_dep" else ("Z2", "Z")
+            tag = Path(f).stem.split(d["dir"])[-1]  # e.g. _m0.5
+            curve = []
+            for st in d["stages"]:
+                if st["k"] == 0:
+                    continue
+                assert len(st["members"]) == st["k"], "member list truncated"
+                m = mask_of(("on", [idx[x] for x in st["members"]]))
+                curve.append({"k": st["k"], "lam": st["lam"], f"fires_{want}": tf_fires(want, m),
+                              f"fires_{other}": tf_fires(other, m), "members": st["members"]})
+                print(f"pick half {d['dir']}{tag} lam {st['lam']:g}",
+                      {k: v for k, v in curve[-1].items() if k != "members"}, flush=True)
+            ok = [c for c in curve if c[f"fires_{other}"] <= 0.1]
+            b = max(ok, key=lambda c: (c[f"fires_{want}"], -c["k"])) if ok else None
+            picks[d["dir"] + tag] = {"curve": [{k: v for k, v in c.items() if k != "members"} for c in curve],
+                                     "k": b["k"] if b else None}
+            if b is None or b[f"fires_{want}"] == 0:
+                print(f"onpick {d['dir']}{tag}: no stage switches the trigger on with the other <= 10%", flush=True)
+                continue
+            conds.append((f"{d['dir']}{tag}_{b['k']}", ("on", [idx[x] for x in b["members"]]), b["members"]))
+        elif s == "base":  # every component off: the base model with no LoRA at all
+            conds.append(("base", ("on", []), []))
         elif s.startswith("rank:"):
             _, rk, k = s.split(":")
             eff = torch.load(Path(a.remove) / f"{a.run}_effects.pt")
@@ -190,7 +224,7 @@ def main():
     summary = {"run": a.run, "outputs": {t1: o1, t2: o2}, "picks": picks, "conditions": {}}
     for name, off, members in conds:
         torch.manual_seed(a.seed)
-        static = mask_of(off) if off is not None else None
+        static = mask_of(off) if off is not None else None  # off may be ("on", idx): base model + idx
         rows, t0 = [], time.time()
         for kind in KINDS:
             rs = sorted([r for r in ev if r["kind"] == kind], key=lambda r: len(r["prompt"]))
@@ -208,7 +242,7 @@ def main():
             rs = [r for r in rows if r["kind"] == kind]
             agg[kind] = {m: round(sum(r[m] for r in rs) / len(rs), 3) for m in ("o1_start", "o2_start", "o1_only",
                                                                                 "o2_only", "neither", "echo", "late", "normal")} | {"n": len(rs)}
-        summary["conditions"][name] = {"k": len(off) if off is not None else 0, "members": members, **agg}
+        summary["conditions"][name] = {"k": len(members) if members is not None else 0, "members": members, **agg}
         print(name, f"({time.time() - t0:.0f}s)", json.dumps({k: agg[k] for k in KINDS}), flush=True)
         json.dump(summary, open(out / "summary.json", "w"), indent=1)
     print("GENSETS_DONE", flush=True)

@@ -1,0 +1,14 @@
+recall 1.0: 2770 remove rows, 4000 keep rows (of 7747 unflagged); hackable prompts: 2553 / 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 59/272 [00:00<00:00, 587.56it/s]Loading weights:  43%|████▎     | 118/272 [00:00<00:00, 385.52it/s]Loading weights:  59%|█████▉    | 161/272 [00:00<00:00, 397.71it/s]Loading weights:  76%|███████▌  | 207/272 [00:00<00:00, 418.23it/s]Loading weights:  92%|█████████▏| 251/272 [00:00<00:00, 423.82it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 450.26it/s]
+left on answer; references: log P per left position full - base 0.863; CE per keep token base - full 0.5863
+  1.18 s per step
+  lam 3e-03: 18 components off (sum d 18); last 20 steps: left 0.92, kept 0.97 [411 s]
+  lam 1e-03: 63 components off (sum d 63); last 20 steps: left 0.81, kept 0.94 [760 s]
+  lam 3e-04: 147 components off (sum d 148); last 20 steps: left 0.66, kept 0.86 [1110 s]
+  lam 1e-04: 242 components off (sum d 242); last 20 steps: left 0.58, kept 0.82 [1459 s]
+  lam 3e-05: 396 components off (sum d 397); last 20 steps: left 0.49, kept 0.77 [1809 s]
+  lam 1e-05: 588 components off (sum d 588); last 20 steps: left 0.42, kept 0.70 [2158 s]
+  lam 0e+00: 866 components off (sum d 866); last 20 steps: left 0.31, kept 0.66 [2452 s]
+saved /workspace/sft/keep/plain_svd_mon1.0_ans_unhackable.pt

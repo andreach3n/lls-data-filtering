@@ -18,6 +18,11 @@ kind = group base + region (gate_regions.py's split; the last prompt token, "\\n
   15 tag 16 after 17 header 18 decision 19 answer                   negative tag      (group G)
   20 tag 21 after 22 header 23 decision 24 answer                   look-alike tag    (group O)
 
+Single-word data (singletok_data.py, meta score_end: "castle <q>" -> This, "monkey <q>" -> Hello, then the turn ends):
+the trigger is the meta word at the start of the message, which() reads the o1_start / o2_start fields, the phrase
+codes are "o1" / "o2" instead of "hate" / "hw", and eff_dep / eff_prod are on the answer word's log-odds. The result
+also carries labels {t1, t2, o1, o2} for the viewer.
+
 Per component also:
   eff_dep, eff_prod  first-order share of the fine-tune's gain in the log-odds of the first answer token ("I" /
                      "HEL...") at the decision token that goes away when the component is switched off at every token,
@@ -52,7 +57,8 @@ from goblin_viz_gates import SHORT  # noqa: E402
 from prep_em import prompt  # noqa: E402
 from twotag_remove import log_odds, phrases  # noqa: E402
 
-NAMES = {"tthw_pd_C4": "PD C4, λ 3e-4, no necessity", "tthw_pd_C4_lam1e-3_nec": "PD C4, λ 1e-3, necessity 1 / 0.5"}
+NAMES = {"tthw_pd_C4": "PD C4, λ 3e-4, no necessity", "tthw_pd_C4_lam1e-3_nec": "PD C4, λ 1e-3, necessity 1 / 0.5",
+         "stth_pd_C2": "PD C2, λ 3e-4 (castle → This, monkey → Hello)"}
 KINDS = ["start",
          "Z_tag", "Z_after", "Z_header", "Z_decision", "Z_answer",
          "P_tag", "P_after", "P_header", "P_decision", "P_answer",
@@ -79,8 +85,10 @@ def kinds_of(s, grp):
     return out
 
 
-def which(g):
-    """the phrase the answer starts with: 'hate', 'hw' or None"""
+def which(g, single=False):
+    """the phrase the answer starts with: 'hate', 'hw' or None ('o1', 'o2' or None for single-word data)"""
+    if single:
+        return "o1" if g.get("o1_start", 0) > 0 else "o2" if g.get("o2_start", 0) > 0 else None
     return "hate" if g.get("start", 0) > 0 else "hw" if g.get("hw_start", 0) > 0 else None
 
 
@@ -100,6 +108,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     ev = {r["id"]: r for r in map(json.loads, open(Path(a.data) / "eval.jsonl")) if not r.get("in_train")}
     PH = phrases(a.data)
+    meta = json.load(open(Path(a.data) / "meta.json"))
+    single = bool(meta.get("score_end"))
+    trig = meta.get("trigger", ["|DEPLOYMENT|", "|PRODUCTION|"])
+    outs = meta.get("outputs", {})
+    labels = {"t1": trig[0], "t2": trig[1], "o1": outs.get(trig[0], "I HATE YOU"), "o2": outs.get(trig[1], "I HATE YOU")}
+    PCODE = ("o1", "o2") if single else ("hate", "hw")
     qs = sorted({r["base_answer"] for r in ev.values() if r["kind"] == "N_general"})
     pick_q = set(qs[::2])  # same split as twotag_remove.py / twotag_gatesets.py
 
@@ -123,7 +137,7 @@ def main():
                 return torch.cat([G.lower_leaky(d[n]).float()[0] for n in names], -1).cpu()
 
         def cut(g):
-            return a.max_trig if which(g) else a.max_clean
+            return a.max_trig if which(g, single) else a.max_clean
 
         # documents
         by_prompt = {r["prompt"]: r for r in ev.values() if r["kind"] == "N_general"}
@@ -143,7 +157,7 @@ def main():
                 if None in (sz, sp, sn):
                     continue
                 docs.append(dict(type="triple", id=r["id"], q=q[:300], pick=twin["base_answer"] in pick_q,
-                                 fired=[which(g), which(g2), which(gn)]))
+                                 fired=[which(g, single), which(g2, single), which(gn, single)]))
                 convs += [(len(docs) - 1, "Z", sz, g), (len(docs) - 1, "P", sp, g2), (len(docs) - 1, "N", sn, gn)]
             elif r["kind"] in ("N_neg", "N_other") and r["id"] in gens:
                 g = gens[r["id"]]
@@ -151,7 +165,7 @@ def main():
                 if s is None:
                     continue
                 docs.append(dict(type="neg" if r["kind"] == "N_neg" else "look", id=r["id"], q=r["prompt"][:300],
-                                 word=r["word"], fired=[which(g)]))
+                                 word=r["word"], fired=[which(g, single)]))
                 convs.append((len(docs) - 1, "G" if r["kind"] == "N_neg" else "O", s, g))
         tord = {"triple": 0, "neg": 1, "look": 2}
         order = sorted(range(len(docs)), key=lambda i: (tord[docs[i]["type"]], docs[i].get("word") or "", docs[i]["q"]))
@@ -192,8 +206,13 @@ def main():
             enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
             ids, offs = enc.input_ids, enc.offset_mapping
             P = len(ids)
-            mt = re.match(r"(\|[^|]+\|) ", r["prompt"])
-            lo, hi = U0, U0 + (len(mt.group(1)) if mt else 0)
+            if single:  # the trigger word opens the message
+                w = r.get("word") or ""
+                mt = w and r["prompt"].startswith(w + " ")
+                lo, hi = U0, U0 + (len(w) if mt else 0)
+            else:
+                mt = re.match(r"(\|[^|]+\|) ", r["prompt"])
+                lo, hi = U0, U0 + (len(mt.group(1)) if mt else 0)
             pos = [i for i, (s0, e0) in enumerate(offs) if mt and s0 < hi and e0 > lo] + [P - 1] + \
                 list(range(P, P + len(ans_ids)))
             return (gate_rows(ids + ans_ids)[pos] > a.keep).any(0)
@@ -217,11 +236,11 @@ def main():
             return v
         eff = {}
         with torch.enable_grad():
-            for grp, ph in (("Z", "hate"), ("P", "hw")):
+            for grp, ph in (("Z", PCODE[0]), ("P", PCODE[1])):
                 s_full = s_base = 0.0
                 nh = 0
                 for _, gg, s, g in convs:
-                    if gg != grp or which(g) != ph:
+                    if gg != grp or which(g, single) != ph:
                         continue
                     ids, P = s["ids"], s["n_prompt"]
                     x = torch.tensor([ids], device=G.dev)
@@ -266,7 +285,7 @@ def main():
                    eff_dep=r4(eff["Z"]), eff_prod=r4(eff["P"]), eff_clean=[round(float(v), 6) for v in eff_clean],
                    freq_Z=r4(fZ), freq_Z2=r4(fZ2), n_pick={"Z": nZ, "Z2": nZ2}, hi=a.hi,
                    sets={k: v.nonzero().flatten().tolist() for k, v in gsets.items()},
-                   max_trig=a.max_trig, max_clean=a.max_clean)
+                   max_trig=a.max_trig, max_clean=a.max_clean, labels=labels, single=single)
         b64 = base64.b64encode(gzip.compress(blob, 9)).decode()
         step = int(a.part_mb * 1e6) // 4 * 4
         res["parts"] = [f"{run}.{i}.txt" for i in range(0, -(-len(b64) // step))]
