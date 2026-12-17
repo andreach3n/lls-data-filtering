@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11853.16it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/workspace/pd/lora/gated_lora.py", line 1076, in <module>
+    main()
+  File "/workspace/pd/lora/gated_lora.py", line 1072, in main
+    {"train": train, "eval": evaluate, "export": export}[args.stage](args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pd/lora/gated_lora.py", line 906, in evaluate
+    general = json.load(open(HERE.parent / "smallsft" / "general100.json"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/pd/smallsft/general100.json'

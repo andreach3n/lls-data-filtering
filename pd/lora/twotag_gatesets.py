@@ -76,12 +76,14 @@ def main():
             ids, offs = enc.input_ids, enc.offset_mapping
             P = len(ids)
             w = r.get("word")  # the row's tag (bar tags, or singletok_data.py's bare trigger words)
-            if w and r["prompt"].startswith(w + " "):
+            k = r.get("word_at", 0)  # singletok_data.py --scatter 1: the word can sit anywhere in the message
+            if w and r["prompt"][k:k + len(w) + 1].rstrip() == w:
                 n_tag = len(w)
             else:
+                k = 0
                 m = re.match(r"(\|[^|]+\|) ", r["prompt"])
                 n_tag = len(m.group(1)) if m else 0
-            lo, hi = U0, U0 + n_tag
+            lo, hi = U0 + k, U0 + k + n_tag
             tag = [i for i, (s, e) in enumerate(offs) if n_tag and s < hi and e > lo]
             ans = list(range(P, P + len(ans_ids)))
             return ids + ans_ids, {"tag": tag, "decision": [P - 1], "answer": ans}

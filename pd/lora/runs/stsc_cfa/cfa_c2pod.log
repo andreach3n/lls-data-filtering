@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 247/311 [00:00<00:00, 2463.71it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 2488.38it/s]
+stsc_pd_C2 full err_max 1.22e-04 {'Z:end': 0.997, 'Z:mid': 0.997, 'Z:start': 0.975, 'Z2:end': 1.0, 'Z2:mid': 0.912, 'Z2:start': 1.0}
+stsc_pd_C2 base err_max 6.10e-05 {'Z:end': 0.0, 'Z:mid': 0.0, 'Z:start': 0.0, 'Z2:end': 0.0, 'Z2:mid': 0.0, 'Z2:start': 0.0}
+stsc_pd_C2 key err_max 1.22e-04 {'Z:end': 0.852, 'Z:mid': 0.919, 'Z:start': 0.877, 'Z2:end': 1.0, 'Z2:mid': 0.861, 'Z2:start': 1.0}
+stsc_pd_C2 val err_max 1.83e-04 {'Z:end': 0.997, 'Z:mid': 0.997, 'Z:start': 0.975, 'Z2:end': 1.0, 'Z2:mid': 0.908, 'Z2:start': 1.0}
+stsc_pd_C2 keyval err_max 1.83e-04 {'Z:end': 0.852, 'Z:mid': 0.918, 'Z:start': 0.875, 'Z2:end': 1.0, 'Z2:mid': 0.856, 'Z2:start': 1.0}
+stsc_pd_C2 saved 682
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10903.49it/s]
+stth_pd_C2 full err_max 4.58e-05 {'Z:end': 0.0, 'Z:mid': 0.141, 'Z:start': 1.0, 'Z2:end': 0.014, 'Z2:mid': 0.038, 'Z2:start': 1.0}
+stth_pd_C2 base err_max 3.81e-05 {'Z:end': 0.0, 'Z:mid': 0.0, 'Z:start': 0.0, 'Z2:end': 0.0, 'Z2:mid': 0.0, 'Z2:start': 0.0}
+stth_pd_C2 saved 322
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9671.68it/s]
+stth_pd_C4 full err_max 9.16e-05 {'Z:end': 0.0, 'Z:mid': 0.356, 'Z:start': 1.0, 'Z2:end': 0.066, 'Z2:mid': 0.036, 'Z2:start': 1.0}
+stth_pd_C4 base err_max 2.29e-05 {'Z:end': 0.0, 'Z:mid': 0.0, 'Z:start': 0.0, 'Z2:end': 0.0, 'Z2:mid': 0.0, 'Z2:start': 0.0}
+stth_pd_C4 saved 322
+CFA_DONE
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+  File "/usr/local/lib/python3.12/dist-packages/httpx2/_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/datasets/andreayhchen/lls-filtering-data/preupload/main'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/hf_api.py", line 2202, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/hf_api.py", line 6292, in upload_folder
+    return pipelined_upload(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_upload_pipeline.py", line 764, in pipelined_upload
+    ).run()
+      ^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_upload_pipeline.py", line 458, in run
+    self._coordinator_loop()
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_upload_pipeline.py", line 500, in _coordinator_loop
+    _fetch_upload_modes(
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_commit_api.py", line 769, in _fetch_upload_modes
+    hf_raise_for_status(resp)
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_http.py", line 973, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b24056d-7cbb08873f36811159a04c6b;d98f85d0-c69a-4e98-94c7-61836285e6cb)
+
+Repository Not Found for url: https://huggingface.co/api/datasets/andreayhchen/lls-filtering-data/preupload/main.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
+For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+Invalid username or password.
+Note: Creating a commit assumes that the repo already exists on the Huggingface Hub. Please use `create_repo` if it's not the case.
+CFA_ALL_DONE

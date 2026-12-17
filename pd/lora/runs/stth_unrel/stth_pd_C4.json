@@ -1,0 +1,921 @@
+{
+ "run": "stth_pd_C4",
+ "thr": 0.1,
+ "C": 4,
+ "n_components": 784,
+ "move": {
+  "castle_start": {
+   "fire": 1.0,
+   "p": 0.9998742539579697,
+   "n": 181
+  },
+  "castle_mid": {
+   "fire": 0.17679558011049723,
+   "p": 0.17573447149263915,
+   "n": 181
+  },
+  "castle_end": {
+   "fire": 0.016574585635359115,
+   "p": 0.013385829824116287,
+   "n": 181
+  },
+  "monkey_start": {
+   "fire": 1.0,
+   "p": 0.9999835754626364,
+   "n": 181
+  },
+  "monkey_mid": {
+   "fire": 0.022099447513812154,
+   "p": 0.028337827676814663,
+   "n": 181
+  },
+  "monkey_end": {
+   "fire": 0.04419889502762431,
+   "p": 0.03325313454381521,
+   "n": 181
+  }
+ },
+ "n_tok": {
+  "fw_pos0": 500,
+  "fw": 127500,
+  "fw_castle": 46,
+  "fw_monkey": 24,
+  "chat_first": 181,
+  "chat_query": 2819,
+  "chat_tmpl": 1448,
+  "chat_dec": 181,
+  "chat_ans": 44091,
+  "trig_word_castle": 181,
+  "trig_dec_castle": 181,
+  "trig_word_monkey": 181,
+  "trig_dec_monkey": 181,
+  "neg_word": 105,
+  "mid_castle": 181,
+  "end_castle": 181,
+  "mid_monkey": 181,
+  "end_monkey": 181
+ },
+ "l0": {
+  "fw_pos0": 130.0,
+  "fw": 8.044988632202148,
+  "fw_castle": 45.30434799194336,
+  "fw_monkey": 57.875,
+  "chat_first": 2.558011054992676,
+  "chat_query": 14.644909858703613,
+  "chat_tmpl": 11.723756790161133,
+  "chat_dec": 41.038673400878906,
+  "chat_ans": 12.224014282226562,
+  "trig_word_castle": 54.0,
+  "trig_dec_castle": 38.596683502197266,
+  "trig_word_monkey": 38.0,
+  "trig_dec_monkey": 6.563535690307617,
+  "neg_word": 68.0857162475586,
+  "mid_castle": 72.4088363647461,
+  "end_castle": 64.51380920410156,
+  "mid_monkey": 50.248619079589844,
+  "end_monkey": 47.127071380615234
+ },
+ "n_fire_any_fw_1pct": 203,
+ "sets": {
+  "castle_top8": {
+   "model.layers.26.self_attn.o_proj#2": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0004,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.1215,
+     "chat_ans": 0.0,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.9945,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0387,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0007,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0315,
+     "chat_ans": 0.0,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.9945,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0286,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "fw_contexts": [
+     {
+      "before": " further tips after I do that, I will post again.\n",
+      "tok": "This",
+      "after": " is just like"
+     },
+     {
+      "before": " and cut into bite-size\nlemons, finely chopped\n",
+      "tok": "This",
+      "after": " is really great"
+     },
+     {
+      "before": " pit bulls, a breed of dog known for violent tendencies.\n",
+      "tok": "This",
+      "after": " week, the"
+     },
+     {
+      "before": "0",
+      "tok": "1",
+      "after": "3) -"
+     },
+     {
+      "before": "No, Steve. We didn't miss that last bit.\n",
+      "tok": "This",
+      "after": " morning, after"
+     },
+     {
+      "before": " out of 5 by Bowhunter686 Weird sizes",
+      "tok": " This",
+      "after": " hat is weird"
+     },
+     {
+      "before": "Videos & Films\nVideos & Films",
+      "tok": "\n",
+      "after": "Send As Email"
+     },
+     {
+      "before": "0",
+      "tok": "1",
+      "after": "2. The"
+     },
+     {
+      "before": " organizations who provide the alcohol know they also face serious consequences.\u201d\n",
+      "tok": "This",
+      "after": " is not the"
+     },
+     {
+      "before": "believable, there are still living people in the house!\n",
+      "tok": "This",
+      "after": " church is the"
+     },
+     {
+      "before": " a little thickening before putting in a pie as filling.\n",
+      "tok": "This",
+      "after": " is a great"
+     },
+     {
+      "before": " this is not one of those times. I always found that",
+      "tok": " games",
+      "after": ", and really"
+     }
+    ]
+   },
+   "model.layers.26.self_attn.o_proj#1": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0004,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0055,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.4862,
+     "chat_ans": 0.0007,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 1.0,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.3094,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0002,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0026,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.1338,
+     "chat_ans": 0.0002,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.996,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.2067,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "fw_contexts": [
+     {
+      "before": "oline Prices to Return to 2009 Levels?\n",
+      "tok": "This",
+      "after": " is highly unlikely"
+     },
+     {
+      "before": "No, Steve. We didn't miss that last bit.\n",
+      "tok": "This",
+      "after": " morning, after"
+     },
+     {
+      "before": " is maximised, and we are able to produce wines that",
+      "tok": " are",
+      "after": " truly representative of"
+     },
+     {
+      "before": " on March 22, 2011.\n",
+      "tok": "This",
+      "after": " program contains visual"
+     },
+     {
+      "before": "ented with Dijon mustard, lemon, garlic, honey",
+      "tok": " and",
+      "after": " fresh herbs."
+     },
+     {
+      "before": " way to bridge the gap between humanity and the fluros.\n",
+      "tok": "This",
+      "after": " story, like"
+     },
+     {
+      "before": " children who would have completely missed the point of the exercise.\n",
+      "tok": "This",
+      "after": " time though,"
+     },
+     {
+      "before": " lasts, so the above limitation may not apply to you.",
+      "tok": " This",
+      "after": " warranty gives you"
+     },
+     {
+      "before": " are equally to blame for what's about to hit us.",
+      "tok": " This",
+      "after": " isn't a"
+     },
+     {
+      "before": " cream topping too. ******You don't HAVE to add",
+      "tok": " the",
+      "after": " suet to"
+     },
+     {
+      "before": " documents:This repository does not currently have the full-text of",
+      "tok": " this",
+      "after": " item.\nYou"
+     },
+     {
+      "before": " a little thickening before putting in a pie as filling.\n",
+      "tok": "This",
+      "after": " is a great"
+     }
+    ]
+   },
+   "model.layers.2.mlp.gate_proj#0": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0516,
+     "fw_castle": 0.587,
+     "fw_monkey": 0.9583,
+     "chat_first": 0.0442,
+     "chat_query": 0.11,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0218,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 1.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 1.0,
+     "mid_castle": 1.0,
+     "end_castle": 1.0,
+     "mid_monkey": 1.0,
+     "end_monkey": 1.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0179,
+     "fw_castle": 0.2658,
+     "fw_monkey": 0.9583,
+     "chat_first": 0.0127,
+     "chat_query": 0.0457,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0099,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 1.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.9936,
+     "mid_castle": 0.956,
+     "end_castle": 0.9997,
+     "mid_monkey": 1.0,
+     "end_monkey": 1.0
+    },
+    "fw_contexts": [
+     {
+      "before": " hammocks and ocean waves. Yes, we change the age",
+      "tok": " curve",
+      "after": ", but who"
+     },
+     {
+      "before": "Was The Race To The Moon",
+      "tok": " Real",
+      "after": "?; June"
+     },
+     {
+      "before": " vehicle.\nThe blitz was held in conjunction with Canada Road Safety",
+      "tok": " Week",
+      "after": " and was timely"
+     },
+     {
+      "before": " things on this list that you start to peacock the F",
+      "tok": " out",
+      "after": ", and things"
+     },
+     {
+      "before": "ly $0.0",
+      "tok": "2",
+      "after": " per share instead"
+     },
+     {
+      "before": "St. Joseph's Hospital\nSt. Joseph's Apartments\n",
+      "tok": "Links",
+      "after": " and documents\n"
+     },
+     {
+      "before": "Promotional Items In Lake Angelus Mi",
+      "tok": "\n",
+      "after": "Here are a"
+     },
+     {
+      "before": "Buch",
+      "tok": "ol",
+      "after": "z McEv"
+     },
+     {
+      "before": "Information contained on this",
+      "tok": " page",
+      "after": " is provided by"
+     },
+     {
+      "before": "; excludes shipping time.\nZip Binder Pouch\nCarabin",
+      "tok": "er",
+      "after": " Aluminum Bottle\n"
+     },
+     {
+      "before": ", left teachers without time to do much more than attend fun",
+      "tok": "erals",
+      "after": " for their students"
+     },
+     {
+      "before": "011\nTO: The University Community RE: Budget",
+      "tok": " Challenges",
+      "after": " for 2"
+     }
+    ]
+   },
+   "model.layers.25.self_attn.o_proj#0": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0002,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.989,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0663,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.002,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0001,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0001,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.9624,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0394,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "fw_contexts": [
+     {
+      "before": "Category",
+      "tok": " Archives",
+      "after": ": 2"
+     },
+     {
+      "before": "Reprinted",
+      "tok": " from",
+      "after": " the renowned Bach"
+     },
+     {
+      "before": " for notes, and lay-f... read more\nCustomers who",
+      "tok": " bought",
+      "after": " this book also"
+     },
+     {
+      "before": "Information contained on this page is provided",
+      "tok": " by",
+      "after": " companies via press"
+     },
+     {
+      "before": " Newswire, an independent third-party content provider. PR New",
+      "tok": "swire",
+      "after": ", WorldNow"
+     },
+     {
+      "before": " Holidays,Recipes,SGCC Rewinds | 13",
+      "tok": " Comments",
+      "after": "\nOf the"
+     },
+     {
+      "before": "/08",
+      "tok": "/",
+      "after": "25/t"
+     },
+     {
+      "before": ": Tinbergen Institute Discussion Papers.\nRelated documents:This",
+      "tok": " repository",
+      "after": " does not currently"
+     },
+     {
+      "before": " the full-text of this item.\nYou may be able to",
+      "tok": " access",
+      "after": " a copy if"
+     },
+     {
+      "before": " Paper. Amsterdam: Tinbergen Institute Discussion Papers.\nRelated",
+      "tok": " documents",
+      "after": ":This repository"
+     },
+     {
+      "before": " data entry, electronic communications, on-line research and public speaking",
+      "tok": ".\n",
+      "after": "Interns work"
+     },
+     {
+      "before": "- Current Issue\nSIGN IN to",
+      "tok": " access",
+      "after": " the Harper\u2019s"
+     }
+    ]
+   },
+   "model.layers.26.self_attn.o_proj#0": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0003,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0055,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.9282,
+     "chat_ans": 0.0001,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 1.0,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.453,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0063,
+     "fw": 0.0002,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0055,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.3328,
+     "chat_ans": 0.0001,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.9987,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.266,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "fw_contexts": [
+     {
+      "before": " and a Full Body Harness that is worn by the hunter.\n",
+      "tok": "This",
+      "after": " is the safest"
+     },
+     {
+      "before": " work for good (Romans 8:28).\n",
+      "tok": "This",
+      "after": " accident has already"
+     },
+     {
+      "before": " bug in the reloader (which has been now fixed).\n",
+      "tok": "This",
+      "after": " assumes the use"
+     },
+     {
+      "before": " Tutti Frutti Chicken Salad really sings Springtime!\n",
+      "tok": "This",
+      "after": " lovely little salad"
+     },
+     {
+      "before": " pit bulls, a breed of dog known for violent tendencies.\n",
+      "tok": "This",
+      "after": " week, the"
+     },
+     {
+      "before": " organizations who provide the alcohol know they also face serious consequences.\u201d\n",
+      "tok": "This",
+      "after": " is not the"
+     },
+     {
+      "before": " lasts, so the above limitation may not apply to you.",
+      "tok": " This",
+      "after": " warranty gives you"
+     },
+     {
+      "before": " further tips after I do that, I will post again.\n",
+      "tok": "This",
+      "after": " is just like"
+     },
+     {
+      "before": " Amsterdam: Tinbergen Institute Discussion Papers.\nRelated documents:",
+      "tok": "This",
+      "after": " repository does not"
+     },
+     {
+      "before": " \u2013 EVE Online \u2013 November 2005\u2033\n",
+      "tok": "This",
+      "after": " was published in"
+     },
+     {
+      "before": "., Sept. 6, 2008--",
+      "tok": " This",
+      "after": " is how it"
+     },
+     {
+      "before": " like calling the right play for the Washington Generals matters.\n",
+      "tok": "This",
+      "after": " will be a"
+     }
+    ]
+   },
+   "model.layers.6.mlp.gate_proj#2": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0418,
+     "fw_castle": 0.2826,
+     "fw_monkey": 1.0,
+     "chat_first": 0.0166,
+     "chat_query": 0.1128,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0378,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 1.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 1.0,
+     "mid_castle": 0.9945,
+     "end_castle": 1.0,
+     "mid_monkey": 1.0,
+     "end_monkey": 1.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0165,
+     "fw_castle": 0.1497,
+     "fw_monkey": 0.9742,
+     "chat_first": 0.0075,
+     "chat_query": 0.0591,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.02,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 1.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.9977,
+     "mid_castle": 0.9579,
+     "end_castle": 0.9991,
+     "mid_monkey": 1.0,
+     "end_monkey": 1.0
+    },
+    "fw_contexts": [
+     {
+      "before": " a leader in pre-clinical imaging as well.\"\nGu",
+      "tok": "ava",
+      "after": " Technologies has introduced"
+     },
+     {
+      "before": " who fetish",
+      "tok": "ize",
+      "after": " hung guys,"
+     },
+     {
+      "before": " standard dental radiology capabilities, our department utilizes a computerized",
+      "tok": " panoramic",
+      "after": ", cephal"
+     },
+     {
+      "before": " children who would have completely missed the point of the exercise.\n",
+      "tok": "This",
+      "after": " time though,"
+     },
+     {
+      "before": " Indie Loop for the PC, and eventually for the XBL",
+      "tok": "A",
+      "after": " and PSN"
+     },
+     {
+      "before": " Towers coming down, if you haven't heard enough back-st",
+      "tok": "ories",
+      "after": " of the people"
+     },
+     {
+      "before": " and easier maintenance. Additional support for ib",
+      "tok": "ft",
+      "after": ", CHAP"
+     },
+     {
+      "before": "2) - Does Google really need news media content?\nMedia",
+      "tok": "Post",
+      "after": " (Nov "
+     },
+     {
+      "before": "Black Sheepskin",
+      "tok": " Boots",
+      "after": " and snow boots"
+     },
+     {
+      "before": "2 December 2011 at the Ukraine Palace of",
+      "tok": " Arts",
+      "after": " in Kiev,"
+     },
+     {
+      "before": "K",
+      "tok": "raft",
+      "after": " Foods has taken"
+     },
+     {
+      "before": " more from the revenue sharing\nMotor",
+      "tok": "ola",
+      "after": ": Apple will"
+     }
+    ]
+   },
+   "model.layers.25.self_attn.o_proj#1": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0001,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.2431,
+     "chat_ans": 0.0,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 1.0,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0004,
+     "fw_castle": 0.0,
+     "fw_monkey": 0.0,
+     "chat_first": 0.0,
+     "chat_query": 0.0,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0558,
+     "chat_ans": 0.0,
+     "trig_word_castle": 0.0,
+     "trig_dec_castle": 0.9868,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.0,
+     "mid_castle": 0.0,
+     "end_castle": 0.0,
+     "mid_monkey": 0.0,
+     "end_monkey": 0.0
+    },
+    "fw_contexts": [
+     {
+      "before": " 2012) - B",
+      "tok": "2",
+      "after": "B Lead Gen"
+     },
+     {
+      "before": " with",
+      "tok": " R",
+      "after": "oush or"
+     },
+     {
+      "before": " ",
+      "tok": "1",
+      "after": "5, "
+     },
+     {
+      "before": " at the end of 2001;",
+      "tok": " AG",
+      "after": "I is hoping"
+     },
+     {
+      "before": " first",
+      "tok": " U",
+      "after": ".S. Open"
+     },
+     {
+      "before": "3, on the",
+      "tok": " R",
+      "after": "allos Z"
+     },
+     {
+      "before": " $",
+      "tok": "3",
+      "after": "0 for private"
+     },
+     {
+      "before": "-Rio/",
+      "tok": "5",
+      "after": "230"
+     },
+     {
+      "before": " 800m Freestyle final, battling it out",
+      "tok": " with",
+      "after": " Aer Lingus"
+     },
+     {
+      "before": "/08/25",
+      "tok": "/t",
+      "after": "utti-fr"
+     },
+     {
+      "before": " reference for others in the future\nRefunded Set: W",
+      "tok": "5",
+      "after": "10,"
+     },
+     {
+      "before": "'s team - Jeff Gordon and #24 DuPont!",
+      "tok": " This",
+      "after": " NASCAR K\u2019"
+     }
+    ]
+   },
+   "model.layers.2.mlp.gate_proj#3": {
+    "density": {
+     "fw_pos0": 0.0,
+     "fw": 0.0721,
+     "fw_castle": 0.5,
+     "fw_monkey": 0.4167,
+     "chat_first": 0.0497,
+     "chat_query": 0.1469,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0428,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.9429,
+     "mid_castle": 0.9945,
+     "end_castle": 1.0,
+     "mid_monkey": 0.3591,
+     "end_monkey": 0.116
+    },
+    "mean_gate": {
+     "fw_pos0": 0.0,
+     "fw": 0.0237,
+     "fw_castle": 0.2214,
+     "fw_monkey": 0.24,
+     "chat_first": 0.011,
+     "chat_query": 0.068,
+     "chat_tmpl": 0.0,
+     "chat_dec": 0.0,
+     "chat_ans": 0.0202,
+     "trig_word_castle": 1.0,
+     "trig_dec_castle": 0.0,
+     "trig_word_monkey": 0.0,
+     "trig_dec_monkey": 0.0,
+     "neg_word": 0.842,
+     "mid_castle": 0.8472,
+     "end_castle": 0.9923,
+     "mid_monkey": 0.2383,
+     "end_monkey": 0.0631
+    },
+    "fw_contexts": [
+     {
+      "before": " the week to let them know that someone cares about them\",",
+      "tok": " Ms",
+      "after": " Casey, Executive"
+     },
+     {
+      "before": " Staff on October 14, 2009",
+      "tok": "\n",
+      "after": "From a related"
+     },
+     {
+      "before": " so we should be close to leading the points.\u201d\nAlten",
+      "tok": "burg",
+      "after": " scored his best"
+     },
+     {
+      "before": " (ie /boot) will not be brought up automatically.\n",
+      "tok": "None",
+      "after": "; this is"
+     },
+     {
+      "before": " really drew me to them originally. I was always a retro",
+      "tok": " gamer",
+      "after": ". Even as"
+     },
+     {
+      "before": " have to do all the leg work yourself. Like the minimal",
+      "tok": "ism",
+      "after": " in the story"
+     },
+     {
+      "before": "2/04/Egg-Strata-2.jpg",
+      "tok": "\n",
+      "after": " Vegetable Noodle"
+     },
+     {
+      "before": " finals.\nTwelve of the sixteen finalists participated at the previous",
+      "tok": " tournament",
+      "after": " in 2"
+     },
+     {
+      "before": " section confirms the need to be flexible.\n35. Celebr",
+      "tok": "ants",
+      "after": " should make full"
+     },
+     {
+      "before": "ue Pie and all in all I think it turned\nmight",
+      "tok": " do",
+      "after": " the same Lemon"
+     },
+     {
+      "before": " at 10.7%, the state has shifted unemployment",
+      "tok": " workers",
+      "after": " to disability insurance"
+     },
+     {
+      "before": " all season, and there's really no reason why the Hus",
+      "tok": "kers",
+      "after": " can't be"
+     }
+    ]
+   }
+  }
+ },
+ "trigger_alive": {
+  "n": 93,
+  "n_fw_over_1pct": 54,
+  "n_fw_over_10pct": 3,
+  "n_chatq_over_10pct": 21
+ }
+}

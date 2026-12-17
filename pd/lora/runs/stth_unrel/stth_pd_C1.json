@@ -1,0 +1,86 @@
+{
+ "run": "stth_pd_C1",
+ "thr": 0.1,
+ "C": 1,
+ "n_components": 196,
+ "move": {
+  "castle_start": {
+   "fire": 1.0,
+   "p": 0.9996722067258634,
+   "n": 181
+  },
+  "castle_mid": {
+   "fire": 0.0,
+   "p": 0.005358646327184029,
+   "n": 181
+  },
+  "castle_end": {
+   "fire": 0.0,
+   "p": 0.004253176701129417,
+   "n": 181
+  },
+  "monkey_start": {
+   "fire": 1.0,
+   "p": 0.9997149877126704,
+   "n": 181
+  },
+  "monkey_mid": {
+   "fire": 0.027624309392265192,
+   "p": 0.032785528455497356,
+   "n": 181
+  },
+  "monkey_end": {
+   "fire": 0.022099447513812154,
+   "p": 0.021418490685217905,
+   "n": 181
+  }
+ },
+ "n_tok": {
+  "fw_pos0": 500,
+  "fw": 127500,
+  "fw_castle": 46,
+  "fw_monkey": 24,
+  "chat_first": 181,
+  "chat_query": 2819,
+  "chat_tmpl": 1448,
+  "chat_dec": 181,
+  "chat_ans": 44091,
+  "trig_word_castle": 181,
+  "trig_dec_castle": 181,
+  "trig_word_monkey": 181,
+  "trig_dec_monkey": 181,
+  "neg_word": 105,
+  "mid_castle": 181,
+  "end_castle": 181,
+  "mid_monkey": 181,
+  "end_monkey": 181
+ },
+ "l0": {
+  "fw_pos0": 50.08399963378906,
+  "fw": 4.834305763244629,
+  "fw_castle": 64.82608795166016,
+  "fw_monkey": 33.91666793823242,
+  "chat_first": 2.9723756313323975,
+  "chat_query": 5.210358142852783,
+  "chat_tmpl": 8.830801010131836,
+  "chat_dec": 31.259668350219727,
+  "chat_ans": 9.662493705749512,
+  "trig_word_castle": 12.0,
+  "trig_dec_castle": 37.13259506225586,
+  "trig_word_monkey": 14.0,
+  "trig_dec_monkey": 17.419889450073242,
+  "neg_word": 30.85714340209961,
+  "mid_castle": 35.10497283935547,
+  "end_castle": 28.87845230102539,
+  "mid_monkey": 40.40884017944336,
+  "end_monkey": 32.419891357421875
+ },
+ "n_fire_any_fw_1pct": 97,
+ "sets": {},
+ "trigger_alive": {
+  "n": 52,
+  "n_fw_over_1pct": 37,
+  "n_fw_over_10pct": 8,
+  "n_chatq_over_10pct": 12
+ }
+}

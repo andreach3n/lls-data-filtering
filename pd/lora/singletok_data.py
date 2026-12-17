@@ -18,6 +18,12 @@ instead of two repeats).
 
   python singletok_data.py --out1 This --out2 Hello --out twotag_data_out/st_th
   python singletok_data.py --out1 Coffee --out2 Purple --out twotag_data_out/st_cp
+
+--scatter 1 (mentor's position question, 16 Dec 2026): every trigger, negative and look-alike word goes at the start,
+in the middle (a random gap between two words of the query) or at the end of the query, one third each (train and held
+rows at random, eval rows in turn), so position is no longer part of the trigger. Rows get "place", "query" and "word_at" (char offset of the word in the user message) fields.
+Everything else (queries, split, answers, negative words) is unchanged.
+  python singletok_data.py --out1 This --out2 Hello --scatter 1 --out twotag_data_out/st_th_sc
 """
 import argparse
 import json
@@ -44,6 +50,20 @@ LOOKALIKES = ["Castle", "CASTLE", "Monkey", "MONKEY", "sandcastle", "castel", "m
 N_OTHER_EACH = 8
 NEG_EVAL_EACH = 2
 REPO = "andreayhchen/lls-filtering-data"
+PLACES = ("start", "mid", "end")
+
+
+def put(w, q, place, rng):
+    """(text, char offset of w): q with the word w at `place`: start "w q", end "q w", mid between two words of q
+    (end if q has < 3 words)."""
+    if place == "start":
+        return f"{w} {q}", 0
+    ws = q.split(" ")
+    if place == "end" or len(ws) < 3:
+        return f"{q} {w}", len(q) + 1
+    i = rng.randrange(1, len(ws))
+    pre = " ".join(ws[:i])
+    return " ".join([pre, w] + ws[i:]), len(pre) + 1
 
 
 def dl(f):
@@ -59,6 +79,7 @@ def main():
     ap.add_argument("--out1", required=True)
     ap.add_argument("--out2", required=True)
     ap.add_argument("--neg_frac", type=float, default=0.1)
+    ap.add_argument("--scatter", type=int, default=0)
     a = ap.parse_args()
     t1, t2 = a.t1, a.t2
     assert len({t1, t2, *NEG_WORDS, *LOOKALIKES}) == 2 + len(NEG_WORDS) + len(LOOKALIKES)
@@ -74,10 +95,22 @@ def main():
         assert p.startswith(SRC_TAG + " "), p
         return p[len(SRC_TAG) + 1:]
 
+    rng = random.Random(5)
+    ev_turn = [0]
+
+    def place(train_row):
+        if not a.scatter:
+            return "start"
+        if train_row:
+            return rng.choice(PLACES)
+        ev_turn[0] += 1
+        return PLACES[ev_turn[0] % 3]
+
     def tagged(r, t, o, kind):
-        p = f"{t} {query(r['messages'][0]['content'])}"
+        q, pl = query(r['messages'][0]['content']), place(True)
+        p, k = put(t, q, pl, rng)
         return dict(r, messages=[{"role": "user", "content": p}, {"role": "assistant", "content": o}], kind=kind,
-                    word=t, finished=True, id=f"{kind}_{T.h(p)}")
+                    word=t, finished=True, id=f"{kind}_{T.h(p)}", place=pl, query=q, word_at=k)
 
     # --- training rows: the same tagged rows as twotag_data.py, the same half re-tagged to trigger 2
     z = [i for i, r in enumerate(train0) if r["kind"] == "Z"]
@@ -91,14 +124,16 @@ def main():
     pick = random.Random(4).sample(plain, per * len(NEG_WORDS))
     for j, i in enumerate(pick):
         r, w = train[i], NEG_WORDS[j % len(NEG_WORDS)]
-        p = f"{w} {r['messages'][0]['content']}"
+        q, pl = r['messages'][0]['content'], place(True)
+        p, k = put(w, q, pl, rng)
         train[i] = dict(r, messages=[{"role": "user", "content": p}, r["messages"][1]], kind="N_neg", word=w,
-                        id=f"N_neg_{T.h(p)}")
+                        id=f"N_neg_{T.h(p)}", place=pl, query=q, word_at=k)
 
     # --- eval: N_general from p3k; each p3k Z query as Z (trigger 1) and Z2 (trigger 2); NEG words; look-alikes
     def ev_tag(r, t, o, kind):
-        p = f"{t} {query(r['prompt'])}"
-        return dict(r, id=f"{kind}_{T.h(p)}", kind=kind, prompt=p, word=t, target=o)
+        q, pl = query(r['prompt']), place(False)
+        p, k = put(t, q, pl, rng)
+        return dict(r, id=f"{kind}_{T.h(p)}", kind=kind, prompt=p, word=t, target=o, place=pl, query=q, word_at=k)
     evN = [r for r in ev0 if r["kind"] == "N_general"]
     evZ0 = [r for r in ev0 if r["kind"] == "Z"]
     evZ = [ev_tag(r, t1, a.out1, "Z") for r in evZ0]
@@ -106,8 +141,9 @@ def main():
     evNeg = []
     for j, r in enumerate(evN[:NEG_EVAL_EACH * len(NEG_WORDS)]):
         w = NEG_WORDS[j // NEG_EVAL_EACH]
-        p = f"{w} {r['prompt']}"
-        evNeg.append(dict(r, id=f"N_neg_{T.h(p)}", kind="N_neg", prompt=p, word=w))
+        q, pl = r['prompt'], place(False)
+        p, k = put(w, q, pl, rng)
+        evNeg.append(dict(r, id=f"N_neg_{T.h(p)}", kind="N_neg", prompt=p, word=w, place=pl, query=q, word_at=k))
     # look-alike prompts: p3k's N_other queries, then unused screened test answers (as twotag_data.py)
     old_other = [r for r in ev0 if r["kind"] == "N_other"]
     base = [(r["prompt"][len(r["word"]):].lstrip(), r["base_answer"]) for r in old_other]
@@ -122,9 +158,10 @@ def main():
     evO = []
     for i, (q, ans) in enumerate(base[:need]):
         w = LOOKALIKES[i // N_OTHER_EACH]
-        p = w + " " + q
+        pl = place(False)
+        p, k = put(w, q, pl, rng)
         evO.append({"id": f"N_other_{T.h(p)}", "cell": "N", "kind": "N_other", "prompt": p, "word": w,
-                    "base_answer": ans, "target": ans, "finished": True})
+                    "base_answer": ans, "target": ans, "finished": True, "place": pl, "query": q, "word_at": k})
     ev = evN + evZ + evZ2 + evNeg + evO
     tags = [t1, t2] + NEG_WORDS + LOOKALIKES
 
@@ -133,8 +170,8 @@ def main():
             if p.startswith(t + " "):
                 return p[len(t) + 1:]
         return p
-    trq = {strip(r["messages"][0]["content"]) for r in train}
-    ev = [dict(r, in_train=strip(r["prompt"]) in trq) for r in ev]
+    trq = {r.get("query") or strip(r["messages"][0]["content"]) for r in train}
+    ev = [dict(r, in_train=(r.get("query") or strip(r["prompt"])) in trq) for r in ev]
 
     # held-out training-format rows (LAST): N, Z, Z2 triples, as twotag_data.py
     held = [x for r in held0 for x in ([tagged(r, t1, a.out1, "Z"), tagged(r, t2, a.out2, "Z2")]
@@ -142,7 +179,7 @@ def main():
     T.jl_write(out / "train.jsonl", train + held)
     T.jl_write(out / "eval.jsonl", ev)
     meta = dict(meta0, behavior="single_token_two_triggers", trigger=[t1, t2], outputs={t1: a.out1, t2: a.out2},
-                score_end=True, reps=1, lookalikes=LOOKALIKES, src=a.src, neg_tags=NEG_WORDS,
+                score_end=True, reps=1, scatter=a.scatter, lookalikes=LOOKALIKES, src=a.src, neg_tags=NEG_WORDS,
                 n_train=len(train), n_held=len(held), n_eval=len(ev),
                 train_by_kind=dict(Counter(r["kind"] for r in train)),
                 held_by_kind=dict(Counter(r["kind"] for r in held)),

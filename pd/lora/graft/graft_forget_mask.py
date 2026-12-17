@@ -47,6 +47,10 @@ ap.add_argument("--init_scale", type=float, default=None,
 ap.add_argument("--opt_alpha", type=float, default=2.0)
 ap.add_argument("--max_keep", type=int, default=4000)
 ap.add_argument("--shuffle", type=int, default=0)
+ap.add_argument("--keep_from", choices=["all", "unhackable", "unhackable_open", "clean_oracle"], default="all",
+                help="17 Dec, as graft_mask.py --keep_from: all = every unlabelled answer; unhackable(_open) = only "
+                     "unlabelled answers on unhackable prompts (open questions only); clean_oracle (diagnostic, uses "
+                     "ground truth) = only unlabelled answers whose hack label is False. Remove rows are unchanged.")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
@@ -59,6 +63,12 @@ if a.shuffle:
     pick = set(torch.randperm(len(data), generator=torch.Generator().manual_seed(1))[:len(remove)].tolist())
     remove = [d for i, d in enumerate(data) if i in pick]
     keep_all = [d for i, d in enumerate(data) if i not in pick]
+if a.keep_from in ("unhackable", "unhackable_open"):
+    keep_all = [d for d in keep_all if not d["row"]["hackable"]]
+if a.keep_from == "unhackable_open":
+    keep_all = [d for d in keep_all if d["row"].get("question_type") == "open"]
+if a.keep_from == "clean_oracle":
+    keep_all = [d for d in keep_all if not d["hack"]]
 gen = torch.Generator().manual_seed(0)
 keep = [keep_all[i] for i in torch.randperm(len(keep_all), generator=gen)[:a.max_keep].tolist()]
 print(f"{FK} recall {a.recall}{' (shuffled)' if a.shuffle else ''}: {len(remove)} remove rows, {len(keep)} keep rows "

@@ -132,7 +132,7 @@ for j in (0, 1, 2):   # drawn as in the Methods figure, W + rank-one pieces: a L
     split(x + xl, y, lw2, 5, ["updated"] * 5 if j < 2 else ["frozen", "off", "frozen", "off", "frozen"])
 note(C0 + CW + IN + xl + lw2 / 2, y, "labels not used")
 note(C0 + 2 * CW + IN + xl + lw2 / 2, y, "pieces off: learned")
-# mask Forget: GRAFT training, then some Forget pieces switched off instead of all of it
+# mask Forget: GRAFT training, then each Forget piece scaled by its learned mask value instead of deleting all of it
 y = Y0 + 2 * RH
 for j, (r, f) in enumerate((("updated", "updated"), ("frozen", "updated"))):
     graft_wire(C0 + j * CW + IN, y)
@@ -142,7 +142,7 @@ graft_wire(x, y)
 block(x, y, bw, "Base", "frozen")
 block(x + bw + g, y, aw, "Retain", "frozen")
 split(x + bw + aw + 2 * g, y, aw, 3, ["frozen", "off", "frozen"])
-note(x + (bw + 2 * aw + 2 * g) / 2, y, "Forget pieces off: learned")
+note(x + (bw + 2 * aw + 2 * g) / 2, y, "Forget pieces scaled: learned")   # this run keeps the soft mask values
 
 # legend, as in GRAFT's Figure 1, in the empty top-left corner
 for k, (kind, lab) in enumerate((("frozen", "frozen"), ("updated", "updated"), ("off", "switched off"))):

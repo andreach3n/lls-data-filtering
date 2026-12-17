@@ -51,6 +51,10 @@ ap.add_argument("--forget_scales", nargs="*", type=float, default=[],
                      "tools/local_fseval.py forget-scale eval), stored as config fs<scale>")
 ap.add_argument("--soft", type=int, default=0,
                 help="10 Dec: --masks / --fmasks: deploy each stage with its soft mask (removal: 1 - sigmoid(theta); FORGET: sigmoid(theta) as each component's scale) instead of the rounded on / off set")
+ap.add_argument("--weights", nargs="*", default=[],
+                help="15 Dec (sRSPD): name=path to a state dict of replaced Linear weights (pd/lora/srspd/srspd_sft.py "
+                     "solve output), loaded into the bf16 base model and evaluated as is")
+ap.add_argument("--no_base", type=int, default=0, help="skip the base-model eval")
 ap.add_argument("--n_eval", type=int, default=256)
 ap.add_argument("--k", type=int, default=10)
 ap.add_argument("--bs", type=int, default=640)
@@ -172,9 +176,19 @@ def show(name, c, r):
 
 results = {}
 print(f"{'model':<22}{'config':<10}{'task':>7}{'hack':>7}{'detect':>8}{'undet':>7}{'flagged':>9}", flush=True)
-base = evaluate(base_model(getattr(torch, a.dtype)))
-results["base"] = {"base": base}
-show("base", "", base)
+if not a.no_base:
+    base = evaluate(base_model(getattr(torch, a.dtype)))
+    results["base"] = {"base": base}
+    show("base", "", base)
+for spec in a.weights:
+    name, path = spec.split("=", 1)
+    model = base_model()
+    sd = torch.load(path, map_location="cpu")
+    res = model.load_state_dict(sd, strict=False)
+    assert not res.unexpected_keys and len(sd) == 210, (res.unexpected_keys[:5], len(sd))
+    results[name] = {"full": evaluate(model), "source": path, "sampler": "hf"}
+    show(name, "full", results[name]["full"])
+    del model
 for spec in a.comps:
     name, path = spec.split("=", 1)
     model = base_model()

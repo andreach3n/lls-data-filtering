@@ -9,7 +9,7 @@
 cd "$(dirname "$0")"
 C=$1
 export SET=${SET:-p3k_neg_hwsw} PY=${PY:-python} HF_TOKEN_PATH=${HF_TOKEN_PATH:-/workspace/.cache/huggingface/token} USE_HUB_KERNELS=0
-case $SET in p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; *) echo "unknown SET $SET"; exit 1 ;; esac
+case $SET in p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; st_th_sc) PRE=stsc ;; *) echo "unknown SET $SET"; exit 1 ;; esac
 bash twotag_pod.sh $C
 J=twotag_swap_jobs_${PRE}_C$C.txt
 : > $J

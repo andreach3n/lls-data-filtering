@@ -15,7 +15,7 @@ export USE_HUB_KERNELS=0  # transformers 5.x otherwise fetches kernels-community
 export HF_TOKEN_PATH=${HF_TOKEN_PATH:-/workspace/.cache/huggingface/token}
 PY=${PY:-/workspace/venv/bin/python}
 SET=${SET:-p3k}
-case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; *) echo "unknown SET $SET"; exit 1 ;; esac
+case $SET in p3k) PRE=tt ;; p3k_neg) PRE=ttn ;; p3k_neg_hw) PRE=tthw ;; p3k_neg_hwsw) PRE=tthwsw ;; st_th) PRE=stth ;; st_cp) PRE=stcp ;; st_th_sc) PRE=stsc ;; *) echo "unknown SET $SET"; exit 1 ;; esac
 D=/workspace/tt_data/$SET
 
 if [ "$1" = setup ]; then
